@@ -52,6 +52,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -68,7 +69,7 @@ a{color:var(--cobalt)}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:9px;color:var(--ink-2);text-decoration:none;font-weight:500}
 .nav a:hover{background:var(--surface);color:var(--ink)}
-.nav a.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.nav a.on{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 .nav a.on svg{color:var(--cobalt)}
 .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding:0 4px}
 .saved{font-size:12.5px;color:var(--ink-3);padding:0 6px;display:flex;align-items:center;gap:6px}
@@ -112,7 +113,7 @@ input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--c
 .field>span{font-size:12.5px;font-weight:600;color:var(--ink-2)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .tabs{display:inline-flex;gap:2px;padding:3px;background:var(--sunk);border-radius:11px;flex-wrap:wrap}
 .tabs button{border:0;background:transparent;padding:7px 14px;border-radius:8px;font-weight:600;font-size:14px;color:var(--ink-2);cursor:pointer}
@@ -166,42 +167,68 @@ input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--c
 .list-item .grow small{color:var(--ink-3)}
 .meter{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
 .meter i{display:block;height:100%;background:var(--ok);border-radius:99px}
-.qcard{background:var(--ink);color:var(--bg);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px;min-height:190px}
+.qcard{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;height:100%}
 .qcard p{font:700 21px/1.25 var(--display);margin:0;letter-spacing:-.01em}
-.qcard .btn{align-self:flex-start;background:var(--bg);color:var(--ink);border-color:transparent}
+.qcard .btn{align-self:flex-start}
 
 /* ---------- library ---------- */
-.lib-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
-.exp{display:grid;grid-template-columns:34px minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
-.spine{background:var(--tc);color:#fff;display:flex;align-items:center;justify-content:center;padding:14px 0}
-.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 12.5px/1 var(--display);letter-spacing:.06em;white-space:nowrap}
-:root[data-theme="dark"] .spine{color:#10121a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .spine{color:#10121a}}
-.exp-body{padding:16px 18px 14px;min-width:0}
-.exp-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
-.exp-title input.role{font:700 19px/1.25 var(--display);letter-spacing:-.01em}
-.exp-title .sub{display:grid;grid-template-columns:1.2fr 1fr;gap:4px}
-.exp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;color:var(--ink-2);font-size:13.5px}
-.exp-meta input[type=month]{width:auto;padding:4px 8px;font-size:13.5px}
-.exp-meta select{width:auto;padding:4px 8px;font-size:13.5px}
-.exp-meta label{display:inline-flex;align-items:center;gap:6px}
-.exp-actions{display:flex;gap:2px}
-.bullets{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.tile{position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px 8px 34px;transition:border-color .15s,box-shadow .15s}
-.tile:focus-within{border-color:var(--tc);box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 18%,transparent)}
+.lib{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
+.lib-list{position:sticky;top:20px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lib-list-top{padding:12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.new-entry{display:flex;gap:6px}
+.new-entry select{flex:1;padding:6px 8px;font-size:14px}
+.lib-groups{overflow:auto;padding:6px 0 8px;flex:1}
+.lgroup{padding:4px 0}
+.lgroup-head{display:flex;align-items:center;gap:6px;padding:8px 10px 4px 16px;font-size:12.5px;font-weight:700;color:var(--ink-2);text-transform:none}
+.lgroup-head span:first-child{flex:1}
+.lgroup-head .icon-btn{width:26px;height:26px}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;width:100%;text-align:left;border:0;background:transparent;padding:7px 12px 7px 16px;cursor:pointer;color:var(--ink);border-radius:0}
+.lrow:hover{background:var(--surface-2)}
+.lrow.on{background:var(--cobalt-soft)}
+.lrow .t{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .s{grid-column:1;font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .n{grid-column:2;grid-row:1/3;align-self:center;font-size:12px;color:var(--ink-3);background:var(--surface-2);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.lrow.on .n{background:var(--surface)}
+.lrow.fresh{animation:freshbg 1.6s ease-out}
+@keyframes freshbg{0%{background:var(--marigold-soft)}100%{background:transparent}}
+.lib-list-foot{border-top:1px solid var(--line);padding:6px 8px}
+.lib-edit{min-width:0;padding:20px 22px}
+.ed-top{display:flex;align-items:center;gap:4px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ed-type{display:flex;align-items:center;gap:8px}
+.ed-type select{width:auto;padding:5px 8px;font-size:14px}
+.ed-fields{display:flex;flex-direction:column;gap:12px}
+.ed-fields .field.big input{font:600 18px/1.3 var(--display);padding:9px 11px}
+.ed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end}
+.ed-grid.dates{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.present{padding:8px 10px;border:1px dashed var(--line-2);border-radius:8px;color:var(--ink-2)}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;padding-bottom:9px;color:var(--ink-2)}
+.ed-sec{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.ed-sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ed-sec.used .row select{padding:4px 8px;font-size:13px}
+.bullets{display:flex;flex-direction:column;gap:6px}
+.tile{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 2px;transition:border-color .15s,box-shadow .15s}
+.tile:hover{border-color:var(--line-2)}
+.tile:focus-within{border-color:var(--cobalt);box-shadow:0 0 0 3px var(--cobalt-soft)}
 .tile.dragging{opacity:.4}
-.tile.drop-before{box-shadow:0 -3px 0 var(--tc)}
-.grip{position:absolute;left:0;top:0;bottom:0;width:28px;display:flex;justify-content:center;padding-top:14px;cursor:grab}
-.grip i{width:10px;height:10px;border-radius:3px;background:var(--tc);box-shadow:0 13px 0 -2px color-mix(in srgb,var(--tc) 40%,transparent)}
-.tile textarea{background:transparent;border:0;padding:4px 0;box-shadow:none;font-size:14.5px}
+.tile.drop-before{box-shadow:0 -2px 0 var(--cobalt)}
+.grip{flex:none;width:22px;display:flex;justify-content:center;padding-top:9px;cursor:grab;color:var(--ink-3);opacity:.6}
+.tile:hover .grip{opacity:1}
+.grip svg{width:14px;height:14px}
+.tile-main{flex:1;min-width:0}
+.tile textarea{background:transparent;border:0;padding:4px 0;box-shadow:none;font-size:15px}
+.tile textarea:focus{box-shadow:none}
 .tile-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:2px}
+.coach{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0}
+.tile-acts{display:flex;gap:0;margin-left:auto;opacity:.55}
+.tile:hover .tile-acts,.tile:focus-within .tile-acts{opacity:1}
+.tile-acts .icon-btn{width:26px;height:26px}
+.tile-acts .icon-btn svg{width:15px;height:15px}
 .pips{display:inline-flex;gap:3px}
 .pips i{width:7px;height:7px;border-radius:50%;background:var(--line-2)}
 .pips i.on{background:var(--ok)}
-.tip{font-size:12.5px;color:var(--ink-3);flex:1;min-width:160px}
+.tip{font-size:12.5px;color:var(--ink-3)}
 .tip.good{color:var(--ok)}
-.tag-add{width:auto;padding:1px 6px;font-size:12px;border-radius:999px;background:transparent;border:1px dashed var(--line-2);color:var(--ink-3);cursor:pointer}
-.add-bullet{margin-top:8px}
+.tag-add{width:auto;flex:none;max-width:120px;padding:1px 6px;font-size:12px;border-radius:999px;background:transparent;border:1px dashed var(--line-2);color:var(--ink-3);cursor:pointer}
 .skill-group{margin-bottom:20px}
 .skill-row{display:grid;grid-template-columns:minmax(0,1fr) 180px 90px 32px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .dots{display:inline-flex;gap:4px}
@@ -210,34 +237,52 @@ input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--c
 .card-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 
 /* ---------- builder ---------- */
-.builder{display:grid;grid-template-columns:350px minmax(0,1fr) 280px;grid-template-areas:"blocks paper side";gap:20px;align-items:start}
-.b-blocks{grid-area:blocks}.b-paper{grid-area:paper;position:sticky;top:20px}.b-side{grid-area:side;display:flex;flex-direction:column;gap:16px}
-.b-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
-.b-top select{width:auto;min-width:200px;font-weight:600}
-.bsec{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
-.bsec.off .bsec-body{display:none}
+.b-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.b-ver{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.b-ver select{width:auto;min-width:190px;font-weight:600}
+.b-ver input{width:220px}
+.btn-group{display:flex;gap:6px;flex-wrap:wrap}
+.builder{display:grid;grid-template-columns:minmax(360px,440px) minmax(0,1fr);gap:20px;align-items:start}
+.bpanel{position:sticky;top:16px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.btabs{margin:10px 10px 0;display:flex}
+.btabs button{flex:1;padding:7px 8px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;background:var(--cobalt-soft);color:var(--cobalt);border-radius:999px;padding:0 7px;margin-left:4px}
+.bpanel-body{overflow:auto;padding:12px;flex:1}
+.b-paper{min-width:0;position:sticky;top:16px}
+.bb-tools{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
+.add-sec{width:100%;margin:4px 0 14px;border-style:dashed}
+.bsec{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.bsec.off{background:var(--surface-2)}
 .bsec.off .bsec-title{color:var(--ink-3)}
-.bsec-head{display:flex;align-items:center;gap:4px;padding:8px 6px 8px 6px}
-.bsec-head .icon-btn{width:26px;height:26px}
-.bsec-head .icon-btn svg{width:16px;height:16px}
-.bsec-title{flex:1;min-width:0}
-.bsec-title{font-weight:700;font-size:14.5px}
-.bsec-body{padding:2px 12px 12px;display:flex;flex-direction:column;gap:4px}
-.pick{display:flex;align-items:flex-start;gap:9px;padding:6px 6px;border-radius:7px;cursor:pointer;font-size:13.5px;line-height:1.4}
+.bsec-head{display:flex;align-items:center;gap:2px;padding:6px 6px 6px 4px}
+.bsec-head .icon-btn{width:28px;height:28px}
+.bsec-title{flex:1;min-width:0;font-weight:700;font-size:15px}
+.bsec-count{font-size:12.5px;color:var(--ink-3);white-space:nowrap;margin:0 6px}
+.bsec-body{padding:0 10px 10px;display:flex;flex-direction:column;gap:4px}
+.pick{display:flex;align-items:flex-start;gap:9px;padding:6px;border-radius:7px;cursor:pointer;font-size:14px;line-height:1.4}
 .pick:hover{background:var(--surface-2)}
-.pick input{margin-top:2px}
-.pick small{display:block;color:var(--ink-3);font-size:12px}
+.pick input{margin-top:3px}
+.pick small{display:block;color:var(--ink-3);font-size:12.5px}
 .pick .txt{flex:1;min-width:0}
-.pick-exp{font-size:14px}
-.bexp{border-left:3px solid var(--tc);padding-left:6px;margin:4px 0}
-.bbul{padding-left:18px}
-.pick-b .txt{color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pick-b.hl{background:var(--marigold-soft)}
-.sdot{width:7px;height:7px;border-radius:50%;flex:none;margin-top:6px;background:var(--line-2)}
+.pick-b .txt{color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pick-b.unpicked .txt{color:var(--ink-3)}
+.sdot{width:7px;height:7px;border-radius:50%;flex:none;margin-top:7px;background:var(--line-2)}
 .sdot.s3{background:var(--ok)}.sdot.s2{background:var(--marigold)}.sdot.s1,.sdot.s0{background:var(--danger)}
-.hl-box{padding:12px;margin-bottom:10px}
-.hl-box .chips{margin-top:8px}
-.paper-stage{background:var(--sunk);border-radius:16px;padding:22px;overflow:hidden}
+details.more{position:relative}
+details.more>summary{list-style:none;display:inline-grid;place-items:center;cursor:pointer}
+details.more>summary::-webkit-details-marker{display:none}
+details.more .menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:4px;display:flex;flex-direction:column}
+details.more .menu button{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;padding:7px 10px;border-radius:7px;font-size:14px;cursor:pointer;color:var(--ink)}
+details.more .menu button svg{width:15px;height:15px;color:var(--ink-3)}
+details.more .menu button:hover:not(:disabled){background:var(--surface-2)}
+details.more .menu button:disabled{opacity:.4;cursor:default}
+details.more .menu button.danger{color:var(--danger)}
+details.more .menu button.danger svg{color:var(--danger)}
+.paper-stage{background:var(--sunk);border-radius:14px;padding:16px 20px 22px}
+.paper .rs [data-eid],.paper .rs section{cursor:pointer}
+.paper .rs [data-eid]:hover{outline:2px solid rgba(51,70,211,.25);outline-offset:3px;border-radius:2px}
+.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--marigold)}100%{box-shadow:0 0 0 3px transparent}}
 .paper-info{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:13px;color:var(--ink-2)}
 .paper-wrap{position:relative;width:100%}
 .paper{width:816px;min-height:1056px;background:#fff;color:#1E2027;transform-origin:top left;position:absolute;top:0;left:0;box-shadow:0 1px 2px rgba(20,24,40,.08),0 14px 36px rgba(20,24,40,.16)}
@@ -340,8 +385,8 @@ mark.kw{background:#FFE7A3;color:inherit;border-radius:2px;padding:0 1px}
 .col-head{display:flex;align-items:center;gap:8px;padding:4px 6px 6px;font-weight:700}
 .col-head i{width:10px;height:10px;border-radius:3px}
 .col-head .n{color:var(--ink-3);font-weight:600}
-.jcard{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--sc);border-radius:10px;padding:11px 12px;cursor:grab;display:flex;flex-direction:column;gap:6px;text-align:left;width:100%}
-.jcard:hover{border-color:var(--line-2);border-left-color:var(--sc)}
+.jcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:grab;display:flex;flex-direction:column;gap:6px;text-align:left;width:100%}
+.jcard:hover{border-color:var(--line-2);box-shadow:var(--shadow)}
 .jcard.dragging{opacity:.4}
 .jcard b{font-size:15px}
 .jcard .role{color:var(--ink-2);font-size:13.5px;line-height:1.35}
@@ -408,38 +453,38 @@ table.cmp{border-collapse:collapse;width:100%;table-layout:fixed}
 .modal .stack{display:flex;flex-direction:column;gap:12px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:60}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.has-act{pointer-events:auto;display:flex;align-items:center;gap:14px}
+.toast button{background:transparent;border:0;color:var(--marigold);font-weight:700;cursor:pointer;padding:2px 4px;font-size:14px}
 
 
 /* builder: sections & entries */
-.drag-handle{cursor:grab;color:var(--ink-3);display:inline-grid;place-items:center;width:20px;height:26px;border-radius:6px;flex:none;user-select:none}
-.drag-handle:hover{background:var(--surface-2);color:var(--ink)}
+.drag-handle{cursor:grab;color:var(--ink-3);display:inline-grid;place-items:center;width:20px;height:28px;border-radius:6px;flex:none;user-select:none;opacity:.6}
+.drag-handle:hover{background:var(--surface-2);color:var(--ink);opacity:1}
 .drag-handle svg{width:14px;height:14px}
 .bsec.drop-before{box-shadow:0 -3px 0 var(--cobalt)}
 .bsec.dragging,.bentry.dragging{opacity:.45}
-.bsec-kind{font-size:11.5px;color:var(--ink-3);font-weight:600;white-space:nowrap}
-.bentry{border:1px solid var(--line);border-left:3px solid var(--tc);border-radius:9px;background:var(--surface);margin:2px 0 4px;padding:4px 4px 6px}
+.bentry{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:2px 0 4px;padding:4px 4px 6px}
 .bentry.drop-before{box-shadow:0 -3px 0 var(--cobalt)}
 .bentry-head{display:flex;align-items:flex-start;gap:4px;padding:2px 2px 0}
-.bentry-head .txt{flex:1;min-width:0;font-size:13.5px;line-height:1.35;padding-top:3px}
-.bentry-head .txt small{display:block;color:var(--ink-3);font-size:12px}
-.bentry .icon-btn{width:24px;height:24px}
-.bentry .icon-btn svg{width:15px;height:15px}
-.bentry .bbul{padding-left:6px}
-.bentry-foot{display:flex;align-items:center;gap:6px;padding:2px 6px 0 26px}
-.bentry-foot select{width:auto;padding:2px 6px;font-size:12px;border-radius:6px}
-.pick-b .bh{cursor:grab;color:var(--ink-3);width:12px;flex:none;margin-top:1px;font-size:12px;letter-spacing:-1px}
+.bentry-head .txt{flex:1;min-width:0;font-size:14px;line-height:1.35;padding-top:4px}
+.bentry-head .txt small{display:block;color:var(--ink-3);font-size:12.5px}
+.bentry .icon-btn{width:28px;height:28px}
+.bentry .bbul{padding:2px 0 0 4px}
+.mini-sel{width:auto;padding:3px 6px;font-size:12.5px;border-radius:6px;align-self:center}
+.pick-b .bh{cursor:grab;color:var(--ink-3);width:14px;flex:none;margin-top:3px;opacity:.5}
+.pick-b .bh svg{width:13px;height:13px}
+.pick-b:hover .bh{opacity:1}
 .pick-b.drop-before{box-shadow:0 -2px 0 var(--cobalt)}
 .drop-zone{border:1.5px dashed var(--line-2);border-radius:9px;padding:10px;text-align:center;font-size:13px;color:var(--ink-3)}
 .drop-zone.over,.bsec-body.over{background:var(--cobalt-soft)}
-.add-entry{display:flex;gap:6px;align-items:center;margin-top:4px}
+.add-entry{display:flex;gap:6px;align-items:center;margin-top:6px}
 .add-entry select{font-size:13px;padding:5px 8px}
-.tray{padding:14px;margin-bottom:12px}
-.tray .bentry{cursor:default}
+.tray{padding:12px;margin:4px 0 12px;border:1px dashed var(--line-2);border-radius:12px}
+.tray-head{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
 .slider-row{display:grid;grid-template-columns:96px 1fr 54px;gap:8px;align-items:center;font-size:13px}
 .slider-row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 details.fine summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2);padding:4px 0}
 details.fine[open] summary{margin-bottom:6px}
-.exp.fresh{animation:fresh 1.6s ease-out}
 @keyframes fresh{0%{box-shadow:0 0 0 4px var(--marigold)}100%{box-shadow:0 0 0 0 transparent}}
 .alerts{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
 .banner.bad{background:var(--danger-soft);color:var(--danger)}
@@ -492,9 +537,9 @@ details.fine[open] summary{margin-bottom:6px}
 }
 
 /* ---------- responsive ---------- */
-@media (max-width:1280px){
-  .builder{grid-template-columns:340px minmax(0,1fr);grid-template-areas:"blocks paper" "side paper"}
-  .b-side{grid-area:side}
+@media (max-width:1100px){
+  .builder{grid-template-columns:minmax(330px,380px) minmax(0,1fr)}
+  .lib{grid-template-columns:270px minmax(0,1fr)}
 }
 @media (max-width:1060px){
   .home-grid>*{grid-column:span 12!important}
@@ -511,17 +556,16 @@ details.fine[open] summary{margin-bottom:6px}
   .side-foot{margin:0 0 0 auto;flex-direction:row}
   .saved{display:none}
   main{padding:22px 16px 80px}
-  .builder{grid-template-columns:1fr;grid-template-areas:"paper" "blocks" "side"}
-  .b-paper{position:static}
+  .builder{grid-template-columns:1fr}
+  .bpanel,.b-paper,.lib-list{position:static;max-height:none}
+  .b-paper{order:-1}
+  .lib{grid-template-columns:1fr}
+  .lib-edit{padding:16px}
   .skill-row{grid-template-columns:1fr 1fr auto;}
+  .b-top .spacer{display:none}
   .skill-row .uses{display:none}
   .q-row{grid-template-columns:1fr}
   .grid2,.grid3{grid-template-columns:1fr}
-  .exp-title .sub{grid-template-columns:1fr}
-  .exp{grid-template-columns:24px minmax(0,1fr)}
-  .exp-body{padding:12px 12px 12px}
-  .exp-head{grid-template-columns:1fr}
-  .exp-actions{grid-row:1;justify-self:end;margin-bottom:-6px}
   .stage{padding:22px}
 }
 </style>
@@ -584,6 +628,9 @@ const I={
   down:sv('<path d="M12 5v14M6 13l6 6 6-6"/>'),
   x:sv('<path d="M6 6l12 12M18 6 6 18"/>'),
   chev:sv('<path d="m8 10 4 4 4-4"/>'),
+  chevRight:sv('<path d="m10 8 4 4-4 4"/>'),
+  chevLeft:sv('<path d="m14 8-4 4 4 4"/>'),
+  dots:sv('<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>'),
   chevUp:sv('<path d="m8 14 4-4 4 4"/>'),
   sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
   moon:sv('<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'),
@@ -645,7 +692,7 @@ const NOT_VERB=new Set(['i','my','the','a','an','we','our','this','that','it','r
 
 /* ================= state ================= */
 let S;
-const ui={narrow:false,cloudMsg:'',libQuery:'',jobTab:'board',fresh:null,persisted:null,libTab:'experience',libFilter:'all',collapsed:new Set(),rid:null,hlSkill:null,showMarks:true,jobQuery:'',ivTab:'practice',pq:null,pcat:'All',reveal:false,timer:{on:false,t:0,h:null},target:120};
+const ui={narrow:false,secClosed:new Set(),btab:'content',libSel:null,libShowEditor:false,undo:null,pages:1,cloudMsg:'',libQuery:'',jobTab:'board',fresh:null,persisted:null,libTab:'experience',libFilter:'all',collapsed:new Set(),rid:null,hlSkill:null,showMarks:true,jobQuery:'',ivTab:'practice',pq:null,pcat:'All',reveal:false,timer:{on:false,t:0,h:null},target:120};
 
 function emptyState(){
   return {profile:{name:'',title:'',email:'',phone:'',location:'',links:[]},summaries:[],experiences:[],skills:[],certs:[],resumes:[],jobs:[],offers:[],weights:{pay:5,pto:3,flex:3,commute:2,growth:4,culture:4,benefits:3},stories:[],questions:[],settings:{resumeFont:'spectral',resumeTemplate:'ivy',resumeAccent:'#14171F'},meta:{sample:false,welcomed:true,lastBackup:''}};
@@ -696,24 +743,35 @@ function newResume(name,doc){
   return {id:uid(),name,doc:doc||'resume',template:S?.settings?.resumeTemplate||'ivy',accent:S?.settings?.resumeAccent||'#14171F',font:S?.settings?.resumeFont||DEFAULT_FONT,st:{...PRESETS.regular},summaryId:S?.summaries?.[0]?.id||null,sections:newSections(doc),picks:{},skillIds:[],certIds:[],jd:''};
 }
 let saveTimer;
-let saveOK=true;
-function save(){
+let saveOK=true,persistT=null,lastSnap=0;
+function persistNow(){
+  clearTimeout(persistT);persistT=null;
   try{localStorage.setItem(KEY,JSON.stringify(S));if(!saveOK){saveOK=true;renderAlerts()}}catch(e){saveOK=false;renderAlerts()}
-  snapshot();fileSync.schedule();cloud.schedule();
+  snapshot();
+}
+function cancelPersist(){clearTimeout(persistT);persistT=null}
+function save(){
+  clearTimeout(persistT);persistT=setTimeout(persistNow,250);
+  fileSync.schedule();cloud.schedule();
   const el=$('#saved');el.classList.add('pulse');clearTimeout(saveTimer);saveTimer=setTimeout(()=>el.classList.remove('pulse'),300);
 }
+window.addEventListener('pagehide',()=>{if(persistT)persistNow()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&persistT)persistNow()});
 /* earlier versions: a snapshot at most every 10 minutes of editing, newest 15 kept */
 const HKEY='stackwork.history', FKEY='stackwork.lastfile';
 function getHistory(){try{return JSON.parse(localStorage.getItem(HKEY)||'[]')}catch(e){return[]}}
 function snapshot(force){
-  const h=getHistory(),now=Date.now(),d=JSON.stringify(S);
-  if(h.length&&(h[h.length-1].d===d||(!force&&now-h[h.length-1].t<6e5)))return;
+  const now=Date.now();if(!force&&now-lastSnap<6e5)return;
+  const h=getHistory(),d=JSON.stringify(S);
+  lastSnap=now;
+  if(h.length&&h[h.length-1].d===d)return;
+  if(!force&&h.length&&now-h[h.length-1].t<6e5)return;
   h.push({t:now,d});while(h.length>15)h.shift();
   for(let i=0;i<5;i++){try{localStorage.setItem(HKEY,JSON.stringify(h));return}catch(e){h.splice(0,3);if(!h.length)return}}
 }
 function load(){
   let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
-  if(raw){try{S=migrate(JSON.parse(raw));snapshot(true);return}catch(e){}}
+  if(raw){try{S=migrate(JSON.parse(raw));const h=getHistory();lastSnap=h.length?h[h.length-1].t:0;snapshot(true);return}catch(e){}}
   S=migrate(sampleState());
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 }
@@ -853,7 +911,7 @@ const cloud={
   flush(){if(this.user&&this.meta().dirty){clearTimeout(this.timer);return this.push()}},
   apply(row,msg){
     this.applying=true;
-    try{snapshot(true);S=migrate(row.data);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    try{cancelPersist();snapshot(true);S=migrate(row.data);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
     this.applying=false;
     this.setMeta({uid:this.user.uid,syncedRev:row.rev,dirty:false});
     this.state='synced';this.err='';this.lastSync=Date.now();ui.rid=null;render();if(msg)toast(msg);
@@ -877,7 +935,7 @@ const cloud={
   async finishSignOut(){
     try{await this.auth.signOut()}catch(e){}
     this.user=null;this.state='signed-out';
-    try{[KEY,HKEY,SKEY,FKEY].forEach(k=>localStorage.removeItem(k))}catch(e){}
+    cancelPersist();try{[KEY,HKEY,SKEY,FKEY].forEach(k=>localStorage.removeItem(k))}catch(e){}
     S=migrate(emptyState());S.meta.welcomed=true;ui.rid=null;render();toast('Signed out. Your data stays in your account.');
   },
 };
@@ -897,7 +955,7 @@ function renderCloud(){
   const p=$('#cloudPanel');if(p&&!p.contains(document.activeElement))p.innerHTML=cloudPanelHTML();
   renderAlerts();
 }
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+function toast(msg,undoable){const t=$('#toast'),u=!!(undoable&&ui.undo);t.innerHTML=`<span>${esc(msg)}</span>${u?'<button data-act="undo">Undo</button>':''}`;t.classList.toggle('has-act',u);t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show','has-act'),u?7000:2400)}
 
 /* ================= sample data ================= */
 function sampleState(){
@@ -1054,18 +1112,18 @@ function entryHTML(e,r){
   const form=formOf(e);
   const bl=orderedBullets(r,e);
   const ul=bl.length?`<ul>${bl.map(b=>`<li>${fmt(b.text)}</li>`).join('')}</ul>`:'';
-  if(form==='cite')return `<p class="cite">${fmt(e.citation||e.role)}</p>`;
+  if(form==='cite')return `<p class="cite" data-eid="${e.id}">${fmt(e.citation||e.role)}</p>`;
   if(form==='line'){
     const left=`<span class="e-org">${fmt(e.role)}</span>${e.org?`, ${fmt(e.org)}`:''}${e.amount?`, ${esc(e.amount)}`:''}`;
-    return `<div class="e" style="margin-bottom:calc(.3em*var(--gap))"><div class="e-line e-top"><span>${left}</span><span class="e-date">${esc(dateRange(e))}</span></div>${ul}</div>`;
+    return `<div class="e" data-eid="${e.id}" style="margin-bottom:calc(.3em*var(--gap))"><div class="e-line e-top"><span>${left}</span><span class="e-date">${esc(dateRange(e))}</span></div>${ul}</div>`;
   }
   const edu=e.type==='education';
   if(r.template==='ivy'){
     const top=e.org||e.role, sub=e.org?(edu?`<span class="e-deg">${degreeLine(e)}</span>`:`<span class="e-role">${fmt(e.role)}</span>`):'';
-    return `<div class="e"><div class="e-line"><span class="e-org">${fmt(top)}</span><span class="e-loc">${esc(e.location)}</span></div>${sub||dateRange(e)?`<div class="e-line">${sub||'<span></span>'}<span class="e-date">${esc(dateRange(e))}</span></div>`:''}${ul}</div>`;
+    return `<div class="e" data-eid="${e.id}"><div class="e-line"><span class="e-org">${fmt(top)}</span><span class="e-loc">${esc(e.location)}</span></div>${sub||dateRange(e)?`<div class="e-line">${sub||'<span></span>'}<span class="e-date">${esc(dateRange(e))}</span></div>`:''}${ul}</div>`;
   }
   const roleHTML=edu?degreeLine(e):fmt(e.role);
-  return `<div class="e"><div class="e-top"><div><span class="e-role">${roleHTML}</span>${e.org?`<span class="e-org">, ${fmt(e.org)}</span>`:''}</div><div class="e-date">${esc(dateRange(e))}</div></div>${e.location?`<div class="e-loc">${esc(e.location)}</div>`:''}${ul}</div>`;
+  return `<div class="e" data-eid="${e.id}"><div class="e-top"><div><span class="e-role">${roleHTML}</span>${e.org?`<span class="e-org">, ${fmt(e.org)}</span>`:''}</div><div class="e-date">${esc(dateRange(e))}</div></div>${e.location?`<div class="e-loc">${esc(e.location)}</div>`:''}${ul}</div>`;
 }
 function entryText(e,r){
   const form=formOf(e);
@@ -1076,22 +1134,22 @@ function entryText(e,r){
 }
 function secHTML(sec,r,inAside){
   const title=esc(sec.title);
-  if(sec.kind==='summary'){const s=S.summaries.find(x=>x.id===r.summaryId);return s&&s.text.trim()?`<section><h2>${title}</h2><p class="sum">${fmt(s.text)}</p></section>`:''}
+  if(sec.kind==='summary'){const s=S.summaries.find(x=>x.id===r.summaryId);return s&&s.text.trim()?`<section data-sid="${sec.id}"><h2>${title}</h2><p class="sum">${fmt(s.text)}</p></section>`:''}
   if(sec.kind==='skills'){
     const sk=S.skills.filter(s=>r.skillIds.includes(s.id));if(!sk.length)return'';
     const groups={};sk.forEach(s=>{(groups[s.cat||'Skills']=groups[s.cat||'Skills']||[]).push(s.name)});
     const multi=Object.keys(groups).length>1;
     const body=inAside?Object.entries(groups).map(([c,l])=>`${multi?`<div class="sk-cat">${esc(c)}</div>`:''}<div class="sk-list">${l.map(esc).join(', ')}</div>`).join('')
       :Object.entries(groups).map(([c,l])=>`<p class="sk-line">${multi?`<b>${esc(c)}:</b> `:''}${l.map(esc).join(', ')}</p>`).join('');
-    return `<section><h2>${title}</h2>${body}</section>`;
+    return `<section data-sid="${sec.id}"><h2>${title}</h2>${body}</section>`;
   }
   if(sec.kind==='certs'){
     const cs=S.certs.filter(c=>r.certIds.includes(c.id));if(!cs.length)return'';
-    if(r.template==='ivy')return `<section><h2>${title}</h2>${cs.map(c=>`<div class="e" style="margin-bottom:.25em"><div class="e-line"><span><span class="e-org">${esc(c.name)}</span>${c.issuer?`, <span class="e-role">${esc(c.issuer)}</span>`:''}</span><span class="e-date">${esc(fmtMonth(c.date))}</span></div></div>`).join('')}</section>`;
-    return `<section><h2>${title}</h2>${cs.map(c=>`<div class="e"><div class="e-top"><div><span class="e-role">${esc(c.name)}</span>${c.issuer?`<span class="e-org">, ${esc(c.issuer)}</span>`:''}</div><div class="e-date">${esc(fmtMonth(c.date))}</div></div></div>`).join('')}</section>`;
+    if(r.template==='ivy')return `<section data-sid="${sec.id}"><h2>${title}</h2>${cs.map(c=>`<div class="e" style="margin-bottom:.25em"><div class="e-line"><span><span class="e-org">${esc(c.name)}</span>${c.issuer?`, <span class="e-role">${esc(c.issuer)}</span>`:''}</span><span class="e-date">${esc(fmtMonth(c.date))}</span></div></div>`).join('')}</section>`;
+    return `<section data-sid="${sec.id}"><h2>${title}</h2>${cs.map(c=>`<div class="e"><div class="e-top"><div><span class="e-role">${esc(c.name)}</span>${c.issuer?`<span class="e-org">, ${esc(c.issuer)}</span>`:''}</div><div class="e-date">${esc(fmtMonth(c.date))}</div></div></div>`).join('')}</section>`;
   }
   const ex=sec.items.map(expById).filter(Boolean);if(!ex.length)return'';
-  return `<section><h2>${title}</h2>${ex.map(e=>entryHTML(e,r)).join('')}</section>`;
+  return `<section data-sid="${sec.id}"><h2>${title}</h2>${ex.map(e=>entryHTML(e,r)).join('')}</section>`;
 }
 const inAsideSec=sec=>sec.kind==='skills'||sec.kind==='certs'||(sec.kind==='entries'&&sec.items.length>0&&sec.items.every(id=>expById(id)?.type==='education'));
 function resumeHTML(r){
@@ -1103,7 +1161,7 @@ function resumeHTML(r){
   const name=`<h1 class="rname">${esc(P.name||'Your name')}</h1>${P.title?`<p class="rhead-line">${esc(P.title)}</p>`:''}`;
   const contactHTML=`<div class="contact">${contact.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`;
   if(r.template==='split'){
-    return `<div class="${cls}" style="${esc(style)}"><header class="rhead">${name}</header><aside><section><h2>Contact</h2>${contactHTML}</section>${on.filter(inAsideSec).map(s=>secHTML(s,r,true)).join('')}</aside><div class="main">${on.filter(s=>!inAsideSec(s)).map(s=>secHTML(s,r)).join('').replace(/^<section><h2>/,'<section><h2 style="margin-top:0">')}</div></div>`;
+    return `<div class="${cls}" style="${esc(style)}"><header class="rhead">${name}</header><aside><section><h2>Contact</h2>${contactHTML}</section>${on.filter(inAsideSec).map(s=>secHTML(s,r,true)).join('')}</aside><div class="main">${on.filter(s=>!inAsideSec(s)).map(s=>secHTML(s,r)).join('').replace(/^<section([^>]*)><h2>/,'<section$1><h2 style="margin-top:0">')}</div></div>`;
   }
   return `<div class="${cls}" style="${esc(style)}"><header class="rhead">${name}${contactHTML}</header>${on.map(s=>secHTML(s,r)).join('')}</div>`;
 }
@@ -1214,9 +1272,7 @@ function viewHome(){
   const subline=sub.length?sub.join(', ')+'.':'Start by adding your experience blocks, then build a resume from them.';
   return `
   <div class="hello">
-    <div class="stack-art" aria-hidden="true">
-      <i style="width:64px;background:var(--ink)"></i><i style="width:110px;background:var(--marigold);margin-left:22px;animation-delay:.08s"></i><i style="width:150px;background:var(--cobalt);animation-delay:.16s"></i>
-    </div>
+
     <h1>${hi}${first?', '+esc(first):''}.</h1>
     <p class="lede">${esc(subline.charAt(0).toUpperCase()+subline.slice(1))}</p>
   </div>
@@ -1274,64 +1330,74 @@ function welcome(){
 
 /* ================= LIBRARY ================= */
 function viewLibrary(){
-  const tabs=[['experience','Experience'],['skills','Skills'],['summaries','Summaries'],['profile','Profile & certifications']];
+  const tabs=[['experience','Entries'],['skills','Skills'],['summaries','Summaries'],['profile','Profile & certifications']];
   let body='';
   if(ui.libTab==='experience')body=libExperience();
   if(ui.libTab==='skills')body=libSkills();
   if(ui.libTab==='summaries')body=libSummaries();
   if(ui.libTab==='profile')body=libProfile();
-  return `<div class="view-head"><div><h1>Block library</h1><p class="lede">Write each experience and bullet once. Every resume version pulls from here, so an edit shows up everywhere it's used.</p></div></div>
-  <div class="tabs" role="tablist" style="margin-bottom:22px">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${ui.libTab===k}" class="${ui.libTab===k?'on':''}" data-act="libTab" data-k="${k}">${l}</button>`).join('')}</div>${body}`;
+  return `<div class="view-head"><div><h1>Block library</h1><p class="lede">Write each entry and bullet once. Every resume and CV pulls from here, so an edit shows up everywhere it’s used.</p></div></div>
+  <div class="tabs" role="tablist" style="margin-bottom:20px">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${ui.libTab===k}" class="${ui.libTab===k?'on':''}" data-act="libTab" data-k="${k}">${l}${k==='experience'?` <span class="muted">${S.experiences.length}</span>`:k==='skills'?` <span class="muted">${S.skills.length}</span>`:''}</button>`).join('')}</div>${body}`;
 }
+/* entries: list on the left, editor on the right */
+const typeOrder=Object.keys(TYPES);
+const GROUP_LABEL={work:'Work',internship:'Internships',education:'Education',research:'Research',teaching:'Teaching',leadership:'Leadership',volunteer:'Volunteer',project:'Projects',award:'Awards & honors',grant:'Grants & fellowships',publication:'Publications',presentation:'Presentations'};
+function libGroups(q){
+  q=(q||'').trim().toLowerCase();
+  const match=e=>!q||[e.role,e.org,e.location,e.citation,e.honors,...e.bullets.map(b=>b.text)].join(' ').toLowerCase().includes(q);
+  return typeOrder.map(t=>({t,items:S.experiences.filter(e=>e.type===t&&match(e))})).filter(g=>g.items.length);
+}
+function rowSub(e){return [formOf(e)==='cite'?'':e.org,dateRange(e)].filter(Boolean).join(', ')}
 function libExperience(){
-  const f=ui.libFilter,q=ui.libQuery.trim().toLowerCase();
-  const list=S.experiences.filter(e=>(f==='all'||e.type===f)&&(!q||[e.role,e.org,e.location,e.citation,e.honors,...e.bullets.map(b=>b.text)].join(' ').toLowerCase().includes(q)));
-  const counts=k=>S.experiences.filter(e=>k==='all'||e.type===k).length;
-  return `<div class="lib-tools">
-    <div class="chips">${[['all','All'],...Object.entries(TYPES).map(([k,v])=>[k,v.label])].map(([k,l])=>`<button class="chip-btn ${f===k?'on':''}" data-act="libFilter" data-k="${k}">${l} <span class="muted">${counts(k)}</span></button>`).join('')}</div>
-    <span class="spacer"></span>
-    <select id="newExpType" style="width:auto" aria-label="Type of experience">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${f===k?'selected':''}>${v.label}</option>`).join('')}</select>
-    <button class="btn primary" data-act="addExp">${I.plus}Add experience</button>
-  </div>
-  <div class="lib-tools"><input type="search" data-in="libQuery" value="${esc(ui.libQuery)}" placeholder="Find a role, organization or bullet" aria-label="Search your library" style="max-width:340px"><span class="spacer"></span>${S.experiences.length>1?`<button class="btn sm" data-act="sortLib" title="Newest first. New entries otherwise stay where you put them.">Sort by date</button>`:''}</div>
-  ${list.length?list.map(expCard).join(''):q?`<div class="empty"><p>Nothing in your library matches “${esc(ui.libQuery)}”.</p></div>`:`<div class="empty"><p>No ${f==='all'?'experience':TYPES[f].label.toLowerCase()+' entries'} yet. Add one, then break it into bullet blocks you can mix into any resume.</p><button class="btn primary" data-act="addExp">${I.plus}Add experience</button></div>`}`;
+  const groups=libGroups(ui.libQuery);
+  if(!S.experiences.find(e=>e.id===ui.libSel))ui.libSel=S.experiences[0]?.id||null;
+  const sel=expById(ui.libSel);
+  const showEditor=!ui.narrow||ui.libShowEditor;
+  const list=`<aside class="lib-list" ${ui.narrow&&ui.libShowEditor?'hidden':''}>
+    <div class="lib-list-top"><input type="search" data-in="libQuery" value="${esc(ui.libQuery)}" placeholder="Search entries and bullets" aria-label="Search your library">
+      <div class="new-entry"><select id="newExpType" aria-label="Type of entry">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('')}</select><button class="btn primary sm" data-act="addExp">${I.plus}New</button></div></div>
+    <div class="lib-groups">${groups.map(g=>`<div class="lgroup"><div class="lgroup-head"><span>${esc(GROUP_LABEL[g.t]||TYPES[g.t].label)}</span><span class="muted">${g.items.length}</span><button class="icon-btn" data-act="addExp" data-k="${g.t}" aria-label="Add ${TYPES[g.t].label.toLowerCase()} entry" title="Add ${TYPES[g.t].label.toLowerCase()} entry">${I.plus}</button></div>
+      ${g.items.map(e=>`<button class="lrow ${e.id===ui.libSel?'on':''} ${ui.fresh===e.id?'fresh':''}" data-act="libSel" data-id="${e.id}" data-row="${e.id}" ${e.id===ui.libSel?'aria-current="true"':''}><span class="t">${esc(entryLabel(e))}</span><span class="s">${esc(rowSub(e))||'&nbsp;'}</span>${e.bullets.length?`<span class="n" title="${plural(e.bullets.length,'bullet')}">${e.bullets.length}</span>`:''}</button>`).join('')}</div>`).join('')
+      ||(ui.libQuery?`<p class="muted small" style="padding:12px">Nothing matches “${esc(ui.libQuery)}”.</p>`:`<div class="empty" style="margin:8px"><p>Your library is empty. Pick a type above and click New to add your first entry.</p></div>`)}</div>
+    ${S.experiences.length>1?`<div class="lib-list-foot"><button class="btn ghost sm" data-act="sortLib">Sort each group by date</button></div>`:''}
+  </aside>`;
+  const editor=sel&&showEditor?`<section class="lib-edit panel" ${ui.narrow&&!ui.libShowEditor?'hidden':''}>${ui.narrow?`<button class="btn ghost sm" data-act="libBack" style="margin:-6px 0 8px -8px">${I.chevLeft}All entries</button>`:''}${entryEditor(sel)}</section>`
+    :showEditor?`<section class="lib-edit panel"><div class="empty"><p>Select an entry on the left to edit it.</p></div></section>`:'';
+  return `<div class="lib">${list}${editor}</div>`;
 }
 const typeSelect=e=>`<select data-ch="expType" data-id="${e.id}" aria-label="Type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${e.type===k?'selected':''}>${v.label}</option>`).join('')}</select>`;
-function expActions(e,col){return `<div class="exp-actions">
-  ${formOf(e)==='cite'?'':`<button class="icon-btn" data-act="toggleExp" data-id="${e.id}" aria-label="${col?'Expand':'Collapse'}" aria-expanded="${!col}">${col?I.chev:I.chevUp}</button>`}
-  <button class="icon-btn" data-act="expMove" data-id="${e.id}" data-d="-1" aria-label="Move up" title="Move up">${I.up}</button>
-  <button class="icon-btn" data-act="expMove" data-id="${e.id}" data-d="1" aria-label="Move down" title="Move down">${I.down}</button>
-  <button class="icon-btn" data-act="dupExp" data-id="${e.id}" aria-label="Duplicate" title="Duplicate">${I.copy}</button>
-  <button class="icon-btn danger" data-act="delExp" data-id="${e.id}" aria-label="Delete" title="Delete">${I.trash}</button></div>`}
-const usedIn=e=>`<span class="muted">used in ${plural(S.resumes.filter(r=>r.picks[e.id]).length,'version')}</span>`;
-function expCard(e){
-  const col=ui.collapsed.has(e.id),form=formOf(e),edu=e.type==='education';
-  const inp=(k,ph,cls='',extra='')=>`<input class="q ${cls}" data-in="exp" data-id="${e.id}" data-k="${k}" value="${esc(e[k])}" placeholder="${ph}" aria-label="${ph}" ${extra}>`;
-  const date1=(lbl)=>`<input type="month" data-in="exp" data-id="${e.id}" data-k="start" value="${esc(e.start)}" aria-label="${lbl}">`;
-  let head,body='';
+function entryEditor(e){
+  const form=formOf(e),edu=e.type==='education';
+  const fld=(k,l,ph='',extra='',cls='')=>`<label class="field ${cls}"><span>${l}</span><input data-in="exp" data-id="${e.id}" data-k="${k}" value="${esc(e[k])}" placeholder="${ph}" ${extra}></label>`;
+  const month=(k,l)=>`<label class="field"><span>${l}</span><input type="month" data-in="exp" data-id="${e.id}" data-k="${k}" value="${esc(e[k])}"></label>`;
+  const used=S.resumes.filter(r=>r.picks[e.id]);
+  const notIn=S.resumes.filter(r=>!r.picks[e.id]);
+  let fields='';
   if(form==='cite'){
-    head=`<div class="exp-title"><textarea class="auto cite-in" rows="2" data-in="exp" data-id="${e.id}" data-k="citation" placeholder="Full citation, e.g. Carter, R., & Lee, M. (2026). Title of the paper. *Journal Name*, 12(3), 45–67." aria-label="Citation">${esc(e.citation)}</textarea>
-      <div class="exp-meta">${typeSelect(e)}<span>Date</span>${date1('Date')}${usedIn(e)}</div>
-      <p class="fmt-hint" style="margin:6px 0 0">Wrap words in *asterisks* for italics and **double asterisks** for bold, for example to bold your own name.</p></div>`;
+    fields=`<label class="field"><span>Citation</span><textarea class="auto cite-in" rows="3" data-in="exp" data-id="${e.id}" data-k="citation" placeholder="Carter, R., &amp; Lee, M. (2026). Title of the paper. *Journal Name*, 12(3), 45–67.">${esc(e.citation)}</textarea></label>
+      <p class="fmt-hint">Use *asterisks* for italics and **double asterisks** for bold, for example to bold your own name.</p>
+      <div class="ed-grid">${month('start','Date')}</div>`;
   }else if(form==='line'){
-    head=`<div class="exp-title">${inp('role',e.type==='grant'?'Grant or fellowship name':'Award or honor','role')}
-      <div class="sub">${inp('org',e.type==='grant'?'Funder':'Awarded by')}${e.type==='grant'?inp('amount','Amount, e.g. $5,000'):inp('location','Location (optional)')}</div>
-      <div class="exp-meta">${typeSelect(e)}<span>Date</span>${date1('Date')}${usedIn(e)}</div></div>`;
-    body=col?'':`<div class="bullets" data-list="${e.id}">${e.bullets.map(b=>tileHTML(e,b)).join('')}</div><button class="btn ghost sm add-bullet" data-act="addBullet" data-id="${e.id}">${I.plus}Add a detail line (optional)</button>`;
+    fields=`${fld('role',e.type==='grant'?'Grant or fellowship':'Award or honor','','','big')}
+      <div class="ed-grid">${fld('org',e.type==='grant'?'Funder':'Awarded by')}${e.type==='grant'?fld('amount','Amount','$5,000'):fld('location','Location (optional)')}${month('start','Date')}</div>`;
   }else{
-    head=`<div class="exp-title">${inp('role',edu?'Degree, e.g. Bachelor of Arts in Economics':'Role or title','role')}
-      <div class="sub">${inp('org',edu?'School':'Organization')}${inp('location','Location')}</div>
-      ${edu?`<div class="sub" style="margin-top:2px">${inp('honors','Latin honors, e.g. magna cum laude','','style="font-style:italic"')}${inp('gpa','GPA (optional)')}</div>`:''}
-      <div class="exp-meta">${typeSelect(e)}
-        <input type="month" data-in="exp" data-id="${e.id}" data-k="start" value="${esc(e.start)}" aria-label="Start date"><span>to</span>
-        ${e.current?`<span class="chip good">Present</span>`:`<input type="month" data-in="exp" data-id="${e.id}" data-k="end" value="${esc(e.end)}" aria-label="End date">`}
-        <label><input type="checkbox" data-ch="expCurrent" data-id="${e.id}" ${e.current?'checked':''}> ${edu?'In progress':'Current'}</label>
-        <span class="muted">${plural(e.bullets.length,'block')},</span>${usedIn(e)}</div></div>`;
-    body=col?'':`<div class="bullets" data-list="${e.id}">${e.bullets.map(b=>tileHTML(e,b)).join('')}</div><button class="btn ghost sm add-bullet" data-act="addBullet" data-id="${e.id}">${I.plus}${edu?'Add coursework, thesis or activities':'Add a bullet block'}</button>`;
+    fields=`${fld('role',edu?'Degree':'Role or title',edu?'Bachelor of Arts in Economics':'','','big')}
+      <div class="ed-grid">${fld('org',edu?'School':'Organization')}${fld('location','Location')}</div>
+      ${edu?`<div class="ed-grid">${fld('honors','Latin honors (shown in italics)','magna cum laude','style="font-style:italic"')}${fld('gpa','GPA (optional)','3.8')}</div>`:''}
+      <div class="ed-grid dates">${month('start','Start')}${e.current?`<div class="field"><span>End</span><div class="present">Present</div></div>`:month('end','End')}<label class="check"><input type="checkbox" data-ch="expCurrent" data-id="${e.id}" ${e.current?'checked':''}> ${edu?'In progress':'I currently do this'}</label></div>`;
   }
-  return `<article class="exp ${ui.fresh===e.id?'fresh':''}" style="--tc:var(--t-${e.type})" data-exp="${e.id}">
-    <div class="spine"><span>${TYPES[e.type].label}</span></div>
-    <div class="exp-body"><div class="exp-head">${head}${expActions(e,col)}</div>${body}</div></article>`;
+  const bl=form==='cite'?'':`<div class="ed-sec"><div class="ed-sec-head"><h3>${edu?'Details':form==='line'?'Details (optional)':'Bullets'}</h3><span class="muted small">${edu?'Coursework, thesis, activities':form==='line'?'One line about what it recognized':'Drag to reorder. Each bullet can be switched on or off per resume.'}</span></div>
+    <div class="bullets" data-list="${e.id}">${e.bullets.map(b=>tileHTML(e,b)).join('')}</div>
+    <button class="btn sm" data-act="addBullet" data-id="${e.id}" style="margin-top:8px">${I.plus}${edu?'Add a detail':form==='line'?'Add a detail line':'Add a bullet'}</button></div>`;
+  return `<div class="ed-top"><div class="ed-type"><span class="muted small">Type</span>${typeSelect(e)}</div><span class="spacer"></span>
+      <button class="icon-btn" data-act="expMove" data-id="${e.id}" data-d="-1" aria-label="Move up in list" title="Move up in list">${I.up}</button>
+      <button class="icon-btn" data-act="expMove" data-id="${e.id}" data-d="1" aria-label="Move down in list" title="Move down in list">${I.down}</button>
+      <button class="icon-btn" data-act="dupExp" data-id="${e.id}" aria-label="Duplicate" title="Duplicate">${I.copy}</button>
+      <button class="icon-btn danger" data-act="delExp" data-id="${e.id}" aria-label="Delete entry" title="Delete entry">${I.trash}</button></div>
+    <div class="ed-fields">${fields}</div>${bl}
+    <div class="ed-sec used"><div class="ed-sec-head"><h3>Used in</h3></div>
+      <div class="row">${used.map(r=>`<button class="chip-btn" data-act="openResume" data-id="${r.id}">${esc(r.name)}</button>`).join('')||'<span class="muted small">Not on any resume or CV yet.</span>'}
+      ${notIn.length?`<select data-ch="addToResume" data-id="${e.id}" style="width:auto" aria-label="Add to a resume"><option value="">+ Add to…</option>${notIn.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('')}</select>`:''}</div></div>`;
 }
 function coachHTML(text){
   const c=coach(text);
@@ -1339,16 +1405,17 @@ function coachHTML(text){
 }
 function tileHTML(e,b){
   const tagOpts=S.skills.filter(s=>!b.tags.includes(s.id));
+  const showCoach=formOf(e)==='entry'&&e.type!=='education';
   return `<div class="tile" data-bid="${b.id}" data-eid="${e.id}">
-    <div class="grip" draggable="true" title="Drag to reorder" aria-hidden="true"><i></i></div>
-    <textarea class="auto" rows="1" data-in="bullet" data-eid="${e.id}" data-bid="${b.id}" placeholder="What you did, and what changed because of it" aria-label="Bullet">${esc(b.text)}</textarea>
+    <div class="grip" draggable="true" title="Drag to reorder" aria-hidden="true">${GRIP}</div>
+    <div class="tile-main">
+    <textarea class="auto" rows="1" data-in="bullet" data-eid="${e.id}" data-bid="${b.id}" placeholder="${showCoach?'What you did, and what changed because of it':'Add a detail'}" aria-label="Bullet">${esc(b.text)}</textarea>
     <div class="tile-foot">
-      ${formOf(e)==='entry'&&e.type!=='education'?`<span class="coach" style="display:contents">${coachHTML(b.text)}</span>`:'<span style="flex:1"></span>'}
-      <span class="chips">${b.tags.map(id=>skillById(id)).filter(Boolean).map(s=>`<span class="chip">${esc(s.name)}<button data-act="untag" data-eid="${e.id}" data-bid="${b.id}" data-id="${s.id}" aria-label="Remove ${esc(s.name)}">×</button></span>`).join('')}</span>
+      ${showCoach?`<span class="coach">${coachHTML(b.text)}</span>`:'<span class="coach"></span>'}
+      <span class="chips">${b.tags.map(id=>skillById(id)).filter(Boolean).map(s=>`<span class="chip plain">${esc(s.name)}<button data-act="untag" data-eid="${e.id}" data-bid="${b.id}" data-id="${s.id}" aria-label="Remove ${esc(s.name)}">×</button></span>`).join('')}</span>
       ${tagOpts.length?`<select class="tag-add" data-ch="tagAdd" data-eid="${e.id}" data-bid="${b.id}" aria-label="Tag a skill"><option value="">+ skill</option>${tagOpts.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select>`:''}
-      <button class="icon-btn" data-act="moveBullet" data-eid="${e.id}" data-bid="${b.id}" data-d="-1" aria-label="Move up" style="width:26px;height:26px">${I.up}</button>
-      <button class="icon-btn danger" data-act="delBullet" data-eid="${e.id}" data-bid="${b.id}" aria-label="Delete bullet" style="width:26px;height:26px">${I.trash}</button>
-    </div>
+      <span class="tile-acts"><button class="icon-btn" data-act="dupBullet" data-eid="${e.id}" data-bid="${b.id}" aria-label="Duplicate bullet" title="Duplicate, to write a variation">${I.copy}</button><button class="icon-btn" data-act="moveBullet" data-eid="${e.id}" data-bid="${b.id}" data-d="-1" aria-label="Move up" title="Move up">${I.up}</button><button class="icon-btn danger" data-act="delBullet" data-eid="${e.id}" data-bid="${b.id}" aria-label="Delete bullet" title="Delete">${I.trash}</button></span>
+    </div></div>
   </div>`;
 }
 function libSkills(){
@@ -1391,88 +1458,74 @@ function libProfile(){
 }
 
 /* ================= BUILDER ================= */
-function viewBuilder(){
-  const r=curResume();
-  if(!r)return `<div class="empty"><p>No resume versions yet.</p><button class="btn primary" data-act="newResume">Create one</button></div>`;
-  return `<div class="view-head"><div><h1>Resume & CV builder</h1><p class="lede">Drag entries between sections, make your own sections, and switch bullets on and off. Nothing you remove is lost from your library.</p></div></div>
-  <div class="b-top">
-    <select data-ch="resumeSel" aria-label="Resume version">${S.resumes.map(x=>`<option value="${x.id}" ${x.id===r.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
-    <input data-in="resume" data-k="name" value="${esc(r.name)}" aria-label="Version name" style="max-width:220px">
-    <button class="btn sm" data-act="newResume">${I.plus}New</button>
-    <button class="btn sm" data-act="dupResume">${I.copy}Duplicate</button>
-    ${S.resumes.length>1?`<button class="btn sm danger" data-act="delResume">${I.trash}Delete</button>`:''}
-    <span class="spacer"></span>
-    <button class="btn sm" data-act="copyText" title="Plain text for online application forms">${I.copy}Copy as plain text</button>
-    <button class="btn sm" data-act="wordDoc" title="Opens in Microsoft Word or Google Docs">${I.builder}Word file</button>
-    <button class="btn sm primary" data-act="print">${I.print}Save as PDF</button>
-  </div>
-  <div class="builder">
-    <div class="b-blocks">${builderBlocks(r)}</div>
-    <div class="b-paper"><div class="paper-stage">
-      <div class="paper-info"><span id="pageInfo"></span><label class="row small" style="gap:6px;cursor:pointer"><input type="checkbox" data-ch="showMarks" ${ui.showMarks?'checked':''}>Highlight job keywords</label></div>
-      <div class="paper-wrap" id="paperWrap"><div class="paper" id="paper"></div></div>
-    </div></div>
-    <div class="b-side">${builderDesign(r)}<section class="panel" id="matchPanel"></section></div>
-  </div>`;
-}
 const GRIP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
-const KIND_LABEL={summary:'Summary',skills:'Skills list',certs:'Certifications',entries:''};
+const KIND_LABEL={summary:'Summary',skills:'Skills',certs:'Certifications',entries:''};
 function builderBlocks(r){
-  const hl=ui.hlSkill;
-  let h='';
+  const allClosed=r.sections.every(s=>ui.secClosed.has(s.id));
+  let h=`<div class="bb-tools"><span class="small muted">${plural(r.sections.filter(s=>s.on).length,'section')} shown</span><span class="spacer"></span><button class="btn ghost sm" data-act="toggleAllSecs">${allClosed?'Expand all':'Collapse all'}</button></div>`;
   h+=r.sections.map((sec,i)=>sectionCard(r,sec,i)).join('');
-  h+=`<button class="btn" data-act="addSection" style="width:100%;margin:2px 0 12px">${I.plus}Add a section</button>`;
+  h+=`<button class="btn add-sec" data-act="addSection">${I.plus}Add a section</button>`;
   const unplaced=S.experiences.filter(e=>!r.picks[e.id]);
-  if(unplaced.length)h+=`<div class="panel tray"><h3>Not on this resume</h3><p class="small muted" style="margin:2px 0 8px">Drag one into a section above, or pick a section for it.</p>${unplaced.map(e=>`<div class="bentry" style="--tc:var(--t-${e.type})" data-entry="${e.id}" data-sec="">
-      <div class="bentry-head"><span class="drag-handle" draggable="true" data-drag-entry="${e.id}" data-from="" title="Drag into a section" aria-hidden="true">${GRIP}</span><div class="txt"><b>${esc(entryLabel(e))}</b><small>${esc(entrySub(e))}</small></div></div>
-      <div class="bentry-foot"><select data-ch="moveEntry" data-id="${e.id}" aria-label="Add to section"><option value="">Add to…</option>${r.sections.filter(s=>s.kind==='entries').map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select></div></div>`).join('')}</div>`;
+  if(unplaced.length)h+=`<div class="tray"><div class="tray-head"><h3>Not on this ${r.doc==='cv'?'CV':'resume'}</h3><span class="muted small">${unplaced.length}</span></div><p class="small muted" style="margin:0 0 8px">Drag into a section, or choose where it goes.</p>${unplaced.map(e=>`<div class="bentry" data-entry="${e.id}" data-sec="">
+      <div class="bentry-head"><span class="drag-handle" draggable="true" data-drag-entry="${e.id}" data-from="" title="Drag into a section" aria-hidden="true">${GRIP}</span><div class="txt"><b>${esc(entryLabel(e))}</b><small>${esc([TYPES[e.type].label,entrySub(e)].filter(Boolean).join(', '))}</small></div>
+      <select class="mini-sel" data-ch="moveEntry" data-id="${e.id}" aria-label="Add to section"><option value="">Add to…</option>${r.sections.filter(s=>s.kind==='entries').map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select></div></div>`).join('')}</div>`;
   return h;
 }
 function sectionCard(r,sec,i){
-  const hl=ui.hlSkill;let body='';
+  const closed=ui.secClosed.has(sec.id);let body='',count='';
   if(sec.kind==='summary'){
-    body=S.summaries.map(s=>`<label class="pick"><input type="radio" name="sum" data-ch="pickSummary" value="${s.id}" ${r.summaryId===s.id?'checked':''}><span class="txt"><b>${esc(s.label)}</b><small>${esc(s.text.slice(0,90))}${s.text.length>90?'…':''}</small></span></label>`).join('')+`<label class="pick"><input type="radio" name="sum" data-ch="pickSummary" value="" ${!r.summaryId?'checked':''}><span class="txt muted">No summary</span></label>`;
+    const s=S.summaries.find(x=>x.id===r.summaryId);count=s?esc(s.label):'None';
+    body=S.summaries.map(s=>`<label class="pick"><input type="radio" name="sum" data-ch="pickSummary" value="${s.id}" ${r.summaryId===s.id?'checked':''}><span class="txt"><b>${esc(s.label)}</b><small>${esc(plain(s.text).slice(0,110))}${s.text.length>110?'…':''}</small></span></label>`).join('')+`<label class="pick"><input type="radio" name="sum" data-ch="pickSummary" value="" ${!r.summaryId?'checked':''}><span class="txt muted">No summary</span></label>`+(S.summaries.length?'':`<p class="small muted">Write summaries in Block library, Summaries.</p>`);
   }else if(sec.kind==='skills'){
-    body=`<div class="chips" style="padding:4px 0">${S.skills.map(s=>`<button class="chip-btn ${r.skillIds.includes(s.id)?'on':''}" data-act="pickSkill" data-id="${s.id}" aria-pressed="${r.skillIds.includes(s.id)}">${esc(s.name)}</button>`).join('')||'<span class="small muted">Add skills in the library.</span>'}</div>`;
+    count=`${r.skillIds.length} of ${S.skills.length}`;
+    body=S.skills.length?`<div class="row" style="margin-bottom:6px"><button class="btn ghost sm" data-act="skillsAll" data-v="1">Select all</button><button class="btn ghost sm" data-act="skillsAll" data-v="0">None</button></div><div class="chips">${S.skills.map(s=>`<button class="chip-btn ${r.skillIds.includes(s.id)?'on':''}" data-act="pickSkill" data-id="${s.id}" aria-pressed="${r.skillIds.includes(s.id)}">${esc(s.name)}</button>`).join('')}</div>`:'<p class="small muted">Add skills in Block library, Skills.</p>';
   }else if(sec.kind==='certs'){
-    body=S.certs.map(c=>`<label class="pick"><input type="checkbox" data-ch="pickCert" data-id="${c.id}" ${r.certIds.includes(c.id)?'checked':''}><span class="txt">${esc(c.name)}<small>${esc(c.issuer)}</small></span></label>`).join('')||'<p class="small muted">Add certifications in the library.</p>';
+    count=`${r.certIds.length} of ${S.certs.length}`;
+    body=S.certs.map(c=>`<label class="pick"><input type="checkbox" data-ch="pickCert" data-id="${c.id}" ${r.certIds.includes(c.id)?'checked':''}><span class="txt">${esc(c.name)}<small>${esc(c.issuer)}</small></span></label>`).join('')||'<p class="small muted">Add certifications in Block library, Profile & certifications.</p>';
   }else{
+    count=plural(sec.items.length,'entry','entries');
     const others=S.experiences.filter(e=>!sec.items.includes(e.id));
-    body=(sec.items.length?sec.items.map(id=>expById(id)).filter(Boolean).map(e=>entryCard(r,sec,e,hl)).join(''):`<div class="drop-zone">Drag entries here</div>`)+
-      `<div class="add-entry">${others.length?`<select data-ch="addEntry" data-sec="${sec.id}" aria-label="Add an entry to ${esc(sec.title)}"><option value="">+ Add an entry…</option>${Object.entries(TYPES).map(([t,v])=>{const xs=others.filter(e=>e.type===t);return xs.length?`<optgroup label="${v.label}">${xs.map(e=>{const from=entrySec(r,e.id);return `<option value="${e.id}">${esc(entryLabel(e))}${formOf(e)!=='cite'&&e.org?', '+esc(e.org):''}${from?` (from ${esc(from.title)})`:''}</option>`}).join('')}</optgroup>`:''}).join('')}</select>`:''}${sec.items.length>1?`<button class="btn ghost sm" data-act="secSortDate" data-sec="${sec.id}" title="Newest first">Sort by date</button>`:''}</div>`;
+    body=(sec.items.length?sec.items.map(id=>expById(id)).filter(Boolean).map(e=>entryCard(r,sec,e)).join(''):`<div class="drop-zone">Drag entries here, or add one below</div>`)+
+      `<div class="add-entry">${others.length?`<select data-ch="addEntry" data-sec="${sec.id}" aria-label="Add an entry to ${esc(sec.title)}"><option value="">+ Add an entry…</option>${Object.entries(TYPES).map(([t,v])=>{const xs=others.filter(e=>e.type===t);return xs.length?`<optgroup label="${v.label}">${xs.map(e=>{const from=entrySec(r,e.id);return `<option value="${e.id}">${esc(entryLabel(e))}${formOf(e)!=='cite'&&e.org?', '+esc(e.org):''}${from?` (now in ${esc(from.title)})`:''}</option>`}).join('')}</optgroup>`:''}).join('')}</select>`:''}${sec.items.length>1?`<button class="btn ghost sm" data-act="secSortDate" data-sec="${sec.id}" title="Newest first">Sort by date</button>`:''}</div>`;
   }
-  return `<div class="bsec ${sec.on?'':'off'}" data-secid="${sec.id}">
+  return `<div class="bsec ${sec.on?'':'off'} ${closed?'closed':''}" data-secid="${sec.id}">
     <div class="bsec-head">
       <span class="drag-handle" draggable="true" data-drag-sec="${sec.id}" title="Drag to reorder sections" aria-hidden="true">${GRIP}</span>
-      <label class="switch" title="${sec.on?'Hide':'Show'} section"><input type="checkbox" data-ch="secOn" data-sec="${sec.id}" ${sec.on?'checked':''} aria-label="Show ${esc(sec.title)}"><span></span></label>
+      <button class="icon-btn chev" data-act="secToggle" data-sec="${sec.id}" aria-expanded="${!closed}" aria-label="${closed?'Expand':'Collapse'} ${esc(sec.title)}">${closed?I.chevRight:I.chev}</button>
       <input class="q bsec-title" data-in="secTitle" data-sec="${sec.id}" value="${esc(sec.title)}" aria-label="Section title">
-      ${KIND_LABEL[sec.kind]&&KIND_LABEL[sec.kind]!==sec.title?`<span class="bsec-kind">${KIND_LABEL[sec.kind]}</span>`:''}
-      <button class="icon-btn" data-act="secMove" data-sec="${sec.id}" data-d="-1" ${i===0?'disabled':''} aria-label="Move section up">${I.up}</button>
-      <button class="icon-btn" data-act="secMove" data-sec="${sec.id}" data-d="1" ${i===r.sections.length-1?'disabled':''} aria-label="Move section down">${I.down}</button>
-      ${sec.kind==='entries'?`<button class="icon-btn danger" data-act="delSection" data-sec="${sec.id}" aria-label="Remove section">${I.trash}</button>`:''}
-    </div><div class="bsec-body" data-drop-sec="${sec.kind==='entries'?sec.id:''}">${body}</div></div>`;
+      <span class="bsec-count">${count}</span>
+      <label class="switch" title="${sec.on?'Showing on the page':'Hidden from the page'}"><input type="checkbox" data-ch="secOn" data-sec="${sec.id}" ${sec.on?'checked':''} aria-label="Show ${esc(sec.title)} on the page"><span></span></label>
+      <details class="more"><summary class="icon-btn" aria-label="More for ${esc(sec.title)}">${I.dots}</summary><div class="menu">
+        <button data-act="secMove" data-sec="${sec.id}" data-d="-1" ${i===0?'disabled':''}>${I.up}Move up</button>
+        <button data-act="secMove" data-sec="${sec.id}" data-d="1" ${i===r.sections.length-1?'disabled':''}>${I.down}Move down</button>
+        ${sec.kind==='entries'?`<button data-act="delSection" data-sec="${sec.id}" class="danger">${I.trash}Remove section</button>`:''}
+      </div></details>
+    </div>${closed?'':`<div class="bsec-body" data-drop-sec="${sec.kind==='entries'?sec.id:''}">${body}</div>`}</div>`;
 }
-function entryCard(r,sec,e,hl){
+function entryCard(r,sec,e){
   const p=r.picks[e.id]||[];
   const on=p.map(id=>e.bullets.find(b=>b.id===id)).filter(Boolean), off=e.bullets.filter(b=>!p.includes(b.id));
   const idx=sec.items.indexOf(e.id);
-  const bp=(b,checked)=>{const c=coach(b.text);return `<label class="pick pick-b ${hl&&b.tags.includes(hl)?'hl':''}" data-pb="${b.id}" data-eid="${e.id}">${checked?`<span class="bh" draggable="true" data-drag-bullet="${b.id}" data-eid="${e.id}" title="Drag to reorder" aria-hidden="true">⋮⋮</span>`:'<span class="bh"></span>'}<input type="checkbox" data-ch="pickBullet" data-eid="${e.id}" data-bid="${b.id}" ${checked?'checked':''}><span class="txt">${esc(b.text||'Empty block')}</span><i class="sdot s${c.score}" title="${esc(c.tip)}"></i></label>`};
+  const bp=(b,checked)=>{const c=coach(b.text);const showDot=formOf(e)==='entry'&&e.type!=='education';return `<label class="pick pick-b ${checked?'':'unpicked'}" data-pb="${b.id}" data-eid="${e.id}">${checked?`<span class="bh" draggable="true" data-drag-bullet="${b.id}" data-eid="${e.id}" title="Drag to reorder" aria-hidden="true">${GRIP}</span>`:'<span class="bh"></span>'}<input type="checkbox" data-ch="pickBullet" data-eid="${e.id}" data-bid="${b.id}" ${checked?'checked':''}><span class="txt">${esc(plain(b.text)||'Empty bullet')}</span>${showDot?`<i class="sdot s${c.score}" title="${esc(c.tip)}"></i>`:''}</label>`};
   const moveTo=r.sections.filter(s=>s.kind==='entries'&&s.id!==sec.id);
-  return `<div class="bentry" style="--tc:var(--t-${e.type})" data-entry="${e.id}" data-sec="${sec.id}">
+  return `<div class="bentry" data-entry="${e.id}" data-sec="${sec.id}">
     <div class="bentry-head"><span class="drag-handle" draggable="true" data-drag-entry="${e.id}" data-from="${sec.id}" title="Drag to move" aria-hidden="true">${GRIP}</span>
-      <div class="txt"><b>${esc(entryLabel(e))}</b><small>${esc([entrySub(e),e.bullets.length?`${on.length}/${e.bullets.length} bullets`:''].filter(Boolean).join(', '))}</small></div>
-      <button class="icon-btn" data-act="entryMove" data-sec="${sec.id}" data-id="${e.id}" data-d="-1" ${idx===0?'disabled':''} aria-label="Move up">${I.up}</button>
-      <button class="icon-btn" data-act="entryMove" data-sec="${sec.id}" data-id="${e.id}" data-d="1" ${idx===sec.items.length-1?'disabled':''} aria-label="Move down">${I.down}</button>
-      <button class="icon-btn danger" data-act="removeEntry" data-id="${e.id}" aria-label="Take off this resume">${I.x}</button></div>
-    <div class="bbul">${on.map(b=>bp(b,true)).join('')}${off.map(b=>bp(b,false)).join('')}</div>
-    ${moveTo.length?`<div class="bentry-foot"><select data-ch="moveEntry" data-id="${e.id}" aria-label="Move to another section"><option value="">Move to…</option>${moveTo.map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select></div>`:''}
+      <div class="txt"><b>${esc(entryLabel(e))}</b><small>${esc([entrySub(e),e.bullets.length?`${on.length} of ${e.bullets.length} bullets`:''].filter(Boolean).join(', '))}</small></div>
+      <details class="more"><summary class="icon-btn" aria-label="More for ${esc(entryLabel(e))}">${I.dots}</summary><div class="menu">
+        <button data-act="entryMove" data-sec="${sec.id}" data-id="${e.id}" data-d="-1" ${idx===0?'disabled':''}>${I.up}Move up</button>
+        <button data-act="entryMove" data-sec="${sec.id}" data-id="${e.id}" data-d="1" ${idx===sec.items.length-1?'disabled':''}>${I.down}Move down</button>
+        ${moveTo.map(s=>`<button data-act="entryTo" data-id="${e.id}" data-sec="${s.id}">${I.next}Move to ${esc(s.title)}</button>`).join('')}
+        <button data-act="editEntry" data-id="${e.id}">${I.ext}Edit in library</button>
+        <button data-act="removeEntry" data-id="${e.id}" class="danger">${I.x}Take off this ${r.doc==='cv'?'CV':'resume'}</button>
+      </div></details></div>
+    ${e.bullets.length?`<div class="bbul">${on.map(b=>bp(b,true)).join('')}${off.map(b=>bp(b,false)).join('')}</div>`:''}
   </div>`;
 }
 function builderDesign(r){
   const tpl=(k,l,mini)=>`<button class="tpl ${r.template===k?'on':''}" data-act="setR" data-k="template" data-v="${k}" aria-pressed="${r.template===k}"><div class="mini">${mini}</div>${l}</button>`;
   const st=r.st,pre=presetOf(st);
   const sl=(k,l,min,max,step,fmt)=>`<label class="slider-row"><span>${l}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${st[k]}" data-in="rst" data-k="${k}" aria-label="${l}"><b data-rst="${k}">${fmt(st[k])}</b></label>`;
-  return `<section class="panel"><div class="panel-head"><h2>Design</h2></div>
+  return `<div class="design">
     <div class="side-sec"><span>Layout</span><div class="tpls">
       ${tpl('ivy','Ivy','<i class="h" style="width:55%;margin:0 auto 1px"></i><i style="width:75%;margin:0 auto 3px;height:2px"></i><i class="h" style="height:2px;background:#333"></i><div style="display:flex;justify-content:space-between"><i class="h" style="width:45%;height:3px"></i><i style="width:20%"></i></div><i style="width:90%"></i><i style="width:80%"></i><i class="h" style="height:2px;background:#333;margin-top:2px"></i><i style="width:85%"></i>')}
       ${tpl('classic','Classic','<i class="h" style="width:60%;margin:0 auto"></i><i style="width:80%;margin:0 auto 3px"></i><i class="a"></i><i></i><i style="width:85%"></i><i class="a"></i><i></i>')}
@@ -1488,7 +1541,7 @@ function builderDesign(r){
         ${sl('gap','Between sections',.4,1.6,.05,v=>Math.round(v*100)+'%')}
         ${sl('pad','Page margins',30,96,2,v=>(v/96).toFixed(2)+' in')}
       </div></details></div>
-  </section>`;
+  </div>`;
 }
 const RST_FMT={fs:v=>(v*.75).toFixed(1)+' pt',lh:v=>(+v).toFixed(2),gap:v=>Math.round(v*100)+'%',pad:v=>(v/96).toFixed(2)+' in'};
 function matchResHTML(r){
@@ -1502,15 +1555,40 @@ function matchResHTML(r){
       ${m.sugg.map(x=>`<div class="sugg-item"><p>${esc(x.b.text)}</p><div class="row"><span class="small muted" style="flex:1">${esc(x.e.role)}, covers ${x.hits.map(esc).join(', ')}</span><button class="btn sm" data-act="addSugg" data-eid="${x.e.id}" data-bid="${x.b.id}">${I.plus}Add</button></div></div>`).join('')}
     </div></div>`:''}`;
 }
+function viewBuilder(){
+  const r=curResume();
+  if(!r)return `<div class="empty"><p>No resume versions yet.</p><button class="btn primary" data-act="newResume">Create one</button></div>`;
+  const m=r.jd.trim()?matchResume(r):null;
+  const tab=ui.btab||'content';
+  const tabs=[['content','Content'],['design','Design'],['tailor','Tailor to a job'+(m?` <span class="badge">${m.score}%</span>`:'')]];
+  return `<div class="b-top">
+    <div class="b-ver"><select data-ch="resumeSel" aria-label="Choose a version">${S.resumes.map(x=>`<option value="${x.id}" ${x.id===r.id?'selected':''}>${esc(x.name)}${x.doc==='cv'?' (CV)':''}</option>`).join('')}</select>
+      <input data-in="resume" data-k="name" value="${esc(r.name)}" aria-label="Rename this version" title="Rename this version"></div>
+    <div class="btn-group"><button class="btn sm" data-act="newResume">${I.plus}New</button><button class="btn sm" data-act="dupResume">${I.copy}Duplicate</button>${S.resumes.length>1?`<button class="btn sm danger" data-act="delResume" aria-label="Delete this version">${I.trash}</button>`:''}</div>
+    <span class="spacer"></span>
+    <div class="btn-group"><button class="btn sm" data-act="copyText" title="Plain text for online application forms">Copy text</button><button class="btn sm" data-act="wordDoc" title="Opens in Microsoft Word or Google Docs">Word</button><button class="btn sm primary" data-act="print">${I.print}Save as PDF</button></div>
+  </div>
+  <div class="builder">
+    <div class="bpanel">
+      <div class="tabs btabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" data-act="btab" data-k="${k}">${l}</button>`).join('')}</div>
+      <div class="bpanel-body">${tab==='content'?builderBlocks(r):tab==='design'?builderDesign(r):'<div id="matchPanel"></div>'}</div>
+    </div>
+    <div class="b-paper"><div class="paper-stage">
+      <div class="paper-info"><span id="pageInfo"></span><span class="spacer"></span>${r.jd.trim()?`<label class="row small" style="gap:6px;cursor:pointer"><input type="checkbox" data-ch="showMarks" ${ui.showMarks?'checked':''}>Highlight job keywords</label>`:'<span class="small muted">Click anything on the page to edit it</span>'}</div>
+      <div class="paper-wrap" id="paperWrap"><div class="paper" id="paper"></div></div>
+    </div></div>
+  </div>`;
+}
 function renderMatch(){
   const r=curResume(),el=$('#matchPanel');if(!el||!r)return;
   const withJD=S.jobs.filter(j=>j.jd&&j.jd.trim());
-  el.innerHTML=`<div class="panel-head"><h2>Tailor to a job</h2></div>
+  el.innerHTML=`<p class="small muted" style="margin:0 0 10px">Paste a job description to see which of its key terms this version covers, and which blocks in your library would fill the gaps.</p>
     ${withJD.length?`<select data-ch="loadJD" aria-label="Load a saved job description" style="margin-bottom:8px"><option value="">Load from a saved application…</option>${withJD.map(j=>`<option value="${j.id}">${esc(j.company)}, ${esc(j.role)}</option>`).join('')}</select>`:''}
-    <textarea id="jdBox" rows="6" data-in="resume" data-k="jd" placeholder="Paste a job description to see which of its key terms your page covers.">${esc(r.jd)}</textarea>
+    <textarea id="jdBox" rows="7" data-in="resume" data-k="jd" placeholder="Paste the job description here">${esc(r.jd)}</textarea>
+    ${r.jd.trim()?`<button class="btn ghost sm" data-act="clearJD" style="margin-top:6px">Clear</button>`:''}
     <div id="matchRes">${matchResHTML(r)}</div>`;
 }
-function updateMatchOnly(){const b=$('#matchRes');if(b)b.innerHTML=matchResHTML(curResume())}
+function updateMatchOnly(){const r=curResume(),b=$('#matchRes');if(b)b.innerHTML=matchResHTML(r);const t=$('[data-act="btab"][data-k="tailor"]');if(t){const m=r.jd.trim()?matchResume(r):null;t.innerHTML='Tailor to a job'+(m?` <span class="badge">${m.score}%</span>`:'')}}
 function renderPaper(){
   const r=curResume();const paper=$('#paper');if(!paper||!r)return;
   paper.innerHTML=resumeHTML(r);
@@ -1528,9 +1606,28 @@ function scalePaper(){
   const pages=Math.max(1,Math.ceil((content-2)/usable));
   for(let p=1;p<pages;p++){const d=document.createElement('div');d.className='pbreak';d.style.top=(pad+usable*p)+'px';d.innerHTML=`<span>Page ${p+1}</span>`;paper.appendChild(d)}
   wrap.style.height=(Math.max(h,1056)*sc)+'px';
-  const info=$('#pageInfo');if(!info)return;
+  ui.pages=pages;
+  const info=$('#pageInfo');if(!info)return pages;
   if(r.doc==='cv')info.innerHTML=`<span class="chip plain">Academic CV, ${plural(pages,'page')}</span>`;
-  else info.innerHTML=pages===1?`<span class="chip good">Fits on one page</span>`:`<span class="chip warn">Runs to ${pages} pages</span> <span class="muted">Turn off a few blocks or use Tight spacing.</span>`;
+  else info.innerHTML=pages===1?`<span class="chip good">Fits on one page</span>`:`<span class="chip warn">Runs to ${pages} pages</span> <button class="btn sm" data-act="fitPage">Fit to one page</button>`;
+  return pages;
+}
+function fitOnePage(){
+  const r=curResume(),orig={...r.st};
+  const steps=[s=>s.gap=Math.min(s.gap,.8),s=>s.lh=Math.min(s.lh,1.22),s=>s.pad=Math.min(s.pad,46),s=>s.fs=Math.max(12.75,s.fs-.25),s=>s.gap=Math.min(s.gap,.6),s=>s.lh=Math.min(s.lh,1.16),s=>s.pad=Math.min(s.pad,40),s=>s.fs=Math.max(12.5,s.fs-.25),s=>s.lh=Math.min(s.lh,1.1),s=>s.gap=Math.min(s.gap,.45),s=>s.pad=Math.min(s.pad,34),s=>s.fs=Math.max(12.25,s.fs-.25)];
+  let i=0;renderPaper();
+  while(ui.pages>1&&i<steps.length){steps[i++](r.st);renderPaper()}
+  if(ui.pages>1){r.st=orig;renderPaper();toast('It won’t fit without getting too small. Switch off a few bullets, then try again.');return}
+  ui.undo=JSON.stringify({...S,resumes:S.resumes.map(x=>x===r?{...x,st:orig}:x)});
+  save();render();toast('Now fits on one page',true);
+}
+function paperClick(el){
+  const r=curResume();let sid,eid=el.dataset.eid;
+  if(eid){const sec=entrySec(r,eid);sid=sec&&sec.id}else sid=el.dataset.sid;
+  if(!sid)return;
+  ui.btab='content';ui.secClosed.delete(sid);render();
+  const target=eid?$(`.bpanel [data-entry="${eid}"][data-sec="${sid}"]`):$(`.bpanel [data-secid="${sid}"]`);
+  if(target){target.scrollIntoView({block:'center',behavior:'smooth'});target.classList.remove('flash');void target.offsetWidth;target.classList.add('flash')}
 }
 
 /* ================= JOBS ================= */
@@ -1725,7 +1822,7 @@ function ivStories(){
   return `<div class="row" style="margin-bottom:16px"><p class="muted" style="margin:0;flex:1;min-width:240px">Situation, Task, Action, Result. Keep the Action part the longest and the Result specific.</p><button class="btn primary" data-act="addStory">${I.plus}Add story</button></div>
   <div class="card-list">${S.stories.map(s=>{const used=S.questions.filter(q=>q.storyId===s.id).length;return `<article class="story-card">
     <div class="row" style="flex-wrap:nowrap"><input class="q title" data-in="story" data-id="${s.id}" data-k="title" value="${esc(s.title)}" placeholder="Story title" aria-label="Story title" style="flex:1"><button class="icon-btn danger" data-act="delStory" data-id="${s.id}" aria-label="Delete story">${I.trash}</button></div>
-    <div class="row small"><select data-ch="storyExp" data-id="${s.id}" aria-label="From experience" style="flex:1;width:auto"><option value="">Not linked to an experience</option>${S.experiences.map(e=>`<option value="${e.id}" ${s.expId===e.id?'selected':''}>${esc(e.role)}${e.org?', '+esc(e.org):''}</option>`).join('')}</select><span class="chip plain">Answers ${plural(used,'question')}</span></div>
+    <div class="row small"><select data-ch="storyExp" data-id="${s.id}" aria-label="From experience" style="flex:1;width:auto"><option value="">Not linked to an experience</option>${S.experiences.map(e=>`<option value="${e.id}" ${s.expId===e.id?'selected':''}>${esc(entryLabel(e))}${formOf(e)!=='cite'&&e.org?', '+esc(e.org):''}</option>`).join('')}</select><span class="chip plain">Answers ${plural(used,'question')}</span></div>
     <div class="star">${[['s','S','The situation'],['t','T','Your task or goal'],['a','A','What you did, step by step'],['r','R','The result, with numbers if you have them']].map(([k,L,ph])=>`<div class="star-row"><span class="k">${L}</span><textarea class="auto" rows="2" data-in="story" data-id="${s.id}" data-k="${k}" placeholder="${ph}" aria-label="${ph}">${esc(s[k])}</textarea></div>`).join('')}</div>
   </article>`}).join('')||`<div class="empty"><p>No stories yet. Start with the project you're proudest of.</p></div>`}</div>`;
 }
@@ -1813,7 +1910,9 @@ function render(){
   const v=$('#view');
   ui.narrow=window.innerWidth<820;
   v.classList.toggle('wide',cur==='builder'||cur==='jobs');
+  const keep=['.bpanel-body','.lib-groups'].map(sel=>[sel,$(sel)?.scrollTop||0]);
   v.innerHTML=`<div id="alerts">${alertsHTML()}</div>`+VIEWS[cur][0]();
+  keep.forEach(([sel,t])=>{const el=$(sel);if(el&&t)el.scrollTop=t});
   $('#nav').innerHTML=Object.entries(VIEWS).map(([k,[,l,ic]])=>`<a href="#${k}" class="${k===cur?'on':''}" ${k===cur?'aria-current="page"':''}>${ic}<span>${l}</span></a>`).join('');
   $$('textarea.auto',v).forEach(autosize);
   renderCloudBadge();
@@ -1871,35 +1970,40 @@ async function copy(text){
     let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();return ok}
 }
 function freshQs(){const keep=S;const qs=sampleState().questions.map(q=>({...q,id:uid(),storyId:'',log:[]}));S=keep;return qs}
+function undoPoint(){ui.undo=JSON.stringify(S)}
 function insertPick(r,e,bid){const p=r.picks[e.id]=r.picks[e.id]||[];if(p.includes(bid))return;const order=e.bullets.map(b=>b.id);const at=order.indexOf(bid);let i=p.findIndex(x=>order.indexOf(x)>at);if(i<0)i=p.length;p.splice(i,0,bid)}
 const ACT={
   cycleTheme(){const order=['auto','light','dark'];const curT=localStorage.getItem(TKEY)||'auto';const n=order[(order.indexOf(curT)+1)%3];try{localStorage.setItem(TKEY,n)}catch(e){}applyTheme()},
   closeModal(){closeModal()},
   /* library */
   libTab(el){ui.libTab=el.dataset.k;render()},
-  libFilter(el){ui.libFilter=el.dataset.k;render()},
-  addExp(){
-    const type=$('#newExpType')?.value||(ui.libFilter!=='all'?ui.libFilter:'work');
+
+  addExp(el){
+    const type=(el&&el.dataset&&el.dataset.k)||$('#newExpType')?.value||'work';
     const e={id:uid(),type,role:'',org:'',location:'',start:'',end:'',current:false,honors:'',gpa:'',amount:'',citation:'',bullets:TYPES[type].form==='entry'?[{id:uid(),text:'',tags:[]}]:[]};
-    S.experiences.unshift(e);if(ui.libFilter!=='all'&&ui.libFilter!==type)ui.libFilter=type;
-    ui.libTab='experience';ui.libQuery='';ui.fresh=e.id;save();render();ui.fresh=null;focusAfter(`[data-exp="${e.id}"] ${TYPES[type].form==='cite'?'textarea':'input.role'}`);
+    const last=S.experiences.map(x=>x.type).lastIndexOf(type);S.experiences.splice(last+1,0,e);
+    ui.libTab='experience';ui.libQuery='';ui.libSel=e.id;ui.libShowEditor=true;ui.fresh=e.id;save();go('library');ui.fresh=null;
+    focusAfter(`.lib-edit ${TYPES[type].form==='cite'?'textarea':'input[data-k="role"]'}`);
   },
-  toggleExp(el){const id=el.dataset.id;ui.collapsed.has(id)?ui.collapsed.delete(id):ui.collapsed.add(id);render()},
-  dupExp(el){const e=expById(el.dataset.id);const c=JSON.parse(JSON.stringify(e));c.id=uid();c.bullets.forEach(b=>b.id=uid());c.role=(c.role||'')+' (copy)';S.experiences.splice(S.experiences.indexOf(e)+1,0,c);save();render();toast('Experience duplicated')},
-  delExp(el){const e=expById(el.dataset.id);confirmBox(`Delete “${esc(e.role||'this experience')}” and its ${plural(e.bullets.length,'block')}? It will be removed from every resume that uses it.`,()=>{S.experiences=S.experiences.filter(x=>x!==e);S.resumes.forEach(r=>unplaceEntry(r,e.id));S.stories.forEach(s=>{if(s.expId===e.id)s.expId=''});save();render();toast('Experience deleted')})},
+  libSel(el){ui.libSel=el.dataset.id;ui.libShowEditor=true;render();if(ui.narrow)window.scrollTo(0,0)},
+  libBack(){ui.libShowEditor=false;render()},
+
+  dupExp(el){const e=expById(el.dataset.id);const c=JSON.parse(JSON.stringify(e));c.id=uid();c.bullets.forEach(b=>b.id=uid());c.role=(c.role||'')+' (copy)';if(c.citation)c.citation+=' (copy)';S.experiences.splice(S.experiences.indexOf(e)+1,0,c);ui.libSel=c.id;save();render();toast('Duplicated. You’re editing the copy.')},
+  delExp(el){const e=expById(el.dataset.id);undoPoint();const i=S.experiences.indexOf(e);S.experiences=S.experiences.filter(x=>x!==e);S.resumes.forEach(r=>unplaceEntry(r,e.id));S.stories.forEach(s=>{if(s.expId===e.id)s.expId=''});ui.libSel=(S.experiences[i]||S.experiences[i-1]||{}).id||null;save();render();toast(`Deleted “${entryLabel(e)}”`,true)},
   addBullet(el){const e=expById(el.dataset.id);const b={id:uid(),text:'',tags:[]};e.bullets.push(b);save();render();focusAfter(`textarea[data-bid="${b.id}"]`)},
   untag(el){const[,b]=findB(el.dataset.eid,el.dataset.bid);b.tags=b.tags.filter(t=>t!==el.dataset.id);save();render()},
   moveBullet(el){const[e,b]=findB(el.dataset.eid,el.dataset.bid);const i=e.bullets.indexOf(b),j=i+ +el.dataset.d;if(j<0||j>=e.bullets.length)return;[e.bullets[i],e.bullets[j]]=[e.bullets[j],e.bullets[i]];save();render()},
-  delBullet(el){const[e,b]=findB(el.dataset.eid,el.dataset.bid);const go2=()=>{e.bullets=e.bullets.filter(x=>x!==b);S.resumes.forEach(r=>{if(r.picks[e.id])r.picks[e.id]=r.picks[e.id].filter(x=>x!==b.id)});save();render()};b.text.trim()?confirmBox('Delete this bullet block? It will be removed from every resume that uses it.',go2):go2()},
-  jumpBullet(el){const b=allBullets().find(x=>x.b.id===el.dataset.id);if(!b)return;ui.libTab='experience';ui.libFilter='all';ui.collapsed.delete(b.e.id);go('library');focusAfter(`textarea[data-bid="${b.b.id}"]`)},
+  delBullet(el){const[e,b]=findB(el.dataset.eid,el.dataset.bid);if(b.text.trim())undoPoint();e.bullets=e.bullets.filter(x=>x!==b);S.resumes.forEach(r=>{if(r.picks[e.id])r.picks[e.id]=r.picks[e.id].filter(x=>x!==b.id)});save();render();if(b.text.trim())toast('Bullet deleted',true)},
+  dupBullet(el){const[e,b]=findB(el.dataset.eid,el.dataset.bid);const c={id:uid(),text:b.text,tags:[...b.tags]};e.bullets.splice(e.bullets.indexOf(b)+1,0,c);save();render();focusAfter(`textarea[data-bid="${c.id}"]`)},
+  jumpBullet(el){const b=allBullets().find(x=>x.b.id===el.dataset.id);if(!b)return;ui.libTab='experience';ui.libQuery='';ui.libSel=b.e.id;ui.libShowEditor=true;go('library');focusAfter(`textarea[data-bid="${b.b.id}"]`)},
   addSkill(){const cat=S.skills[S.skills.length-1]?.cat||'Skills';const s={id:uid(),name:'',cat,level:3};S.skills.push(s);save();render();focusAfter(`[data-in="skill"][data-id="${s.id}"][data-k="name"]`)},
-  delSkill(el){const id=el.dataset.id;const go2=()=>{S.skills=S.skills.filter(s=>s.id!==id);allBullets().forEach(({b})=>b.tags=b.tags.filter(t=>t!==id));S.resumes.forEach(r=>r.skillIds=r.skillIds.filter(x=>x!==id));save();render()};allBullets().some(x=>x.b.tags.includes(id))?confirmBox('Delete this skill? Its tags will be removed from your bullet blocks.',go2):go2()},
+  delSkill(el){const id=el.dataset.id;undoPoint();S.skills=S.skills.filter(s=>s.id!==id);allBullets().forEach(({b})=>b.tags=b.tags.filter(t=>t!==id));S.resumes.forEach(r=>r.skillIds=r.skillIds.filter(x=>x!==id));save();render();toast('Skill deleted',true)},
   addSummary(){const s={id:uid(),label:'New summary',text:''};S.summaries.push(s);save();render();focusAfter(`textarea[data-id="${s.id}"]`)},
-  delSummary(el){confirmBox('Delete this summary?',()=>{S.summaries=S.summaries.filter(s=>s.id!==el.dataset.id);S.resumes.forEach(r=>{if(r.summaryId===el.dataset.id)r.summaryId=null});save();render()})},
+  delSummary(el){undoPoint();S.summaries=S.summaries.filter(s=>s.id!==el.dataset.id);S.resumes.forEach(r=>{if(r.summaryId===el.dataset.id)r.summaryId=null});save();render();toast('Summary deleted',true)},
   addLink(){S.profile.links.push({id:uid(),label:'',url:''});save();render()},
   delLink(el){S.profile.links=S.profile.links.filter(l=>l.id!==el.dataset.id);save();render()},
   addCert(){S.certs.push({id:uid(),name:'',issuer:'',date:''});save();render()},
-  delCert(el){S.certs=S.certs.filter(c=>c.id!==el.dataset.id);S.resumes.forEach(r=>r.certIds=r.certIds.filter(x=>x!==el.dataset.id));save();render()},
+  delCert(el){undoPoint();S.certs=S.certs.filter(c=>c.id!==el.dataset.id);S.resumes.forEach(r=>r.certIds=r.certIds.filter(x=>x!==el.dataset.id));save();render();toast('Deleted',true)},
   /* builder */
   openResume(el){ui.rid=el.dataset.id;go('builder')},
   newResumeGo(){go('builder');setTimeout(()=>ACT.newResume(),60)},
@@ -1911,7 +2015,7 @@ const ACT={
     S.resumes.push(r);ui.rid=r.id;save();closeModal();go('builder');toast(doc==='cv'?'CV created from your whole library':'New version created. Add entries to its sections.');
   },
   dupResume(){const r=JSON.parse(JSON.stringify(curResume()));r.id=uid();r.name+=' (copy)';S.resumes.push(r);ui.rid=r.id;save();render();toast('Version duplicated')},
-  delResume(){const r=curResume();confirmBox(`Delete the “${esc(r.name)}” version? Your blocks stay in the library.`,()=>{S.resumes=S.resumes.filter(x=>x!==r);S.jobs.forEach(j=>{if(j.resumeId===r.id)j.resumeId=''});ui.rid=S.resumes[0]?.id;save();render()})},
+  delResume(){const r=curResume();undoPoint();S.resumes=S.resumes.filter(x=>x!==r);S.jobs.forEach(j=>{if(j.resumeId===r.id)j.resumeId=''});ui.rid=S.resumes[0]?.id;save();render();toast(`Deleted “${r.name}”`,true)},
   async copyText(){const ok=await copy(resumeText(curResume()));toast(ok?'Plain text copied':'Copy failed. Select the text manually.')},
   print(){
     const r=curResume(),paged=r.template!=='split',m=(r.st.pad/96).toFixed(2);
@@ -1921,7 +2025,7 @@ const ACT={
     const done=()=>{document.title=old;window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
     const go=()=>setTimeout(()=>window.print(),80);document.fonts&&document.fonts.ready?document.fonts.ready.then(go):go();
   },
-  hlSkill(el){ui.hlSkill=ui.hlSkill===el.dataset.id?null:el.dataset.id;render()},
+
   pickSkill(el){const r=curResume(),id=el.dataset.id;r.skillIds.includes(id)?r.skillIds=r.skillIds.filter(x=>x!==id):r.skillIds.push(id);save();render()},
   setR(el){curResume()[el.dataset.k]=el.dataset.v;save();render()},
   /* jobs */
@@ -1933,7 +2037,7 @@ const ACT={
     if(j.resumeId)ui.rid=j.resumeId;const r=curResume();r.jd=j.jd;j.resumeId=r.id;save();
     modalClose=null;closeModal();go('builder');toast(`Matching “${r.name}” against ${j.company}`);
   },
-  delJob(el){const id=el.dataset.id;confirmBox('Delete this application?',()=>{S.jobs=S.jobs.filter(j=>j.id!==id);save();render()})},
+  delJob(el){const id=el.dataset.id;undoPoint();S.jobs=S.jobs.filter(j=>j.id!==id);save();modalClose=null;closeModal();render();toast('Application deleted',true)},
   /* interview */
   ivTab(el){ui.ivTab=el.dataset.k;stopTimer();render()},
   reveal(){ui.reveal=!ui.reveal;render()},
@@ -1953,9 +2057,9 @@ const ACT={
     <div class="row" style="justify-content:flex-end"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="saveQ">Add question</button></div></div>`,null,true);
   },
   saveQ(){const t=$('#nqText').value.trim();if(!t){$('#nqText').focus();return}S.questions.push({id:uid(),cat:$('#nqCat').value,text:t,storyId:'',notes:'',log:[]});save();closeModal();render();toast('Question added')},
-  delQ(el){S.questions=S.questions.filter(q=>q.id!==el.dataset.id);save();render()},
+  delQ(el){undoPoint();S.questions=S.questions.filter(q=>q.id!==el.dataset.id);save();render();toast('Question deleted',true)},
   addStory(){const s={id:uid(),title:'',expId:'',s:'',t:'',a:'',r:''};S.stories.unshift(s);save();render();focusAfter(`[data-in="story"][data-id="${s.id}"][data-k="title"]`)},
-  delStory(el){confirmBox('Delete this story? Questions linked to it will be unlinked.',()=>{S.stories=S.stories.filter(s=>s.id!==el.dataset.id);S.questions.forEach(q=>{if(q.storyId===el.dataset.id)q.storyId=''});save();render()})},
+  delStory(el){undoPoint();S.stories=S.stories.filter(s=>s.id!==el.dataset.id);S.questions.forEach(q=>{if(q.storyId===el.dataset.id)q.storyId=''});save();render();toast('Story deleted',true)},
   /* --- builder: sections & entries --- */
   addTagged(){const r=curResume();let n=0;allBullets().forEach(({e,b})=>{if(!b.tags.includes(ui.hlSkill)||!b.text.trim())return;if(!r.picks[e.id]){placeEntry(r,e.id,homeSectionFor(r,e).id);r.picks[e.id]=[]}if(!r.picks[e.id].includes(b.id)){insertPick(r,e,b.id);n++}});save();render();toast(n?`Added ${plural(n,'block')}`:'Those blocks are already on the page')},
   secMove(el){const r=curResume(),i=r.sections.findIndex(s=>s.id===el.dataset.sec),j=i+ +el.dataset.d;if(j<0||j>=r.sections.length)return;[r.sections[i],r.sections[j]]=[r.sections[j],r.sections[i]];save();render()},
@@ -1970,15 +2074,24 @@ const ACT={
   },
   nsPick(el){$('#nsTitle').value=el.dataset.v;$('#nsTitle').focus()},
   saveSection(){const t=$('#nsTitle').value.trim()||'New section';const r=curResume();const sec={id:uid(),kind:'entries',title:t,on:true,items:[]};const firstEntries=r.sections.findIndex(s=>s.kind==='entries');r.sections.splice(firstEntries<0?r.sections.length:firstEntries,0,sec);save();closeModal();render();toast(`Added “${t}”`);setTimeout(()=>$(`[data-secid="${sec.id}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),50)},
-  delSection(el){const r=curResume(),sec=secById(r,el.dataset.sec);const go2=()=>{sec.items.forEach(id=>delete r.picks[id]);r.sections=r.sections.filter(s=>s!==sec);save();render()};sec.items.length?confirmBox(`Remove the “${esc(sec.title)}” section? Its ${plural(sec.items.length,'entry','entries')} will move to “Not on this resume.” Nothing is deleted from your library.`,go2,'Remove section'):go2()},
+  delSection(el){const r=curResume(),sec=secById(r,el.dataset.sec);undoPoint();sec.items.forEach(id=>delete r.picks[id]);r.sections=r.sections.filter(s=>s!==sec);save();render();toast(`Removed “${sec.title}”`,true)},
+  secToggle(el){const id=el.dataset.sec;ui.secClosed.has(id)?ui.secClosed.delete(id):ui.secClosed.add(id);render()},
+  toggleAllSecs(){const r=curResume();const all=r.sections.every(s=>ui.secClosed.has(s.id));r.sections.forEach(s=>all?ui.secClosed.delete(s.id):ui.secClosed.add(s.id));render()},
+  entryTo(el){const r=curResume();placeEntry(r,el.dataset.id,el.dataset.sec);ui.secClosed.delete(el.dataset.sec);save();render();toast(`Moved to “${secById(r,el.dataset.sec).title}”`)},
+  editEntry(el){ui.libTab='experience';ui.libQuery='';ui.libSel=el.dataset.id;ui.libShowEditor=true;go('library')},
+  skillsAll(el){const r=curResume();r.skillIds=el.dataset.v==='1'?S.skills.map(s=>s.id):[];save();render()},
+  btab(el){ui.btab=el.dataset.k;render()},
+  clearJD(){const r=curResume();r.jd='';save();render()},
+  fitPage(){fitOnePage()},
+  undo(){if(!ui.undo)return;S=migrate(JSON.parse(ui.undo));ui.undo=null;save();render();toast('Restored')},
   secSortDate(el){const r=curResume(),sec=secById(r,el.dataset.sec);sec.items.sort((a,b)=>sortExp(expById(a),expById(b)));save();render()},
   entryMove(el){const r=curResume(),sec=secById(r,el.dataset.sec),i=sec.items.indexOf(el.dataset.id),j=i+ +el.dataset.d;if(j<0||j>=sec.items.length)return;[sec.items[i],sec.items[j]]=[sec.items[j],sec.items[i]];save();render()},
-  removeEntry(el){unplaceEntry(curResume(),el.dataset.id);save();render()},
+  removeEntry(el){const r=curResume();unplaceEntry(r,el.dataset.id);save();render();toast('Moved to “Not on this '+(r.doc==='cv'?'CV':'resume')+'”')},
   preset(el){curResume().st={...PRESETS[el.dataset.v]};save();render()},
   async wordDoc(){const r=curResume();download(`${(S.profile.name||'Resume').replace(/[^\w\- ]+/g,'')} - ${r.name.replace(/[^\w\- ]+/g,'')}.doc`,resumeWordHTML(r),'application/msword');toast('Word file downloaded')},
   /* --- library --- */
-  sortLib(){S.experiences.sort(sortExp);save();render();toast('Sorted newest first')},
-  expMove(el){const a=S.experiences,i=a.findIndex(e=>e.id===el.dataset.id),j=i+ +el.dataset.d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();render();focusAfter(`[data-act="expMove"][data-id="${el.dataset.id}"][data-d="${el.dataset.d}"]`)},
+  sortLib(){undoPoint();S.experiences.sort((a,b)=>typeOrder.indexOf(a.type)-typeOrder.indexOf(b.type)||sortExp(a,b));save();render();toast('Sorted newest first in each group',true)},
+  expMove(el){const a=S.experiences,e=expById(el.dataset.id),same=a.filter(x=>x.type===e.type),k=same.indexOf(e),o=same[k+ +el.dataset.d];if(!o)return;const i=a.indexOf(e),j=a.indexOf(o);[a[i],a[j]]=[a[j],a[i]];save();render()},
   bulkSkills(){
     const cats=[...new Set(S.skills.map(s=>s.cat).filter(Boolean))];
     openModal(`<div class="modal-head"><h2 style="flex:1">Paste a list of skills</h2><button class="icon-btn" data-act="closeModal" aria-label="Close">${I.x}</button></div>
@@ -2000,7 +2113,7 @@ const ACT={
   newJob(el){const j=Object.assign(jobDefaults(),{status:el.dataset.k||'saved'});if(j.status==='applied')j.applied=today();if(j.status==='offer')j.compare=true;S.jobs.push(j);save();if(cur!=='jobs'){location.hash='#jobs'}setTimeout(()=>openJob(j.id),cur==='jobs'?0:30)},
   toOffer(el){const j=S.jobs.find(x=>x.id===el.dataset.id);if(!j.compare){j.compare=true;if(!num(j.offer.base)&&!num(j.offer.hourly)&&j.salary){const p=parsePay(j.salary);if(p){if(p.hourly){j.offer.payType='hourly';j.offer.hourly=p.v}else j.offer.base=p.v}}}ui.jobTab='offers';save();modalClose=null;closeModal();go('jobs')},
   jobTab(el){ui.jobTab=el.dataset.k;render()},
-  uncompare(el){S.jobs.find(j=>j.id===el.dataset.id).compare=false;save();render()},
+  uncompare(el){undoPoint();S.jobs.find(j=>j.id===el.dataset.id).compare=false;save();render();toast('Removed from the comparison',true)},
   payType(el){const id=el.dataset.id;S.jobs.find(j=>j.id===id).offer.payType=el.dataset.v;save();if($(`#modal [data-job-modal="${id}"]`)){const keep=modalClose;openJob(id)}else render()},
   rateOffer(el){S.jobs.find(j=>j.id===el.dataset.id).offer[el.dataset.k]=+el.dataset.v;save();render()},
   ics(el){
@@ -2071,7 +2184,7 @@ const ACT={
 const IN={
   profile(el){S.profile[el.dataset.k]=el.value},
   link(el){S.profile.links.find(l=>l.id===el.dataset.id)[el.dataset.k]=el.value},
-  exp(el){expById(el.dataset.id)[el.dataset.k]=el.value},
+  exp(el){const e=expById(el.dataset.id);e[el.dataset.k]=el.value;if(el.tagName==='TEXTAREA')autosize(el);const row=$(`[data-row="${e.id}"]`);if(row){row.querySelector('.t').textContent=entryLabel(e);row.querySelector('.s').textContent=rowSub(e)||'\u00a0'}},
   bullet(el){const[,b]=findB(el.dataset.eid,el.dataset.bid);b.text=el.value;autosize(el);const c=el.closest('.tile')?.querySelector('.coach');if(c)c.innerHTML=coachHTML(el.value)},
   summary(el){const s=S.summaries.find(x=>x.id===el.dataset.id);s[el.dataset.k]=el.value;if(el.tagName==='TEXTAREA')autosize(el);const wc=$(`[data-wc="${s.id}"]`);if(wc){const w=(s.text.trim().match(/\S+/g)||[]).length;wc.textContent=`${w} words${w>70?', aim for under 60':''}`;wc.style.color=w>70?'var(--danger)':''}},
   skill(el){skillById(el.dataset.id)[el.dataset.k]=el.value},
@@ -2097,12 +2210,13 @@ const CH={
   pickSummary(el){curResume().summaryId=el.value||null;save();render()},
   pickBullet(el){const r=curResume(),e=expById(el.dataset.eid);if(el.checked)insertPick(r,e,el.dataset.bid);else r.picks[e.id]=(r.picks[e.id]||[]).filter(x=>x!==el.dataset.bid);save();render()},
   addEntry(el){if(!el.value)return;const r=curResume();placeEntry(r,el.value,el.dataset.sec);save();render()},
-  moveEntry(el){if(!el.value)return;const r=curResume();placeEntry(r,el.dataset.id,el.value);save();render();toast(`Moved to “${secById(r,el.value).title}”`)},
+  moveEntry(el){if(!el.value)return;const r=curResume();placeEntry(r,el.dataset.id,el.value);ui.secClosed.delete(el.value);save();render();toast(`Moved to “${secById(r,el.value).title}”`)},
+  addToResume(el){if(!el.value)return;const r=S.resumes.find(x=>x.id===el.value),e=expById(el.dataset.id);placeEntry(r,e.id,homeSectionFor(r,e).id);save();render();toast(`Added to “${r.name}”`)},
   addCompare(el){if(!el.value)return;S.jobs.find(j=>j.id===el.value).compare=true;save();render()},
   pickCert(el){const r=curResume();const id=el.dataset.id;r.certIds=el.checked?[...r.certIds,id]:r.certIds.filter(x=>x!==id);save();render()},
   secOn(el){secById(curResume(),el.dataset.sec).on=el.checked;save();render()},
   showMarks(el){ui.showMarks=el.checked;renderPaper()},
-  loadJD(el){const j=S.jobs.find(x=>x.id===el.value);if(!j)return;const r=curResume();r.jd=j.jd;save();renderMatch();renderPaper();toast(`Loaded ${j.company}`)},
+  loadJD(el){const j=S.jobs.find(x=>x.id===el.value);if(!j)return;const r=curResume();r.jd=j.jd;save();render();toast(`Loaded ${j.company}`)},
   jobStatus(el){const j=S.jobs.find(x=>x.id===el.dataset.id);j.status=el.value;if(el.value==='offer')j.compare=true;if(el.value==='applied'&&!j.applied){j.applied=today();const a=$('[data-in="job"][data-k="applied"]');if(a)a.value=j.applied}save()},
   jobResume(el){S.jobs.find(x=>x.id===el.dataset.id).resumeId=el.value;save()},
   pcat(el){ui.pcat=el.value;ui.pq=null;ui.pq=pickQuestion();ui.reveal=false;render()},
@@ -2112,6 +2226,8 @@ const CH={
 };
 
 document.addEventListener('click',e=>{
+  $$('details.more[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.menu button'))d.open=false});
+  const pe=e.target.closest('#paper [data-eid], #paper section[data-sid]');if(pe&&!e.target.closest('[data-act]')){paperClick(pe);return}
   const el=e.target.closest('[data-act]');if(!el||el.disabled)return;
   const fn=ACT[el.dataset.act];if(!fn)return;
   if(el.tagName==='A'&&el.dataset.act!=='practiceQ')e.preventDefault();
@@ -2127,7 +2243,7 @@ document.addEventListener('change',e=>{
   if(el.dataset?.ch&&CH[el.dataset.ch]){CH[el.dataset.ch](el);return}
   if(el.dataset?.rerender)render();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[role=button][data-act]')){e.preventDefault();e.target.click()}});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&ui.undo&&!e.target.closest('input,textarea,select,[contenteditable]')){e.preventDefault();ACT.undo();return}if(e.key==='Escape'){const d=$('details.more[open]');if(d){d.open=false;return}closeModal()}if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[role=button][data-act]')){e.preventDefault();e.target.click()}});
 
 /* drag: job cards between columns */
 let dragJob=null,dragTile=null;
