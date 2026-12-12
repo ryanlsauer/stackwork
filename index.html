@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='19' width='22' height='8' rx='2' fill='%233346D3'/><rect x='8' y='11' width='18' height='7' rx='2' fill='%23F2B33D'/><rect x='4' y='4' width='14' height='6' rx='2' fill='%23171B2E'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#EDEFF4; --surface:#FFFFFF; --surface-2:#F6F7FA; --sunk:#E4E7EE;
@@ -203,21 +203,24 @@ input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--c
 .tag-add{width:auto;padding:1px 6px;font-size:12px;border-radius:999px;background:transparent;border:1px dashed var(--line-2);color:var(--ink-3);cursor:pointer}
 .add-bullet{margin-top:8px}
 .skill-group{margin-bottom:20px}
-.skill-row{display:grid;grid-template-columns:minmax(0,1fr) 160px 120px 80px 32px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.skill-row{display:grid;grid-template-columns:minmax(0,1fr) 180px 90px 32px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .dots{display:inline-flex;gap:4px}
 .dots button{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line-2);background:transparent;padding:0;cursor:pointer}
 .dots button.on{background:var(--cobalt);border-color:var(--cobalt)}
 .card-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 
 /* ---------- builder ---------- */
-.builder{display:grid;grid-template-columns:310px minmax(0,1fr) 290px;grid-template-areas:"blocks paper side";gap:20px;align-items:start}
+.builder{display:grid;grid-template-columns:350px minmax(0,1fr) 280px;grid-template-areas:"blocks paper side";gap:20px;align-items:start}
 .b-blocks{grid-area:blocks}.b-paper{grid-area:paper;position:sticky;top:20px}.b-side{grid-area:side;display:flex;flex-direction:column;gap:16px}
 .b-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
 .b-top select{width:auto;min-width:200px;font-weight:600}
 .bsec{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
 .bsec.off .bsec-body{display:none}
 .bsec.off .bsec-title{color:var(--ink-3)}
-.bsec-head{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px}
+.bsec-head{display:flex;align-items:center;gap:4px;padding:8px 6px 8px 6px}
+.bsec-head .icon-btn{width:26px;height:26px}
+.bsec-head .icon-btn svg{width:16px;height:16px}
+.bsec-title{flex:1;min-width:0}
 .bsec-title{font-weight:700;font-size:14.5px}
 .bsec-body{padding:2px 12px 12px;display:flex;flex-direction:column;gap:4px}
 .pick{display:flex;align-items:flex-start;gap:9px;padding:6px 6px;border-radius:7px;cursor:pointer;font-size:13.5px;line-height:1.4}
@@ -271,15 +274,8 @@ input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--c
 mark.kw{background:#FFE7A3;color:inherit;border-radius:2px;padding:0 1px}
 
 /* ---------- resume document (always light) ---------- */
-.rs{--acc:#3346D3;--rf:"Source Serif 4",Georgia,serif;--fs:13.5px;--pad:52px;--gap:1;font-family:var(--rf);font-size:var(--fs);line-height:1.38;padding:var(--pad);color:#1E2027}
-.rs.d-compact{--fs:12.5px;--pad:40px;--gap:.8;line-height:1.3}
-.rs.d-airy{--fs:14.5px;--pad:60px;--gap:1.25}
-.rs.f-garamond{font-size:calc(var(--fs) * 1.07);line-height:1.32}
-.rs.f-garamond .rname{font-weight:600}
-.rs.f-caslon{font-size:calc(var(--fs) * .93);line-height:1.4}
-.rs.f-sans{font-size:calc(var(--fs) * .97)}
+.rs{--acc:#14171F;--rf:Georgia,serif;--fs:13.5px;--pad:52px;--gap:1;--lh:1.32;font-family:var(--rf);font-size:var(--fs);line-height:var(--lh);padding:var(--pad);color:#1E2027}
 /* ivy: professional, Harvard/Yale-style */
-.rs.tpl-ivy{line-height:1.36}
 .rs.tpl-ivy .rhead{text-align:center;margin-bottom:.35em}
 .rs.tpl-ivy .rname{font-size:2.15em;font-weight:600;letter-spacing:.015em;color:#111318}
 .rs.tpl-ivy .rhead-line{color:#3A3E48;font-weight:400;font-style:italic;margin:.15em 0 .25em}
@@ -412,6 +408,53 @@ table.cmp{border-collapse:collapse;width:100%;min-width:560px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:60}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+
+/* builder: sections & entries */
+.drag-handle{cursor:grab;color:var(--ink-3);display:inline-grid;place-items:center;width:20px;height:26px;border-radius:6px;flex:none;user-select:none}
+.drag-handle:hover{background:var(--surface-2);color:var(--ink)}
+.drag-handle svg{width:14px;height:14px}
+.bsec.drop-before{box-shadow:0 -3px 0 var(--cobalt)}
+.bsec.dragging,.bentry.dragging{opacity:.45}
+.bsec-kind{font-size:11.5px;color:var(--ink-3);font-weight:600;white-space:nowrap}
+.bentry{border:1px solid var(--line);border-left:3px solid var(--tc);border-radius:9px;background:var(--surface);margin:2px 0 4px;padding:4px 4px 6px}
+.bentry.drop-before{box-shadow:0 -3px 0 var(--cobalt)}
+.bentry-head{display:flex;align-items:flex-start;gap:4px;padding:2px 2px 0}
+.bentry-head .txt{flex:1;min-width:0;font-size:13.5px;line-height:1.35;padding-top:3px}
+.bentry-head .txt small{display:block;color:var(--ink-3);font-size:12px}
+.bentry .icon-btn{width:24px;height:24px}
+.bentry .icon-btn svg{width:15px;height:15px}
+.bentry .bbul{padding-left:6px}
+.bentry-foot{display:flex;align-items:center;gap:6px;padding:2px 6px 0 26px}
+.bentry-foot select{width:auto;padding:2px 6px;font-size:12px;border-radius:6px}
+.pick-b .bh{cursor:grab;color:var(--ink-3);width:12px;flex:none;margin-top:1px;font-size:12px;letter-spacing:-1px}
+.pick-b.drop-before{box-shadow:0 -2px 0 var(--cobalt)}
+.drop-zone{border:1.5px dashed var(--line-2);border-radius:9px;padding:10px;text-align:center;font-size:13px;color:var(--ink-3)}
+.drop-zone.over,.bsec-body.over{background:var(--cobalt-soft)}
+.add-entry{display:flex;gap:6px;align-items:center;margin-top:4px}
+.add-entry select{font-size:13px;padding:5px 8px}
+.tray{padding:14px;margin-bottom:12px}
+.tray .bentry{cursor:default}
+.slider-row{display:grid;grid-template-columns:96px 1fr 54px;gap:8px;align-items:center;font-size:13px}
+.slider-row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+details.fine summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2);padding:4px 0}
+details.fine[open] summary{margin-bottom:6px}
+.exp.fresh{animation:fresh 1.6s ease-out}
+@keyframes fresh{0%{box-shadow:0 0 0 4px var(--marigold)}100%{box-shadow:0 0 0 0 transparent}}
+.alerts{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.banner.bad{background:var(--danger-soft);color:var(--danger)}
+.banner.info{background:var(--cobalt-soft);color:var(--cobalt)}
+.safety{display:flex;flex-direction:column}
+.safety .list-item{align-items:flex-start}
+.ok-dot,.no-dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:6px}
+.ok-dot{background:var(--ok)}.no-dot{background:var(--marigold)}
+.paytype{display:inline-flex;background:var(--sunk);border-radius:7px;padding:2px;margin-bottom:6px}
+.paytype button{border:0;background:transparent;padding:3px 9px;border-radius:5px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.paytype button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.hourly{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.hourly label{display:flex;flex-direction:column;font-size:11.5px;color:var(--ink-3);font-weight:600}
+.hourly input{font-size:14px;color:var(--ink);font-weight:400}
+.annual{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.tmpl-out{white-space:pre-wrap;font-size:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:200px}
 #print-root{display:none}
 @media print{
   @page{size:letter;margin:0}
@@ -425,7 +468,7 @@ table.cmp{border-collapse:collapse;width:100%;min-width:560px}
 
 /* ---------- responsive ---------- */
 @media (max-width:1280px){
-  .builder{grid-template-columns:320px minmax(0,1fr);grid-template-areas:"blocks paper" "side paper"}
+  .builder{grid-template-columns:340px minmax(0,1fr);grid-template-areas:"blocks paper" "side paper"}
   .b-side{grid-area:side}
 }
 @media (max-width:1060px){
@@ -445,7 +488,8 @@ table.cmp{border-collapse:collapse;width:100%;min-width:560px}
   main{padding:22px 16px 80px}
   .builder{grid-template-columns:1fr;grid-template-areas:"paper" "blocks" "side"}
   .b-paper{position:static}
-  .skill-row{grid-template-columns:1fr 1fr;}
+  .skill-row{grid-template-columns:1fr 1fr auto;}
+  .skill-row .uses{display:none}
   .q-row{grid-template-columns:1fr}
   .grid2,.grid3{grid-template-columns:1fr}
   .exp-title .sub{grid-template-columns:1fr}
@@ -533,7 +577,8 @@ const TYPES={
   project:{label:'Project',sec:'projects'},
 };
 const SEC_TITLES={summary:'Summary',experience:'Experience',education:'Education',volunteer:'Volunteer experience',projects:'Projects',skills:'Skills',certs:'Certifications'};
-const DEFAULT_SECTIONS=()=>['summary','experience','education','volunteer','projects','skills','certs'].map(k=>({key:k,on:k!=='projects'}));
+const newSections=()=>[['summary','Summary'],['entries','Experience'],['entries','Education'],['entries','Projects'],['entries','Volunteer experience'],['skills','Skills'],['certs','Certifications']].map(([kind,title])=>kind==='entries'?{id:uid(),kind,title,on:true,items:[]}:{id:uid(),kind,title,on:true});
+const LEGACY_SECTIONS=()=>['summary','experience','education','volunteer','projects','skills','certs'].map(k=>({key:k,on:k!=='projects'}));
 const STAGES=[
   {k:'saved',l:'Saved',c:'#7F859C'},
   {k:'applied',l:'Applied',c:'#3346D3'},
@@ -542,7 +587,16 @@ const STAGES=[
   {k:'closed',l:'Closed',c:'#C2413A'},
 ];
 const ACCENTS=['#14171F','#1F2A44','#1E3A6E','#0E5A5A','#6E1F35','#3346D3'];
-const FONTS={serif:{l:'Source Serif',d:'Modern serif, very readable',f:'"Source Serif 4",Georgia,serif'},garamond:{l:'Garamond',d:'Elegant, academic',f:'"EB Garamond",Garamond,"Times New Roman",serif'},caslon:{l:'Caslon',d:'Traditional, crisp',f:'"Libre Caslon Text","Big Caslon",Georgia,serif'},book:{l:'Newsreader',d:'Warm, editorial',f:'Newsreader,"Times New Roman",serif'},sans:{l:'Sans serif',d:'Clean, minimal',f:'"Instrument Sans",Helvetica,Arial,sans-serif'}};
+const FONTS={
+  spectral:{l:'Spectral',d:'Modern and refined',f:'Spectral,Georgia,serif',s:.96},
+  ptserif:{l:'PT Serif',d:'Sturdy, very readable',f:'"PT Serif",Georgia,serif',s:.95},
+  crimson:{l:'Crimson',d:'Garamond style, academic',f:'"Crimson Text",Garamond,"Times New Roman",serif',s:1.1},
+  caslon:{l:'Caslon',d:'Traditional, crisp',f:'"Libre Caslon Text",Georgia,serif',s:.9},
+  georgia:{l:'Georgia',d:'Built into every computer',f:'Georgia,"Times New Roman",serif',s:.95},
+  sans:{l:'Lato',d:'Clean sans serif',f:'Lato,"Helvetica Neue",Arial,sans-serif',s:1},
+};
+const DEFAULT_FONT='spectral';
+const FONT_MAP={serif:'spectral',garamond:'crimson',book:'spectral'};
 const TEMPLATES=[['ivy','Ivy'],['classic','Classic'],['modern','Modern'],['split','Sidebar']];
 const QCATS=['Motivation','Behavioral','Situational','Strengths','Ask them'];
 const VERBS=['Led','Built','Launched','Streamlined','Reduced','Grew','Coordinated','Designed','Negotiated','Mentored','Analyzed','Delivered','Automated','Organized','Resolved'];
@@ -551,36 +605,91 @@ const NOT_VERB=new Set(['i','my','the','a','an','we','our','this','that','it','r
 
 /* ================= state ================= */
 let S;
-const ui={libTab:'experience',libFilter:'all',collapsed:new Set(),rid:null,hlSkill:null,showMarks:true,jobQuery:'',ivTab:'practice',pq:null,pcat:'All',reveal:false,timer:{on:false,t:0,h:null},target:120};
+const ui={libQuery:'',jobTab:'board',fresh:null,persisted:null,libTab:'experience',libFilter:'all',collapsed:new Set(),rid:null,hlSkill:null,showMarks:true,jobQuery:'',ivTab:'practice',pq:null,pcat:'All',reveal:false,timer:{on:false,t:0,h:null},target:120};
 
 function emptyState(){
-  return {profile:{name:'',title:'',email:'',phone:'',location:'',links:[]},summaries:[],experiences:[],skills:[],certs:[],resumes:[],jobs:[],offers:[],weights:{pay:5,pto:3,flex:3,commute:2,growth:4,culture:4,benefits:3},stories:[],questions:[],settings:{resumeFont:'serif',resumeTemplate:'ivy',resumeAccent:'#14171F'},meta:{sample:false,welcomed:true}};
+  return {profile:{name:'',title:'',email:'',phone:'',location:'',links:[]},summaries:[],experiences:[],skills:[],certs:[],resumes:[],jobs:[],offers:[],weights:{pay:5,pto:3,flex:3,commute:2,growth:4,culture:4,benefits:3},stories:[],questions:[],settings:{resumeFont:'spectral',resumeTemplate:'ivy',resumeAccent:'#14171F'},meta:{sample:false,welcomed:true,lastBackup:''}};
+}
+function offerDefaults(){return {payType:'salary',base:0,hourly:0,hours:40,weeks:52,bonus:0,signing:0,equity:0,pto:'',commute:'',flex:3,growth:3,culture:3,benefits:3,deadline:'',notes:''}}
+function jobDefaults(){return {id:uid(),company:'',role:'',location:'',url:'',salary:'',status:'saved',applied:'',followUp:'',interview:'',resumeId:'',contact:'',jd:'',notes:'',ask:'',created:today(),compare:false,offer:offerDefaults()}}
+function migrateResume(r,s){
+  r.picks=r.picks||{};r.skillIds=r.skillIds||[];r.certIds=r.certIds||[];r.jd=r.jd||'';
+  if(!FONTS[r.font])r.font=FONT_MAP[r.font]||DEFAULT_FONT;
+  if(!r.st)r.st={...PRESETS[{compact:'tight',airy:'roomy'}[r.density]||'regular']};
+  delete r.density;
+  if(!r.sections||!r.sections.length)r.sections=newSections();
+  if(r.sections[0].key){
+    const titles=r.titles||{};
+    r.sections=r.sections.map(o=>{const title=titles[o.key]||SEC_TITLES[o.key];
+      if(['summary','skills','certs'].includes(o.key))return {id:uid(),kind:o.key,title,on:o.on};
+      return {id:uid(),kind:'entries',title,on:o.on,items:s.experiences.filter(e=>TYPES[e.type]?.sec===o.key&&r.picks[e.id]).sort(sortExp).map(e=>e.id)}});
+  }
+  delete r.titles;
+  r.sections.forEach(x=>{if(!x.id)x.id=uid();if(x.kind==='entries')x.items=(x.items||[]).filter(id=>s.experiences.some(e=>e.id===id))});
+  const placed=new Set(r.sections.flatMap(x=>x.kind==='entries'?x.items:[]));
+  Object.keys(r.picks).forEach(id=>{if(!placed.has(id))delete r.picks[id]});
+  placed.forEach(id=>{if(!r.picks[id])r.picks[id]=[]});
 }
 function migrate(d){
-  const e=emptyState();
-  const s=Object.assign(e,d||{});
+  const s=Object.assign(emptyState(),d||{});
   s.profile=Object.assign(emptyState().profile,s.profile||{});
   s.weights=Object.assign(emptyState().weights,s.weights||{});
   s.settings=Object.assign(emptyState().settings,(d&&d.settings)||{});
-  s.meta=Object.assign({sample:s.profile.name==='Jordan Ellis'&&!(d&&d.meta),welcomed:true},(d&&d.meta)||{});
-  s.resumes.forEach(r=>{if(!FONTS[r.font])r.font=s.settings.resumeFont});
-  s.resumes.forEach(r=>{r.sections=r.sections||DEFAULT_SECTIONS();r.picks=r.picks||{};r.titles=r.titles||{};r.skillIds=r.skillIds||[];r.certIds=r.certIds||[];});
+  if(!FONTS[s.settings.resumeFont])s.settings.resumeFont=FONT_MAP[s.settings.resumeFont]||DEFAULT_FONT;
+  s.meta=Object.assign({sample:s.profile.name==='Jordan Ellis'&&!(d&&d.meta),welcomed:true,lastBackup:''},(d&&d.meta)||{});
+  s.jobs=s.jobs.map(j=>Object.assign(jobDefaults(),j));
+  (s.offers||[]).forEach(o=>{
+    let j=s.jobs.find(j=>j.company.trim().toLowerCase()===(o.company||'').trim().toLowerCase());
+    if(!j){j=Object.assign(jobDefaults(),{company:o.company||'',role:o.role||'',status:'offer'});s.jobs.push(j)}
+    const {id,company,role,...rest}=o;j.offer=Object.assign(offerDefaults(),rest);j.compare=true;
+  });
+  s.offers=[];
+  s.jobs.forEach(j=>{j.offer=Object.assign(offerDefaults(),j.offer||{});if(j.compare==null)j.compare=j.status==='offer'});
+  s.resumes.forEach(r=>migrateResume(r,s));
   s.questions.forEach(q=>{q.log=q.log||[]});
-  if(!s.resumes.length) s.resumes.push(newResume('My resume'));
+  if(!s.resumes.length){const keep=S;S=s;s.resumes.push(newResume('My resume'));S=keep}
   return s;
 }
 function newResume(name){
-  return {id:uid(),name,template:S?.settings?.resumeTemplate||'ivy',accent:S?.settings?.resumeAccent||'#14171F',font:S?.settings?.resumeFont||'serif',density:'regular',summaryId:S?.summaries?.[0]?.id||null,sections:DEFAULT_SECTIONS(),titles:{},picks:{},skillIds:[],certIds:[],jd:''};
+  return {id:uid(),name,template:S?.settings?.resumeTemplate||'ivy',accent:S?.settings?.resumeAccent||'#14171F',font:S?.settings?.resumeFont||DEFAULT_FONT,st:{...PRESETS.regular},summaryId:S?.summaries?.[0]?.id||null,sections:newSections(),picks:{},skillIds:[],certIds:[],jd:''};
 }
 let saveTimer;
+let saveOK=true;
 function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify(S));if(!saveOK){saveOK=true;renderAlerts()}}catch(e){saveOK=false;renderAlerts()}
+  snapshot();fileSync.schedule();
   const el=$('#saved');el.classList.add('pulse');clearTimeout(saveTimer);saveTimer=setTimeout(()=>el.classList.remove('pulse'),300);
 }
-function load(){
-  try{const raw=localStorage.getItem(KEY);if(raw){S=migrate(JSON.parse(raw));return}}catch(e){}
-  S=sampleState();save();
+/* earlier versions: a snapshot at most every 10 minutes of editing, newest 15 kept */
+const HKEY='stackwork.history', FKEY='stackwork.lastfile';
+function getHistory(){try{return JSON.parse(localStorage.getItem(HKEY)||'[]')}catch(e){return[]}}
+function snapshot(force){
+  const h=getHistory(),now=Date.now(),d=JSON.stringify(S);
+  if(h.length&&(h[h.length-1].d===d||(!force&&now-h[h.length-1].t<6e5)))return;
+  h.push({t:now,d});while(h.length>15)h.shift();
+  for(let i=0;i<5;i++){try{localStorage.setItem(HKEY,JSON.stringify(h));return}catch(e){h.splice(0,3);if(!h.length)return}}
 }
+function load(){
+  let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+  if(raw){try{S=migrate(JSON.parse(raw));snapshot(true);return}catch(e){}}
+  S=migrate(sampleState());
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+const lastBackupDate=()=>{let f='';try{f=localStorage.getItem(FKEY)||''}catch(e){}return [S.meta.lastBackup||'',f].sort().pop()};
+/* IndexedDB, only used to remember the linked backup file */
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('stackwork',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbGet(k){try{const db=await idb();return await new Promise(res=>{const t=db.transaction('kv').objectStore('kv').get(k);t.onsuccess=()=>res(t.result);t.onerror=()=>res(null)})}catch(e){return null}}
+async function idbSet(k,v){try{const db=await idb();await new Promise(res=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=res})}catch(e){}}
+/* automatic file backup (Chrome and Edge on a computer) */
+const fileSync={
+  supported:typeof window.showSaveFilePicker==='function',handle:null,ok:false,timer:null,
+  async init(){if(!this.supported)return;const h=await idbGet('fileHandle');if(!h)return;this.handle=h;try{this.ok=(await h.queryPermission({mode:'readwrite'}))==='granted'}catch(e){this.ok=false}if(this.ok)this.write();renderAlerts()},
+  async link(){try{const h=await window.showSaveFilePicker({suggestedName:'stackwork-data.json',types:[{description:'Stackwork data',accept:{'application/json':['.json']}}]});this.handle=h;this.ok=true;await idbSet('fileHandle',h);await this.write();toast(`Saving automatically to ${h.name}`);render()}catch(e){if(e&&e.name!=='AbortError')toast('Could not link that file')}},
+  async reconnect(){if(!this.handle)return;try{this.ok=(await this.handle.requestPermission({mode:'readwrite'}))==='granted'}catch(e){this.ok=false}if(this.ok){await this.write();toast('Backup file reconnected')}render()},
+  async unlink(){await idbSet('fileHandle',null);this.handle=null;this.ok=false;render()},
+  schedule(){if(!this.ok)return;clearTimeout(this.timer);this.timer=setTimeout(()=>this.write(),1200)},
+  async write(){if(!this.handle)return;try{const w=await this.handle.createWritable();await w.write(JSON.stringify(S,null,2));await w.close();try{localStorage.setItem(FKEY,today())}catch(e){}}catch(e){this.ok=false;renderAlerts()}},
+};
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
 
 /* ================= sample data ================= */
@@ -619,14 +728,15 @@ function sampleState(){
   s.certs=[{id:uid(),name:'Google Project Management Certificate',issuer:'Coursera',date:'2023-04'},{id:uid(),name:'CPR & First Aid',issuer:'American Red Cross',date:'2024-02'}];
   const ids=(e,...ix)=>ix.map(i=>e.bullets[i].id);
   S=s;
-  const r1=newResume('Operations roles');
-  Object.assign(r1,{template:'ivy',accent:'#14171F',font:'serif',summaryId:s.summaries[0].id,
+  const legacy=name=>({id:uid(),name,template:'ivy',accent:'#14171F',font:'spectral',density:'regular',summaryId:null,sections:LEGACY_SECTIONS(),titles:{},picks:{},skillIds:[],certIds:[],jd:''});
+  const r1=legacy('Operations roles');
+  Object.assign(r1,{template:'ivy',accent:'#14171F',font:'spectral',titles:{experience:'Relevant experience',volunteer:'Additional experience'},summaryId:s.summaries[0].id,
     picks:{[e1.id]:ids(e1,0,1,3),[e2.id]:ids(e2,0,1),[e3.id]:ids(e3,0),[e4.id]:ids(e4,0),[e5.id]:ids(e5,0)},
     skillIds:['Excel','SQL','Tableau','Salesforce','Process','Project','Stakeholder'].map(K),certIds:[s.certs[0].id]});
   r1.sections=r1.sections.map(x=>({...x,on:true}));
-  r1.sections=['summary','experience','projects','education','skills','certs','volunteer'].map(k=>r1.sections.find(x=>x.key===k));
-  const r2=newResume('Nonprofit programs');
-  Object.assign(r2,{template:'ivy',accent:'#1E3A6E',font:'garamond',summaryId:s.summaries[1].id,
+  r1.sections=['summary','education','experience','projects','volunteer','skills','certs'].map(k=>r1.sections.find(x=>x.key===k));
+  const r2=legacy('Nonprofit programs');
+  Object.assign(r2,{template:'ivy',accent:'#1E3A6E',font:'crimson',summaryId:s.summaries[1].id,
     picks:{[e1.id]:ids(e1,0,1,3,4),[e3.id]:ids(e3,0,1,2),[e4.id]:ids(e4,0,1)},
     skillIds:['Project','Stakeholder','Grant','Spanish','Excel','Salesforce'].map(K),certIds:s.certs.map(c=>c.id)});
   s.resumes=[r1,r2];
@@ -692,6 +802,29 @@ function coach(text){
 }
 function allBullets(){const out=[];S.experiences.forEach(e=>e.bullets.forEach(b=>out.push({e,b})));return out}
 
+/* ================= resume model helpers ================= */
+const PRESETS={tight:{fs:13.25,lh:1.18,gap:.7,pad:44},regular:{fs:14,lh:1.3,gap:1,pad:54},roomy:{fs:14.75,lh:1.42,gap:1.2,pad:64}};
+const secById=(r,id)=>r.sections.find(s=>s.id===id);
+const entrySec=(r,expId)=>r.sections.find(s=>s.kind==='entries'&&s.items.includes(expId));
+function presetOf(st){return Object.keys(PRESETS).find(k=>Object.entries(PRESETS[k]).every(([a,v])=>Math.abs(st[a]-v)<.001))||''}
+function placeEntry(r,expId,secId,index){
+  r.sections.forEach(s=>{if(s.kind==='entries')s.items=s.items.filter(x=>x!==expId)});
+  const sec=secById(r,secId);if(!sec)return;
+  if(index==null||index<0||index>sec.items.length)index=sec.items.length;
+  sec.items.splice(index,0,expId);sec.on=true;
+  if(!r.picks[expId]){const e=expById(expId);r.picks[expId]=e?e.bullets.filter(b=>b.text.trim()).map(b=>b.id):[]}
+}
+function unplaceEntry(r,expId){r.sections.forEach(s=>{if(s.kind==='entries')s.items=s.items.filter(x=>x!==expId)});delete r.picks[expId]}
+function homeSectionFor(r,e){
+  const same=r.sections.find(s=>s.kind==='entries'&&s.items.some(id=>expById(id)?.type===e.type));
+  if(same)return same;
+  const want=SEC_TITLES[TYPES[e.type].sec];
+  let sec=r.sections.find(s=>s.kind==='entries'&&s.title.toLowerCase()===want.toLowerCase());
+  if(!sec){sec={id:uid(),kind:'entries',title:want,on:true,items:[]};r.sections.push(sec)}
+  return sec;
+}
+function orderedBullets(r,e){const ids=r.picks[e.id]||[];return ids.map(id=>e.bullets.find(b=>b.id===id)).filter(b=>b&&b.text.trim())}
+
 /* ================= resume rendering ================= */
 function resumeData(r){
   const P=S.profile;
@@ -699,19 +832,18 @@ function resumeData(r){
   return {P,contact};
 }
 function entryHTML(e,r){
-  const ids=r.picks[e.id]||[];
-  const bl=e.bullets.filter(b=>ids.includes(b.id)&&b.text.trim());
+  const bl=orderedBullets(r,e);
+  const ul=bl.length?`<ul>${bl.map(b=>`<li>${esc(b.text)}</li>`).join('')}</ul>`:'';
   if(r.template==='ivy'){
     const top=e.org||e.role, sub=e.org?e.role:'';
-    return `<div class="e"><div class="e-line"><span class="e-org">${esc(top)}</span><span class="e-loc">${esc(e.location)}</span></div>${sub||dateRange(e)?`<div class="e-line"><span class="e-role">${esc(sub)}</span><span class="e-date">${esc(dateRange(e))}</span></div>`:''}${bl.length?`<ul>${bl.map(b=>`<li>${esc(b.text)}</li>`).join('')}</ul>`:''}</div>`;
+    return `<div class="e"><div class="e-line"><span class="e-org">${esc(top)}</span><span class="e-loc">${esc(e.location)}</span></div>${sub||dateRange(e)?`<div class="e-line"><span class="e-role">${esc(sub)}</span><span class="e-date">${esc(dateRange(e))}</span></div>`:''}${ul}</div>`;
   }
-  return `<div class="e"><div class="e-top"><div><span class="e-role">${esc(e.role)}</span>${e.org?`<span class="e-org">, ${esc(e.org)}</span>`:''}</div><div class="e-date">${esc(dateRange(e))}</div></div>${e.location?`<div class="e-loc">${esc(e.location)}</div>`:''}${bl.length?`<ul>${bl.map(b=>`<li>${esc(b.text)}</li>`).join('')}</ul>`:''}</div>`;
+  return `<div class="e"><div class="e-top"><div><span class="e-role">${esc(e.role)}</span>${e.org?`<span class="e-org">, ${esc(e.org)}</span>`:''}</div><div class="e-date">${esc(dateRange(e))}</div></div>${e.location?`<div class="e-loc">${esc(e.location)}</div>`:''}${ul}</div>`;
 }
-function secExps(key,r){return S.experiences.filter(e=>TYPES[e.type]?.sec===key&&r.picks[e.id]).sort(sortExp)}
-function secHTML(key,r,inAside){
-  const title=esc(r.titles[key]||SEC_TITLES[key]);
-  if(key==='summary'){const s=S.summaries.find(x=>x.id===r.summaryId);return s&&s.text.trim()?`<section><h2>${title}</h2><p class="sum">${esc(s.text)}</p></section>`:''}
-  if(key==='skills'){
+function secHTML(sec,r,inAside){
+  const title=esc(sec.title);
+  if(sec.kind==='summary'){const s=S.summaries.find(x=>x.id===r.summaryId);return s&&s.text.trim()?`<section><h2>${title}</h2><p class="sum">${esc(s.text)}</p></section>`:''}
+  if(sec.kind==='skills'){
     const sk=S.skills.filter(s=>r.skillIds.includes(s.id));if(!sk.length)return'';
     const groups={};sk.forEach(s=>{(groups[s.cat||'Skills']=groups[s.cat||'Skills']||[]).push(s.name)});
     const multi=Object.keys(groups).length>1;
@@ -719,41 +851,56 @@ function secHTML(key,r,inAside){
       :Object.entries(groups).map(([c,l])=>`<p class="sk-line">${multi?`<b>${esc(c)}:</b> `:''}${l.map(esc).join(', ')}</p>`).join('');
     return `<section><h2>${title}</h2>${body}</section>`;
   }
-  if(key==='certs'){
+  if(sec.kind==='certs'){
     const cs=S.certs.filter(c=>r.certIds.includes(c.id));if(!cs.length)return'';
     if(r.template==='ivy')return `<section><h2>${title}</h2>${cs.map(c=>`<div class="e" style="margin-bottom:.25em"><div class="e-line"><span><span class="e-org">${esc(c.name)}</span>${c.issuer?`, <span class="e-role">${esc(c.issuer)}</span>`:''}</span><span class="e-date">${esc(fmtMonth(c.date))}</span></div></div>`).join('')}</section>`;
     return `<section><h2>${title}</h2>${cs.map(c=>`<div class="e"><div class="e-top"><div><span class="e-role">${esc(c.name)}</span>${c.issuer?`<span class="e-org">, ${esc(c.issuer)}</span>`:''}</div><div class="e-date">${esc(fmtMonth(c.date))}</div></div></div>`).join('')}</section>`;
   }
-  const ex=secExps(key,r);if(!ex.length)return'';
+  const ex=sec.items.map(expById).filter(Boolean);if(!ex.length)return'';
   return `<section><h2>${title}</h2>${ex.map(e=>entryHTML(e,r)).join('')}</section>`;
 }
+const inAsideSec=sec=>sec.kind==='skills'||sec.kind==='certs'||(sec.kind==='entries'&&sec.items.length>0&&sec.items.every(id=>expById(id)?.type==='education'));
 function resumeHTML(r){
   const {P,contact}=resumeData(r);
-  const cls=`rs tpl-${r.template} d-${r.density} f-${r.font}`;
-  const style=`--acc:${r.accent};--rf:${FONTS[r.font]?.f||FONTS.serif.f}`;
-  const on=r.sections.filter(s=>s.on).map(s=>s.key);
+  const F=FONTS[r.font]||FONTS[DEFAULT_FONT];const st=r.st;
+  const cls=`rs tpl-${r.template}`;
+  const style=`--acc:${r.accent};--rf:${F.f};--fs:${(st.fs*F.s).toFixed(2)}px;--lh:${st.lh};--gap:${st.gap};--pad:${st.pad}px`;
+  const on=r.sections.filter(s=>s.on);
   const name=`<h1 class="rname">${esc(P.name||'Your name')}</h1>${P.title?`<p class="rhead-line">${esc(P.title)}</p>`:''}`;
   const contactHTML=`<div class="contact">${contact.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`;
   if(r.template==='split'){
-    const ASIDE=['skills','certs','education'];
-    return `<div class="${cls}" style="${esc(style)}"><header class="rhead">${name}</header><aside><section><h2>Contact</h2>${contactHTML}</section>${on.filter(k=>ASIDE.includes(k)).map(k=>secHTML(k,r,true)).join('')}</aside><div class="main">${on.filter(k=>!ASIDE.includes(k)).map(k=>secHTML(k,r)).join('').replace(/^<section><h2>/,'<section><h2 style="margin-top:0">')}</div></div>`;
+    return `<div class="${cls}" style="${esc(style)}"><header class="rhead">${name}</header><aside><section><h2>Contact</h2>${contactHTML}</section>${on.filter(inAsideSec).map(s=>secHTML(s,r,true)).join('')}</aside><div class="main">${on.filter(s=>!inAsideSec(s)).map(s=>secHTML(s,r)).join('').replace(/^<section><h2>/,'<section><h2 style="margin-top:0">')}</div></div>`;
   }
-  return `<div class="${cls}" style="${esc(style)}"><header class="rhead">${name}${contactHTML}</header>${on.map(k=>secHTML(k,r)).join('')}</div>`;
+  return `<div class="${cls}" style="${esc(style)}"><header class="rhead">${name}${contactHTML}</header>${on.map(s=>secHTML(s,r)).join('')}</div>`;
 }
 function resumeText(r){
   const {P,contact}=resumeData(r);
   const L=[P.name||'',P.title||'',contact.join(' | '),''];
-  r.sections.filter(s=>s.on).forEach(({key})=>{
-    const title=(r.titles[key]||SEC_TITLES[key]).toUpperCase();
-    if(key==='summary'){const s=S.summaries.find(x=>x.id===r.summaryId);if(s?.text.trim())L.push(title,s.text,'');return}
-    if(key==='skills'){const sk=S.skills.filter(s=>r.skillIds.includes(s.id));if(sk.length)L.push(title,sk.map(s=>s.name).join(', '),'');return}
-    if(key==='certs'){const cs=S.certs.filter(c=>r.certIds.includes(c.id));if(cs.length){L.push(title);cs.forEach(c=>L.push(`${c.name}${c.issuer?', '+c.issuer:''}${c.date?' ('+fmtMonth(c.date)+')':''}`));L.push('')}return}
-    const ex=secExps(key,r);if(!ex.length)return;
+  r.sections.filter(s=>s.on).forEach(sec=>{
+    const title=sec.title.toUpperCase();
+    if(sec.kind==='summary'){const s=S.summaries.find(x=>x.id===r.summaryId);if(s?.text.trim())L.push(title,s.text,'');return}
+    if(sec.kind==='skills'){const sk=S.skills.filter(s=>r.skillIds.includes(s.id));if(sk.length)L.push(title,sk.map(s=>s.name).join(', '),'');return}
+    if(sec.kind==='certs'){const cs=S.certs.filter(c=>r.certIds.includes(c.id));if(cs.length){L.push(title);cs.forEach(c=>L.push(`${c.name}${c.issuer?', '+c.issuer:''}${c.date?' ('+fmtMonth(c.date)+')':''}`));L.push('')}return}
+    const ex=sec.items.map(expById).filter(Boolean);if(!ex.length)return;
     L.push(title);
-    ex.forEach(e=>{L.push(`${e.role}${e.org?', '+e.org:''}${e.location?' | '+e.location:''} | ${dateRange(e)}`);
-      e.bullets.filter(b=>(r.picks[e.id]||[]).includes(b.id)&&b.text.trim()).forEach(b=>L.push('- '+b.text));L.push('')});
+    ex.forEach(e=>{L.push([e.org,e.role,e.location,dateRange(e)].filter(Boolean).join(' | '));orderedBullets(r,e).forEach(b=>L.push('- '+b.text));L.push('')});
   });
   return L.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function resumeWordHTML(r){
+  // Word opens HTML saved with a .doc extension; keep styles inline and simple so it stays ATS-readable.
+  const F=FONTS[r.font]||FONTS[DEFAULT_FONT];
+  const css=`body{font-family:${F.f};font-size:${(r.st.fs*F.s*0.75).toFixed(1)}pt;line-height:${r.st.lh};color:#111}h1{font-size:20pt;text-align:center;margin:0}p.c{text-align:center;margin:2pt 0 8pt}h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:1pt;border-bottom:1px solid #111;margin:10pt 0 4pt;color:${r.accent}}p{margin:0}ul{margin:2pt 0 6pt}li{margin:0}table{width:100%;border-collapse:collapse}td{padding:0}td.r{text-align:right}`;
+  const {P,contact}=resumeData(r);
+  let h=`<h1>${esc(P.name)}</h1>${P.title?`<p class="c"><i>${esc(P.title)}</i></p>`:''}<p class="c">${contact.map(esc).join(' | ')}</p>`;
+  r.sections.filter(s=>s.on).forEach(sec=>{
+    if(sec.kind==='summary'){const s=S.summaries.find(x=>x.id===r.summaryId);if(s?.text.trim())h+=`<h2>${esc(sec.title)}</h2><p>${esc(s.text)}</p>`;return}
+    if(sec.kind==='skills'){const sk=S.skills.filter(s=>r.skillIds.includes(s.id));if(!sk.length)return;const g={};sk.forEach(s=>(g[s.cat||'Skills']=g[s.cat||'Skills']||[]).push(s.name));h+=`<h2>${esc(sec.title)}</h2>`+Object.entries(g).map(([c,l])=>`<p><b>${esc(c)}:</b> ${l.map(esc).join(', ')}</p>`).join('');return}
+    if(sec.kind==='certs'){const cs=S.certs.filter(c=>r.certIds.includes(c.id));if(!cs.length)return;h+=`<h2>${esc(sec.title)}</h2><table>${cs.map(c=>`<tr><td><b>${esc(c.name)}</b>${c.issuer?', <i>'+esc(c.issuer)+'</i>':''}</td><td class="r">${esc(fmtMonth(c.date))}</td></tr>`).join('')}</table>`;return}
+    const ex=sec.items.map(expById).filter(Boolean);if(!ex.length)return;
+    h+=`<h2>${esc(sec.title)}</h2>`+ex.map(e=>`<table><tr><td><b>${esc(e.org||e.role)}</b></td><td class="r">${esc(e.location)}</td></tr><tr><td><i>${esc(e.org?e.role:'')}</i></td><td class="r">${esc(dateRange(e))}</td></tr></table>${orderedBullets(r,e).length?`<ul>${orderedBullets(r,e).map(b=>`<li>${esc(b.text)}</li>`).join('')}</ul>`:''}`).join('');
+  });
+  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(P.name)}</title><style>@page{size:8.5in 11in;margin:0.6in}${css}</style></head><body>${h}</body></html>`;
 }
 
 /* ================= keyword matching ================= */
@@ -902,8 +1049,8 @@ function viewLibrary(){
   <div class="tabs" role="tablist" style="margin-bottom:22px">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${ui.libTab===k}" class="${ui.libTab===k?'on':''}" data-act="libTab" data-k="${k}">${l}</button>`).join('')}</div>${body}`;
 }
 function libExperience(){
-  const f=ui.libFilter;
-  const list=S.experiences.filter(e=>f==='all'||e.type===f).sort(sortExp);
+  const f=ui.libFilter,q=ui.libQuery.trim().toLowerCase();
+  const list=S.experiences.filter(e=>(f==='all'||e.type===f)&&(!q||[e.role,e.org,e.location,...e.bullets.map(b=>b.text)].join(' ').toLowerCase().includes(q)));
   const counts=k=>S.experiences.filter(e=>k==='all'||e.type===k).length;
   return `<div class="lib-tools">
     <div class="chips">${[['all','All'],...Object.entries(TYPES).map(([k,v])=>[k,v.label])].map(([k,l])=>`<button class="chip-btn ${f===k?'on':''}" data-act="libFilter" data-k="${k}">${l} <span class="muted">${counts(k)}</span></button>`).join('')}</div>
@@ -911,12 +1058,13 @@ function libExperience(){
     <select id="newExpType" style="width:auto" aria-label="Type of experience">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${f===k?'selected':''}>${v.label}</option>`).join('')}</select>
     <button class="btn primary" data-act="addExp">${I.plus}Add experience</button>
   </div>
-  ${list.length?list.map(expCard).join(''):`<div class="empty"><p>No ${f==='all'?'experience':TYPES[f].label.toLowerCase()+' entries'} yet. Add one, then break it into bullet blocks you can mix into any resume.</p><button class="btn primary" data-act="addExp">${I.plus}Add experience</button></div>`}`;
+  <div class="lib-tools"><input type="search" data-in="libQuery" value="${esc(ui.libQuery)}" placeholder="Find a role, organization or bullet" aria-label="Search your library" style="max-width:340px"><span class="spacer"></span>${S.experiences.length>1?`<button class="btn sm" data-act="sortLib" title="Newest first. New entries otherwise stay where you put them.">Sort by date</button>`:''}</div>
+  ${list.length?list.map(expCard).join(''):q?`<div class="empty"><p>Nothing in your library matches “${esc(ui.libQuery)}”.</p></div>`:`<div class="empty"><p>No ${f==='all'?'experience':TYPES[f].label.toLowerCase()+' entries'} yet. Add one, then break it into bullet blocks you can mix into any resume.</p><button class="btn primary" data-act="addExp">${I.plus}Add experience</button></div>`}`;
 }
 function expCard(e){
   const col=ui.collapsed.has(e.id);
   const edu=e.type==='education';
-  return `<article class="exp" style="--tc:var(--t-${e.type})" data-exp="${e.id}">
+  return `<article class="exp ${ui.fresh===e.id?'fresh':''}" style="--tc:var(--t-${e.type})" data-exp="${e.id}">
     <div class="spine"><span>${TYPES[e.type].label}</span></div>
     <div class="exp-body">
       <div class="exp-head">
@@ -937,6 +1085,8 @@ function expCard(e){
         </div>
         <div class="exp-actions">
           <button class="icon-btn" data-act="toggleExp" data-id="${e.id}" aria-label="${col?'Expand':'Collapse'}" aria-expanded="${!col}">${col?I.chev:I.chevUp}</button>
+          <button class="icon-btn" data-act="expMove" data-id="${e.id}" data-d="-1" aria-label="Move up" title="Move up">${I.up}</button>
+          <button class="icon-btn" data-act="expMove" data-id="${e.id}" data-d="1" aria-label="Move down" title="Move down">${I.down}</button>
           <button class="icon-btn" data-act="dupExp" data-id="${e.id}" aria-label="Duplicate" title="Duplicate">${I.copy}</button>
           <button class="icon-btn danger" data-act="delExp" data-id="${e.id}" aria-label="Delete" title="Delete">${I.trash}</button>
         </div>
@@ -968,13 +1118,12 @@ function libSkills(){
   const cats=[...new Set(S.skills.map(s=>s.cat||'Skills'))];
   const used=id=>allBullets().filter(x=>x.b.tags.includes(id)).length;
   return `<div class="panel" style="max-width:920px">
-    <div class="panel-head"><div><h2>Skills</h2><p class="small muted" style="margin:4px 0 0">Group skills by category. Tag bullets with them, then highlight or auto-pick blocks by skill in the builder.</p></div><button class="btn primary" data-act="addSkill">${I.plus}Add skill</button></div>
+    <div class="panel-head"><div><h2>Skills</h2><p class="small muted" style="margin:4px 0 0">Group skills by category. Tag bullets with them, then highlight or auto-pick blocks by skill in the builder.</p></div><div class="row"><button class="btn" data-act="bulkSkills">Paste a list</button><button class="btn primary" data-act="addSkill">${I.plus}Add skill</button></div></div>
     <datalist id="skillcats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}<option value="Tools"><option value="Languages"><option value="Core strengths"></datalist>
     ${cats.map(c=>`<div class="skill-group"><h3 style="margin-bottom:6px">${esc(c)}</h3>${S.skills.filter(s=>(s.cat||'Skills')===c).map(s=>`<div class="skill-row">
       <input class="q" data-in="skill" data-id="${s.id}" data-k="name" value="${esc(s.name)}" aria-label="Skill name" style="font-weight:600">
       <input class="q" list="skillcats" data-in="skill" data-id="${s.id}" data-k="cat" value="${esc(s.cat)}" aria-label="Category" data-rerender="1">
-      <span class="dots" role="group" aria-label="Comfort level">${[1,2,3,4,5].map(n=>`<button class="${n<=s.level?'on':''}" data-act="skillLevel" data-id="${s.id}" data-v="${n}" aria-label="Level ${n}"></button>`).join('')}</span>
-      <span class="small muted">${plural(used(s.id),'block')}</span>
+      <span class="small muted uses">${plural(used(s.id),'block')}</span>
       <button class="icon-btn danger" data-act="delSkill" data-id="${s.id}" aria-label="Delete skill">${I.trash}</button>
     </div>`).join('')}</div>`).join('')||`<div class="empty"><p>No skills yet.</p></div>`}
   </div>`;
@@ -1008,7 +1157,7 @@ function libProfile(){
 function viewBuilder(){
   const r=curResume();
   if(!r)return `<div class="empty"><p>No resume versions yet.</p><button class="btn primary" data-act="newResume">Create one</button></div>`;
-  return `<div class="view-head"><div><h1>Resume builder</h1><p class="lede">Switch blocks on and off. The page updates as you go, and nothing you uncheck is lost.</p></div></div>
+  return `<div class="view-head"><div><h1>Resume builder</h1><p class="lede">Drag entries between sections, make your own sections, and switch bullets on and off. Nothing you remove is lost from your library.</p></div></div>
   <div class="b-top">
     <select data-ch="resumeSel" aria-label="Resume version">${S.resumes.map(x=>`<option value="${x.id}" ${x.id===r.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
     <input data-in="resume" data-k="name" value="${esc(r.name)}" aria-label="Version name" style="max-width:220px">
@@ -1017,6 +1166,7 @@ function viewBuilder(){
     ${S.resumes.length>1?`<button class="btn sm danger" data-act="delResume">${I.trash}Delete</button>`:''}
     <span class="spacer"></span>
     <button class="btn sm" data-act="copyText" title="Plain text for online application forms">${I.copy}Copy as plain text</button>
+    <button class="btn sm" data-act="wordDoc" title="Opens in Microsoft Word or Google Docs">${I.builder}Word file</button>
     <button class="btn sm primary" data-act="print">${I.print}Save as PDF</button>
   </div>
   <div class="builder">
@@ -1028,37 +1178,65 @@ function viewBuilder(){
     <div class="b-side">${builderDesign(r)}<section class="panel" id="matchPanel"></section></div>
   </div>`;
 }
+const GRIP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+const KIND_LABEL={summary:'Summary',skills:'Skills list',certs:'Certifications',entries:''};
 function builderBlocks(r){
   const hl=ui.hlSkill;
   let h=`<div class="panel hl-box"><span class="small" style="font-weight:600;color:var(--ink-2)">Highlight blocks by skill</span>
-    <div class="chips">${S.skills.map(s=>`<button class="chip-btn ${hl===s.id?'on':''}" data-act="hlSkill" data-id="${s.id}" aria-pressed="${hl===s.id}">${esc(s.name)}</button>`).join('')}</div>
+    <div class="chips">${S.skills.map(s=>`<button class="chip-btn ${hl===s.id?'on':''}" data-act="hlSkill" data-id="${s.id}" aria-pressed="${hl===s.id}">${esc(s.name)}</button>`).join('')||'<span class="small muted">Add skills in the library to use this.</span>'}</div>
     ${hl?`<button class="btn sm" data-act="addTagged" style="margin-top:10px">${I.plus}Add every block tagged ${esc(skillById(hl)?.name)}</button>`:''}</div>`;
-  h+=r.sections.map((sec,i)=>{
-    const key=sec.key;
-    let body='';
-    if(key==='summary'){
-      body=S.summaries.map(s=>`<label class="pick"><input type="radio" name="sum" data-ch="pickSummary" value="${s.id}" ${r.summaryId===s.id?'checked':''}><span class="txt"><b>${esc(s.label)}</b><small>${esc(s.text.slice(0,90))}${s.text.length>90?'…':''}</small></span></label>`).join('')+`<label class="pick"><input type="radio" name="sum" data-ch="pickSummary" value="" ${!r.summaryId?'checked':''}><span class="txt muted">No summary</span></label>`;
-    }else if(key==='skills'){
-      body=`<div class="chips" style="padding:4px 0">${S.skills.map(s=>`<button class="chip-btn ${r.skillIds.includes(s.id)?'on':''}" data-act="pickSkill" data-id="${s.id}" aria-pressed="${r.skillIds.includes(s.id)}">${esc(s.name)}</button>`).join('')}</div>`;
-    }else if(key==='certs'){
-      body=S.certs.map(c=>`<label class="pick"><input type="checkbox" data-ch="pickCert" data-id="${c.id}" ${r.certIds.includes(c.id)?'checked':''}><span class="txt">${esc(c.name)}<small>${esc(c.issuer)}</small></span></label>`).join('')||'<p class="small muted">Add certifications in the library.</p>';
-    }else{
-      const ex=S.experiences.filter(e=>TYPES[e.type].sec===key).sort(sortExp);
-      body=ex.map(e=>{const on=!!r.picks[e.id];const p=r.picks[e.id]||[];
-        return `<div class="bexp" style="--tc:var(--t-${e.type})"><label class="pick pick-exp"><input type="checkbox" data-ch="pickExp" data-id="${e.id}" ${on?'checked':''}><span class="txt"><b>${esc(e.role||'Untitled')}</b><small>${esc(e.org)}${e.org?', ':''}${esc(dateRange(e))}${on?` &nbsp;${p.length}/${e.bullets.length} blocks`:''}</small></span></label>
-        ${on?`<div class="bbul">${e.bullets.map(b=>{const c=coach(b.text);return `<label class="pick pick-b ${hl&&b.tags.includes(hl)?'hl':''}"><input type="checkbox" data-ch="pickBullet" data-eid="${e.id}" data-bid="${b.id}" ${p.includes(b.id)?'checked':''}><span class="txt">${esc(b.text||'Empty block')}</span><i class="sdot s${c.score}" title="${esc(c.tip)}"></i></label>`}).join('')}</div>`:''}</div>`}).join('')||`<p class="small muted">No ${SEC_TITLES[key].toLowerCase()} in your library yet.</p>`;
-    }
-    return `<div class="bsec ${sec.on?'':'off'}"><div class="bsec-head">
-      <label class="switch" title="${sec.on?'Hide':'Show'} section"><input type="checkbox" data-ch="secOn" data-k="${key}" ${sec.on?'checked':''} aria-label="Show ${SEC_TITLES[key]}"><span></span></label>
-      <input class="q bsec-title" data-in="secTitle" data-k="${key}" value="${esc(r.titles[key]||SEC_TITLES[key])}" aria-label="Section title">
-      <button class="icon-btn" data-act="secMove" data-k="${key}" data-d="-1" ${i===0?'disabled':''} aria-label="Move section up">${I.up}</button>
-      <button class="icon-btn" data-act="secMove" data-k="${key}" data-d="1" ${i===r.sections.length-1?'disabled':''} aria-label="Move section down">${I.down}</button>
-    </div><div class="bsec-body">${body}</div></div>`;
-  }).join('');
+  h+=r.sections.map((sec,i)=>sectionCard(r,sec,i)).join('');
+  h+=`<button class="btn" data-act="addSection" style="width:100%;margin:2px 0 12px">${I.plus}Add a section</button>`;
+  const unplaced=S.experiences.filter(e=>!r.picks[e.id]);
+  if(unplaced.length)h+=`<div class="panel tray"><h3>Not on this resume</h3><p class="small muted" style="margin:2px 0 8px">Drag one into a section above, or pick a section for it.</p>${unplaced.map(e=>`<div class="bentry" style="--tc:var(--t-${e.type})" data-entry="${e.id}" data-sec="">
+      <div class="bentry-head"><span class="drag-handle" draggable="true" data-drag-entry="${e.id}" data-from="" title="Drag into a section" aria-hidden="true">${GRIP}</span><div class="txt"><b>${esc(e.role||'Untitled')}</b><small>${esc(e.org)}${e.org?', ':''}${esc(dateRange(e))}</small></div></div>
+      <div class="bentry-foot"><select data-ch="moveEntry" data-id="${e.id}" aria-label="Add to section"><option value="">Add to…</option>${r.sections.filter(s=>s.kind==='entries').map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select></div></div>`).join('')}</div>`;
   return h;
+}
+function sectionCard(r,sec,i){
+  const hl=ui.hlSkill;let body='';
+  if(sec.kind==='summary'){
+    body=S.summaries.map(s=>`<label class="pick"><input type="radio" name="sum" data-ch="pickSummary" value="${s.id}" ${r.summaryId===s.id?'checked':''}><span class="txt"><b>${esc(s.label)}</b><small>${esc(s.text.slice(0,90))}${s.text.length>90?'…':''}</small></span></label>`).join('')+`<label class="pick"><input type="radio" name="sum" data-ch="pickSummary" value="" ${!r.summaryId?'checked':''}><span class="txt muted">No summary</span></label>`;
+  }else if(sec.kind==='skills'){
+    body=`<div class="chips" style="padding:4px 0">${S.skills.map(s=>`<button class="chip-btn ${r.skillIds.includes(s.id)?'on':''}" data-act="pickSkill" data-id="${s.id}" aria-pressed="${r.skillIds.includes(s.id)}">${esc(s.name)}</button>`).join('')||'<span class="small muted">Add skills in the library.</span>'}</div>`;
+  }else if(sec.kind==='certs'){
+    body=S.certs.map(c=>`<label class="pick"><input type="checkbox" data-ch="pickCert" data-id="${c.id}" ${r.certIds.includes(c.id)?'checked':''}><span class="txt">${esc(c.name)}<small>${esc(c.issuer)}</small></span></label>`).join('')||'<p class="small muted">Add certifications in the library.</p>';
+  }else{
+    const others=S.experiences.filter(e=>!sec.items.includes(e.id));
+    body=(sec.items.length?sec.items.map(id=>expById(id)).filter(Boolean).map(e=>entryCard(r,sec,e,hl)).join(''):`<div class="drop-zone">Drag entries here</div>`)+
+      `<div class="add-entry">${others.length?`<select data-ch="addEntry" data-sec="${sec.id}" aria-label="Add an entry to ${esc(sec.title)}"><option value="">+ Add an entry…</option>${Object.entries(TYPES).map(([t,v])=>{const xs=others.filter(e=>e.type===t);return xs.length?`<optgroup label="${v.label}">${xs.map(e=>{const from=entrySec(r,e.id);return `<option value="${e.id}">${esc(e.role||'Untitled')}${e.org?', '+esc(e.org):''}${from?` (from ${esc(from.title)})`:''}</option>`}).join('')}</optgroup>`:''}).join('')}</select>`:''}${sec.items.length>1?`<button class="btn ghost sm" data-act="secSortDate" data-sec="${sec.id}" title="Newest first">Sort by date</button>`:''}</div>`;
+  }
+  return `<div class="bsec ${sec.on?'':'off'}" data-secid="${sec.id}">
+    <div class="bsec-head">
+      <span class="drag-handle" draggable="true" data-drag-sec="${sec.id}" title="Drag to reorder sections" aria-hidden="true">${GRIP}</span>
+      <label class="switch" title="${sec.on?'Hide':'Show'} section"><input type="checkbox" data-ch="secOn" data-sec="${sec.id}" ${sec.on?'checked':''} aria-label="Show ${esc(sec.title)}"><span></span></label>
+      <input class="q bsec-title" data-in="secTitle" data-sec="${sec.id}" value="${esc(sec.title)}" aria-label="Section title">
+      ${KIND_LABEL[sec.kind]&&KIND_LABEL[sec.kind]!==sec.title?`<span class="bsec-kind">${KIND_LABEL[sec.kind]}</span>`:''}
+      <button class="icon-btn" data-act="secMove" data-sec="${sec.id}" data-d="-1" ${i===0?'disabled':''} aria-label="Move section up">${I.up}</button>
+      <button class="icon-btn" data-act="secMove" data-sec="${sec.id}" data-d="1" ${i===r.sections.length-1?'disabled':''} aria-label="Move section down">${I.down}</button>
+      ${sec.kind==='entries'?`<button class="icon-btn danger" data-act="delSection" data-sec="${sec.id}" aria-label="Remove section">${I.trash}</button>`:''}
+    </div><div class="bsec-body" data-drop-sec="${sec.kind==='entries'?sec.id:''}">${body}</div></div>`;
+}
+function entryCard(r,sec,e,hl){
+  const p=r.picks[e.id]||[];
+  const on=p.map(id=>e.bullets.find(b=>b.id===id)).filter(Boolean), off=e.bullets.filter(b=>!p.includes(b.id));
+  const idx=sec.items.indexOf(e.id);
+  const bp=(b,checked)=>{const c=coach(b.text);return `<label class="pick pick-b ${hl&&b.tags.includes(hl)?'hl':''}" data-pb="${b.id}" data-eid="${e.id}">${checked?`<span class="bh" draggable="true" data-drag-bullet="${b.id}" data-eid="${e.id}" title="Drag to reorder" aria-hidden="true">⋮⋮</span>`:'<span class="bh"></span>'}<input type="checkbox" data-ch="pickBullet" data-eid="${e.id}" data-bid="${b.id}" ${checked?'checked':''}><span class="txt">${esc(b.text||'Empty block')}</span><i class="sdot s${c.score}" title="${esc(c.tip)}"></i></label>`};
+  const moveTo=r.sections.filter(s=>s.kind==='entries'&&s.id!==sec.id);
+  return `<div class="bentry" style="--tc:var(--t-${e.type})" data-entry="${e.id}" data-sec="${sec.id}">
+    <div class="bentry-head"><span class="drag-handle" draggable="true" data-drag-entry="${e.id}" data-from="${sec.id}" title="Drag to move" aria-hidden="true">${GRIP}</span>
+      <div class="txt"><b>${esc(e.role||'Untitled')}</b><small>${esc(e.org)}${e.org?', ':''}${esc(dateRange(e))}, ${on.length}/${e.bullets.length} bullets</small></div>
+      <button class="icon-btn" data-act="entryMove" data-sec="${sec.id}" data-id="${e.id}" data-d="-1" ${idx===0?'disabled':''} aria-label="Move up">${I.up}</button>
+      <button class="icon-btn" data-act="entryMove" data-sec="${sec.id}" data-id="${e.id}" data-d="1" ${idx===sec.items.length-1?'disabled':''} aria-label="Move down">${I.down}</button>
+      <button class="icon-btn danger" data-act="removeEntry" data-id="${e.id}" aria-label="Take off this resume">${I.x}</button></div>
+    <div class="bbul">${on.map(b=>bp(b,true)).join('')}${off.map(b=>bp(b,false)).join('')}</div>
+    ${moveTo.length?`<div class="bentry-foot"><select data-ch="moveEntry" data-id="${e.id}" aria-label="Move to another section"><option value="">Move to…</option>${moveTo.map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select></div>`:''}
+  </div>`;
 }
 function builderDesign(r){
   const tpl=(k,l,mini)=>`<button class="tpl ${r.template===k?'on':''}" data-act="setR" data-k="template" data-v="${k}" aria-pressed="${r.template===k}"><div class="mini">${mini}</div>${l}</button>`;
+  const st=r.st,pre=presetOf(st);
+  const sl=(k,l,min,max,step,fmt)=>`<label class="slider-row"><span>${l}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${st[k]}" data-in="rst" data-k="${k}" aria-label="${l}"><b data-rst="${k}">${fmt(st[k])}</b></label>`;
   return `<section class="panel"><div class="panel-head"><h2>Design</h2></div>
     <div class="side-sec"><span>Layout</span><div class="tpls">
       ${tpl('ivy','Ivy','<i class="h" style="width:55%;margin:0 auto 1px"></i><i style="width:75%;margin:0 auto 3px;height:2px"></i><i class="h" style="height:2px;background:#333"></i><div style="display:flex;justify-content:space-between"><i class="h" style="width:45%;height:3px"></i><i style="width:20%"></i></div><i style="width:90%"></i><i style="width:80%"></i><i class="h" style="height:2px;background:#333;margin-top:2px"></i><i style="width:85%"></i>')}
@@ -1068,9 +1246,16 @@ function builderDesign(r){
     </div></div>
     <div class="side-sec"><span>Accent</span><div class="swatches">${ACCENTS.map(c=>`<button class="swatch ${r.accent===c?'on':''}" style="background:${c}" data-act="setR" data-k="accent" data-v="${c}" aria-label="Accent ${c}" aria-pressed="${r.accent===c}"></button>`).join('')}</div></div>
     <div class="side-sec"><span>Typeface</span><div class="fontpick">${Object.entries(FONTS).map(([k,v])=>`<button class="${r.font===k?'on':''}" data-act="setR" data-k="font" data-v="${k}" aria-pressed="${r.font===k}"><b style="font-family:${esc(v.f)}">${v.l}</b><small>${v.d}</small></button>`).join('')}</div></div>
-    <div class="side-sec"><span>Spacing</span><div class="seg">${[['compact','Tight'],['regular','Regular'],['airy','Roomy']].map(([k,l])=>`<button class="${r.density===k?'on':''}" data-act="setR" data-k="density" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <div class="side-sec"><span>Spacing</span><div class="seg">${[['tight','Tight'],['regular','Regular'],['roomy','Roomy']].map(([k,l])=>`<button class="${pre===k?'on':''}" data-act="preset" data-v="${k}">${l}</button>`).join('')}</div>
+      <details class="fine" ${pre?'':'open'}><summary>Fine-tune spacing</summary><div style="display:flex;flex-direction:column;gap:8px">
+        ${sl('fs','Text size',12,16,.25,v=>(v*.75).toFixed(1)+' pt')}
+        ${sl('lh','Line spacing',1,1.6,.02,v=>(+v).toFixed(2))}
+        ${sl('gap','Between sections',.4,1.6,.05,v=>Math.round(v*100)+'%')}
+        ${sl('pad','Page margins',30,96,2,v=>(v/96).toFixed(2)+' in')}
+      </div></details></div>
   </section>`;
 }
+const RST_FMT={fs:v=>(v*.75).toFixed(1)+' pt',lh:v=>(+v).toFixed(2),gap:v=>Math.round(v*100)+'%',pad:v=>(v/96).toFixed(2)+' in'};
 function matchResHTML(r){
   const m=matchResume(r);if(!m)return '';
   const C=2*Math.PI*22;
@@ -1125,7 +1310,11 @@ function viewJobs(){
     if(j.salary)chips.push(`<span class="chip plain">${esc(j.salary)}</span>`);
     return `<div class="jcard" role="button" tabindex="0" draggable="true" data-job="${j.id}" data-act="openJob" data-id="${j.id}" style="--sc:${st.c}"><b>${esc(j.company||'Untitled')}</b><span class="role">${esc(j.role)}${j.location?`<br><span class="muted">${esc(j.location)}</span>`:''}</span>${chips.length?`<span class="chips">${chips.join('')}</span>`:''}</div>`;
   };
-  return `<div class="view-head"><div><h1>Applications</h1><p class="lede">Drag a card to move it between stages. Open it to add dates, contacts, the job description and your research.</p></div><button class="btn primary" data-act="newJob">${I.plus}Add application</button></div>
+  const nOff=comparing().length;
+  const tabs=`<div class="tabs" role="tablist" style="margin-bottom:18px"><button role="tab" aria-selected="${ui.jobTab==='board'}" class="${ui.jobTab==='board'?'on':''}" data-act="jobTab" data-k="board">Board</button><button role="tab" aria-selected="${ui.jobTab==='offers'}" class="${ui.jobTab==='offers'?'on':''}" data-act="jobTab" data-k="offers">Compare offers${nOff?` <span class="muted">${nOff}</span>`:''}</button></div>`;
+  const head=`<div class="view-head"><div><h1>Applications</h1><p class="lede">${ui.jobTab==='board'?'Drag a card to move it between stages. Open it to add dates, contacts, the job description and your research.':'Applications at the Offer stage show up here with their details already filled in. Add the pay and perks, then weigh them against what matters to you.'}</p></div><button class="btn primary" data-act="newJob">${I.plus}Add application</button></div>`;
+  if(ui.jobTab==='offers')return head+tabs+offersPanel();
+  return `${head}${tabs}
   <div class="jobs-tools"><input type="search" placeholder="Search company or role" value="${esc(ui.jobQuery)}" data-in="jobQuery" aria-label="Search applications"><span class="muted small">${plural(S.jobs.filter(j=>j.status!=='closed').length,'open application')}</span></div>
   <div class="board">${STAGES.map(s=>{const js=list.filter(j=>j.status===s.k);return `<div class="col" data-stage="${s.k}"><div class="col-head"><i style="background:${s.c}"></i>${s.l}<span class="n">${js.length}</span><span class="spacer"></span><button class="icon-btn" data-act="newJob" data-k="${s.k}" aria-label="Add to ${s.l}" style="width:26px;height:26px">${I.plus}</button></div>${js.map(card).join('')}</div>`}).join('')}</div>`;
 }
@@ -1140,70 +1329,81 @@ function openJob(id){
     <label class="field"><span>Stage</span><select data-ch="jobStatus" data-id="${j.id}">${STAGES.map(s=>`<option value="${s.k}" ${j.status===s.k?'selected':''}>${s.l}</option>`).join('')}</select></label>
     <div class="grid3">${f('applied','Applied','date')}${f('followUp','Follow up','date')}${f('interview','Interview','date')}</div>
     <div class="row"><button class="btn sm" data-act="followIn" data-id="${j.id}" data-v="3">Follow up in 3 days</button><button class="btn sm" data-act="followIn" data-id="${j.id}" data-v="7">In a week</button>${j.url?`<a class="btn sm" href="${esc(/^https?:/.test(j.url)?j.url:'https://'+j.url)}" target="_blank" rel="noopener">${I.ext}Open posting</a>`:''}</div>
+    ${j.interview||j.followUp?`<div class="row">${j.interview?`<button class="btn sm" data-act="ics" data-id="${j.id}" data-k="interview">${I.ext}Add interview to calendar</button>`:''}${j.followUp?`<button class="btn sm" data-act="ics" data-id="${j.id}" data-k="followUp">${I.ext}Add follow-up to calendar</button>`:''}</div>`:''}
     ${f('url','Posting link','url','https://')}
     <label class="field"><span>Resume version sent</span><select data-ch="jobResume" data-id="${j.id}"><option value="">Not chosen</option>${S.resumes.map(r=>`<option value="${r.id}" ${j.resumeId===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label>
     ${f('contact','Contact','text','Name, title, email')}
     ${ta('jd','Job description',5,'Paste it here so you can tailor a resume to it later.')}
     ${ta('notes','Research & notes',4,'What they do, recent news, why you want it')}
     ${ta('ask','Questions to ask them',3,'One per line')}
+    <div class="field"><span>Email drafts</span><div class="row"><button class="btn sm" data-act="draft" data-id="${j.id}" data-k="followup">Follow-up after applying</button><button class="btn sm" data-act="draft" data-id="${j.id}" data-k="thanks">Thank-you after an interview</button><button class="btn sm" data-act="draft" data-id="${j.id}" data-k="negotiate">Offer response</button></div></div>
     <div class="row" style="margin-top:6px">
       <button class="btn primary" data-act="tailor" data-id="${j.id}">${I.wand}Tailor a resume to this job</button>
-      ${j.status==='offer'?`<button class="btn" data-act="toOffer" data-id="${j.id}">Compare this offer</button>`:''}
+      <button class="btn" data-act="toOffer" data-id="${j.id}">${j.compare?'Open offer comparison':'Compare as an offer'}</button>
       <span class="spacer"></span>
       <button class="btn danger" data-act="delJob" data-id="${j.id}">${I.trash}Delete</button>
     </div>
   </div>`,()=>render());
 }
 
-/* ================= OFFERS ================= */
+/* ================= OFFERS (part of Applications) ================= */
 const OROWS=[
-  {k:'base',l:'Base salary',t:'money'},{k:'bonus',l:'Annual bonus',t:'money'},{k:'signing',l:'Signing bonus',t:'money'},{k:'equity',l:'Equity per year',t:'money'},
+  {k:'_pay',l:'Base pay',t:'pay'},{k:'bonus',l:'Annual bonus',t:'money'},{k:'signing',l:'Signing bonus',t:'money'},{k:'equity',l:'Equity per year',t:'money'},
   {k:'_total',l:'First-year total',t:'calc'},
   {k:'pto',l:'Paid time off (days)',t:'num'},{k:'commute',l:'Commute (min, one way)',t:'num'},
   {k:'flex',l:'Flexibility',t:'rate'},{k:'growth',l:'Growth',t:'rate'},{k:'culture',l:'Team & culture',t:'rate'},{k:'benefits',l:'Benefits',t:'rate'},
   {k:'deadline',l:'Decision deadline',t:'date'},{k:'notes',l:'Notes',t:'text'},
 ];
 const WEIGHTS=[['pay','Pay'],['pto','Time off'],['flex','Flexibility'],['commute','Commute'],['growth','Growth'],['culture','Culture'],['benefits','Benefits']];
-const total=o=>num(o.base)+num(o.bonus)+num(o.signing)+num(o.equity);
+const comparing=()=>S.jobs.filter(j=>j.compare);
+const annualBase=o=>o.payType==='hourly'?num(o.hourly)*num(o.hours||40)*num(o.weeks||52):num(o.base);
+const total=o=>annualBase(o)+num(o.bonus)+num(o.signing)+num(o.equity);
+const perHour=o=>{const h=num(o.hours||40)*num(o.weeks||52);return h?annualBase(o)/h:0};
 function offerScores(){
-  const os=S.offers;if(!os.length)return{};
-  const get={pay:total,pto:o=>num(o.pto),flex:o=>num(o.flex),commute:o=>-num(o.commute),growth:o=>num(o.growth),culture:o=>num(o.culture),benefits:o=>num(o.benefits)};
-  const W=S.weights;const wsum=Object.values(W).reduce((a,b)=>a+ +b,0)||1;
-  const out={};
-  os.forEach(o=>out[o.id]=0);
-  WEIGHTS.forEach(([k])=>{
-    const vals=os.map(get[k]);const mn=Math.min(...vals),mx=Math.max(...vals);
-    os.forEach((o,i)=>{const n=mx===mn?1:(vals[i]-mn)/(mx-mn);out[o.id]+=n*(+W[k])});
-  });
+  const js=comparing();if(!js.length)return{};
+  const get={pay:j=>total(j.offer),pto:j=>num(j.offer.pto),flex:j=>num(j.offer.flex),commute:j=>-num(j.offer.commute),growth:j=>num(j.offer.growth),culture:j=>num(j.offer.culture),benefits:j=>num(j.offer.benefits)};
+  const W=S.weights;const wsum=Object.values(W).reduce((a,b)=>a+ +b,0)||1;const out={};
+  js.forEach(j=>out[j.id]=0);
+  WEIGHTS.forEach(([k])=>{const vals=js.map(get[k]);const mn=Math.min(...vals),mx=Math.max(...vals);js.forEach((j,i)=>{out[j.id]+=(mx===mn?1:(vals[i]-mn)/(mx-mn))*(+W[k])})});
   Object.keys(out).forEach(k=>out[k]=Math.round(out[k]/wsum*100));
   return out;
 }
-function viewOffers(){
-  const sc=offerScores();
-  const best=S.offers.length>1?Object.entries(sc).sort((a,b)=>b[1]-a[1])[0]?.[0]:null;
-  const cell=(o,row)=>{
-    if(row.t==='calc')return `<td data-total="${o.id}">${money(total(o))}</td>`;
-    if(row.t==='money')return `<td><div class="money-in"><input inputmode="numeric" data-in="offer" data-id="${o.id}" data-k="${row.k}" value="${o[row.k]?Number(o[row.k]).toLocaleString():''}" placeholder="0" aria-label="${row.l}"></div></td>`;
-    if(row.t==='num')return `<td><input inputmode="numeric" data-in="offer" data-id="${o.id}" data-k="${row.k}" value="${esc(o[row.k])}" placeholder="0" aria-label="${row.l}" style="max-width:110px"></td>`;
-    if(row.t==='rate')return `<td><span class="dots" role="group" aria-label="${row.l}">${[1,2,3,4,5].map(n=>`<button class="${n<=o[row.k]?'on':''}" data-act="rateOffer" data-id="${o.id}" data-k="${row.k}" data-v="${n}" aria-label="${n} of 5"></button>`).join('')}</span></td>`;
-    if(row.t==='date')return `<td><input type="date" data-in="offer" data-id="${o.id}" data-k="${row.k}" value="${esc(o[row.k])}" style="max-width:170px"></td>`;
-    return `<td><textarea rows="3" data-in="offer" data-id="${o.id}" data-k="${row.k}" placeholder="Gut feeling, trade-offs, questions">${esc(o[row.k])}</textarea></td>`;
+const fmtMoneyIn=v=>v?Number(v).toLocaleString():'';
+function annualNote(o){return o.payType==='hourly'?`≈ ${money(annualBase(o))} a year`:(annualBase(o)?`≈ $${perHour(o).toFixed(2)} an hour`:'')}
+function offersPanel(){
+  const js=comparing();const sc=offerScores();
+  const best=js.length>1?Object.entries(sc).sort((a,b)=>b[1]-a[1])[0]?.[0]:null;
+  const others=S.jobs.filter(j=>!j.compare&&j.status!=='closed');
+  const cell=(j,row)=>{
+    const o=j.offer,id=j.id;
+    if(row.t==='calc')return `<td><span data-total="${id}">${money(total(o))}</span></td>`;
+    if(row.t==='pay')return `<td><div class="paytype" role="group" aria-label="Pay type"><button class="${o.payType!=='hourly'?'on':''}" data-act="payType" data-id="${id}" data-v="salary">Salary</button><button class="${o.payType==='hourly'?'on':''}" data-act="payType" data-id="${id}" data-v="hourly">Hourly</button></div>
+      ${o.payType==='hourly'?`<div class="hourly"><label>Per hour<div class="money-in"><input inputmode="decimal" data-in="offer" data-id="${id}" data-k="hourly" value="${o.hourly||''}" placeholder="0"></div></label><label>Hours / week<input inputmode="decimal" data-in="offer" data-id="${id}" data-k="hours" value="${esc(o.hours)}"></label><label>Paid weeks / yr<input inputmode="decimal" data-in="offer" data-id="${id}" data-k="weeks" value="${esc(o.weeks)}"></label></div>`
+      :`<div class="money-in"><input inputmode="numeric" data-in="offer" data-id="${id}" data-k="base" value="${fmtMoneyIn(o.base)}" placeholder="0" aria-label="Annual salary"></div>`}
+      <div class="annual" data-annual="${id}">${annualNote(o)}</div></td>`;
+    if(row.t==='money')return `<td><div class="money-in"><input inputmode="numeric" data-in="offer" data-id="${id}" data-k="${row.k}" value="${fmtMoneyIn(o[row.k])}" placeholder="0" aria-label="${row.l}"></div></td>`;
+    if(row.t==='num')return `<td><input inputmode="numeric" data-in="offer" data-id="${id}" data-k="${row.k}" value="${esc(o[row.k])}" placeholder="0" aria-label="${row.l}" style="max-width:110px"></td>`;
+    if(row.t==='rate')return `<td><span class="dots" role="group" aria-label="${row.l}">${[1,2,3,4,5].map(n=>`<button class="${n<=o[row.k]?'on':''}" data-act="rateOffer" data-id="${id}" data-k="${row.k}" data-v="${n}" aria-label="${n} of 5"></button>`).join('')}</span></td>`;
+    if(row.t==='date')return `<td><input type="date" data-in="offer" data-id="${id}" data-k="${row.k}" value="${esc(o[row.k])}" style="max-width:170px"></td>`;
+    return `<td><textarea rows="3" data-in="offer" data-id="${id}" data-k="${row.k}" placeholder="Gut feeling, trade-offs, questions">${esc(o[row.k])}</textarea></td>`;
   };
-  return `<div class="view-head"><div><h1>Compare offers</h1><p class="lede">Set what matters to you, fill in each offer, and see how they stack up. Scores are relative to each other, so the best on a factor earns full marks for it.</p></div><button class="btn primary" data-act="addOffer">${I.plus}Add offer</button></div>
-  <div class="offers-layout">
-    <section class="panel"><div class="panel-head"><h2>What matters</h2></div><div class="weights">${WEIGHTS.map(([k,l])=>`<label class="wrow"><span>${l}</span><input type="range" min="0" max="5" step="1" value="${S.weights[k]}" data-in="weight" data-k="${k}" aria-label="${l} weight"><b data-w="${k}">${S.weights[k]}</b></label>`).join('')}</div><p class="small muted" style="margin:14px 0 0">0 ignores a factor. 5 makes it count most.</p></section>
-    ${S.offers.length?`<div class="cmp-wrap"><table class="cmp">
-      <thead><tr><td></td>${S.offers.map(o=>`<th scope="col"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1;min-width:0"><input class="q company" data-in="offer" data-id="${o.id}" data-k="company" value="${esc(o.company)}" placeholder="Company" aria-label="Company"><input class="q small" data-in="offer" data-id="${o.id}" data-k="role" value="${esc(o.role)}" placeholder="Role" aria-label="Role" style="color:var(--ink-2)"></div><button class="icon-btn danger" data-act="delOffer" data-id="${o.id}" aria-label="Remove offer">${I.trash}</button></div></th>`).join('')}</tr></thead>
+  return `<div class="offers-layout">
+    <section class="panel"><div class="panel-head"><h2>What matters</h2></div><div class="weights">${WEIGHTS.map(([k,l])=>`<label class="wrow"><span>${l}</span><input type="range" min="0" max="5" step="1" value="${S.weights[k]}" data-in="weight" data-k="${k}" aria-label="${l} weight"><b data-w="${k}">${S.weights[k]}</b></label>`).join('')}</div>
+      <p class="small muted" style="margin:14px 0 0">0 ignores a factor. 5 makes it count most. Scores compare the offers to each other.</p>
+      ${others.length?`<label class="field" style="margin-top:16px"><span>Add an application to compare</span><select data-ch="addCompare"><option value="">Choose…</option>${others.map(j=>`<option value="${j.id}">${esc(j.company)}, ${esc(j.role)}</option>`).join('')}</select></label><p class="small muted" style="margin:6px 0 0">Useful for comparing an expected offer while you're still interviewing.</p>`:''}
+    </section>
+    ${js.length?`<div class="cmp-wrap"><table class="cmp">
+      <thead><tr><td></td>${js.map(j=>`<th scope="col"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1;min-width:0"><button class="q company" data-act="openJob" data-id="${j.id}" style="border:0;background:none;padding:0;cursor:pointer;text-align:left;color:var(--ink)">${esc(j.company||'Untitled')}</button><div class="small muted">${esc(j.role)}${j.status!=='offer'?` (${STAGES.find(s=>s.k===j.status).l.toLowerCase()})`:''}</div></div><button class="icon-btn" data-act="uncompare" data-id="${j.id}" aria-label="Remove from comparison" title="Remove from comparison">${I.x}</button></div></th>`).join('')}</tr></thead>
       <tbody>
-        <tr><th scope="row">Weighted score</th>${S.offers.map(o=>`<td><div class="oscore"><div class="row"><b data-score="${o.id}">${sc[o.id]}</b><span data-lead="${o.id}">${best===o.id?'<span class="lead-tag">Leading</span>':''}</span></div><div class="meter"><i data-bar="${o.id}" style="width:${sc[o.id]}%"></i></div></div></td>`).join('')}</tr>
-        ${OROWS.map(row=>`<tr class="${row.t==='calc'?'calc':''}"><th scope="row">${row.l}</th>${S.offers.map(o=>cell(o,row)).join('')}</tr>`).join('')}
+        <tr><th scope="row">Weighted score</th>${js.map(j=>`<td><div class="oscore"><div class="row"><b data-score="${j.id}">${sc[j.id]}</b><span data-lead="${j.id}">${best===j.id?'<span class="lead-tag">Leading</span>':''}</span></div><div class="meter"><i data-bar="${j.id}" style="width:${sc[j.id]}%"></i></div></div></td>`).join('')}</tr>
+        ${OROWS.map(row=>`<tr class="${row.t==='calc'?'calc':''}"><th scope="row">${row.l}</th>${js.map(j=>cell(j,row)).join('')}</tr>`).join('')}
       </tbody></table></div>`
-    :`<div class="empty"><p>Add an offer, or move an application to Offer and choose Compare this offer.</p><button class="btn primary" data-act="addOffer">${I.plus}Add offer</button></div>`}
+    :`<div class="empty"><p>Move an application to the Offer stage and it appears here automatically, with its company and role filled in.</p></div>`}
   </div>`;
 }
 function updateOfferScores(){
-  const sc=offerScores();const best=S.offers.length>1?Object.entries(sc).sort((a,b)=>b[1]-a[1])[0]?.[0]:null;
-  S.offers.forEach(o=>{const s=$(`[data-score="${o.id}"]`);if(s)s.textContent=sc[o.id];const b=$(`[data-bar="${o.id}"]`);if(b)b.style.width=sc[o.id]+'%';const l=$(`[data-lead="${o.id}"]`);if(l)l.innerHTML=best===o.id?'<span class="lead-tag">Leading</span>':'';const t=$(`[data-total="${o.id}"]`);if(t)t.textContent=money(total(o))});
+  const sc=offerScores();const js=comparing();const best=js.length>1?Object.entries(sc).sort((a,b)=>b[1]-a[1])[0]?.[0]:null;
+  js.forEach(j=>{const id=j.id,s=$(`[data-score="${id}"]`);if(s)s.textContent=sc[id];const b=$(`[data-bar="${id}"]`);if(b)b.style.width=sc[id]+'%';const l=$(`[data-lead="${id}"]`);if(l)l.innerHTML=best===id?'<span class="lead-tag">Leading</span>':'';const t=$(`[data-total="${id}"]`);if(t)t.textContent=money(total(j.offer));const a=$(`[data-annual="${id}"]`);if(a)a.textContent=annualNote(j.offer)});
 }
 
 /* ================= INTERVIEW ================= */
@@ -1285,6 +1485,7 @@ function ivStories(){
 /* ================= SETTINGS ================= */
 function viewSettings(){
   return `<div class="view-head"><div><h1>Settings</h1><p class="lede">Your name, how new resumes look, and your data. Everything is saved in this browser on this device, so download a backup now and then.</p></div></div>
+  ${safetyPanel()}
   <div class="grid2" style="max-width:900px;align-items:start">
     <section class="panel"><h2 style="margin-bottom:8px">You</h2><label class="field"><span>Name shown in greetings and on your resumes</span><input data-in="profile" data-k="name" value="${esc(S.profile.name)}" placeholder="Your full name" autocomplete="name"></label></section>
     <section class="panel"><h2 style="margin-bottom:8px">Resume defaults</h2><p class="small muted" style="margin:0 0 12px">New resume versions start with these. You can still change each version in the builder.</p>
@@ -1293,27 +1494,57 @@ function viewSettings(){
       <div class="field" style="margin-top:10px"><span>Accent</span><div class="swatches">${ACCENTS.map(c=>`<button class="swatch ${S.settings.resumeAccent===c?'on':''}" style="background:${c}" data-act="setDef" data-k="resumeAccent" data-v="${c}" aria-label="Accent ${c}"></button>`).join('')}</div></div>
       <p class="small" style="margin:14px 0 8px;font-family:${esc(FONTS[S.settings.resumeFont].f)};font-size:16px">${esc(S.profile.name||'Your name')}, ${esc(S.profile.title||'Program & Operations Coordinator')}</p>
       <button class="btn sm" data-act="applyDefAll">Use these on all ${plural(S.resumes.length,'version')}</button></section>
-    <section class="panel"><h2 style="margin-bottom:8px">Back up</h2><p class="small muted" style="margin:0 0 14px">One file with your blocks, resumes, applications, offers and stories.</p><button class="btn primary" data-act="exportData">Download backup</button></section>
     <section class="panel"><h2 style="margin-bottom:8px">Restore</h2><p class="small muted" style="margin:0 0 14px">Load a backup file. This replaces what's here now.</p><label class="btn">Choose backup file<input type="file" accept=".json,application/json" data-ch="importFile" hidden></label></section>
-    <section class="panel"><h2 style="margin-bottom:8px">Start fresh</h2><p class="small muted" style="margin:0 0 14px">Clear the sample data and begin with an empty library.</p><button class="btn danger" data-act="wipe">Clear everything</button></section>
+    <section class="panel"><h2 style="margin-bottom:8px">Start fresh</h2><p class="small muted" style="margin:0 0 14px">Clear everything and begin with an empty library. Download a backup first.</p><button class="btn danger" data-act="wipe">Clear everything</button></section>
     <section class="panel"><h2 style="margin-bottom:8px">Sample data</h2><p class="small muted" style="margin:0 0 14px">Reload the example profile to explore features.</p><button class="btn" data-act="loadSample">Load sample data</button></section>
   </div>`;
 }
 
+function safetyPanel(){
+  const lb=lastBackupDate();const days=lb?diffDays(lb,today()):null;
+  const hist=getHistory().slice().reverse();
+  let fileRow;
+  if(!fileSync.supported)fileRow=`<div class="list-item"><i class="no-dot"></i><div class="grow"><b>Automatic file backup</b><small>Available in Chrome or Edge on a computer. In this browser, use Download backup.</small></div></div>`;
+  else if(fileSync.handle&&fileSync.ok)fileRow=`<div class="list-item"><i class="ok-dot"></i><div class="grow"><b>Saving automatically to ${esc(fileSync.handle.name)}</b><small>Every change is written to that file on your computer within a couple of seconds.</small></div><button class="btn sm" data-act="unlinkFile">Stop</button></div>`;
+  else if(fileSync.handle)fileRow=`<div class="list-item"><i class="no-dot"></i><div class="grow"><b>Backup file needs reconnecting</b><small>Your browser asks for permission again after it restarts.</small></div><button class="btn sm primary" data-act="reconnectFile">Reconnect</button></div>`;
+  else fileRow=`<div class="list-item"><i class="no-dot"></i><div class="grow"><b>Automatic file backup is off</b><small>Pick a file once, ideally in a folder that syncs to iCloud, OneDrive, Dropbox or Google Drive, and every change is saved to it.</small></div><button class="btn sm primary" data-act="linkFile">Choose a file</button></div>`;
+  return `<section class="panel" style="max-width:900px;margin-bottom:16px"><div class="panel-head"><h2>Keep your data safe</h2><button class="btn primary" data-act="exportData">Download backup</button></div>
+    <div class="list safety">
+      <div class="list-item"><i class="${saveOK?'ok-dot':'no-dot'}"></i><div class="grow"><b>${saveOK?'Saved in this browser':'This browser refused the last save'}</b><small>${saveOK?'Every keystroke is saved here on this device. Other browsers and devices keep their own separate copy.':'Download a backup now. Private browsing or a full disk can cause this.'}</small></div></div>
+      <div class="list-item"><i class="${ui.persisted?'ok-dot':'no-dot'}"></i><div class="grow"><b>${ui.persisted?'Protected from automatic cleanup':'Not protected from automatic cleanup'}</b><small>${ui.persisted?'The browser has agreed not to clear this site’s data when space runs low.':'Browsers can clear site data when space runs low. Safari also clears data for sites you haven’t opened in 7 days, unless you add the site to your Home Screen or Dock. Keep backups.'}</small></div></div>
+      ${fileRow}
+      <div class="list-item"><i class="${days!==null&&days<7?'ok-dot':'no-dot'}"></i><div class="grow"><b>${lb?`Last backup ${days===0?'today':days===1?'yesterday':days+' days ago'}`:'No backup yet'}</b><small>A backup file restores everything, on this device or another one.</small></div></div>
+      <div class="list-item"><i class="${hist.length?'ok-dot':'no-dot'}"></i><div class="grow"><b>Earlier versions</b><small>A copy is kept every 10 minutes while you work, up to 15. Use one to undo a mistake.</small>
+        ${hist.length?`<div class="row" style="margin-top:8px"><select id="histSel" style="width:auto">${hist.map((h,i)=>{const d=new Date(h.t);return `<option value="${h.t}">${MON[d.getMonth()]} ${d.getDate()}, ${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</option>`}).join('')}</select><button class="btn sm" data-act="restoreHist">Restore this version</button></div>`:''}</div></div>
+    </div></section>`;
+}
+function alertsHTML(){
+  const a=[];
+  if(!saveOK)a.push(`<div class="banner bad"><p><b>Your last change wasn’t saved.</b> This browser is refusing to store data (private browsing or a full disk can cause this). Download a backup now so nothing is lost.</p><button class="btn sm" data-act="exportData">Download backup</button></div>`);
+  if(fileSync.handle&&!fileSync.ok)a.push(`<div class="banner info"><p>Your automatic backup file is paused until you reconnect it.</p><button class="btn sm" data-act="reconnectFile">Reconnect</button></div>`);
+  if(cur==='home'&&!S.meta.sample&&S.experiences.length&&!(fileSync.handle&&fileSync.ok)){
+    const lb=lastBackupDate();const d=lb?diffDays(lb,today()):null;
+    if(d===null||d>=7)a.push(`<div class="banner"><p>${d===null?'You haven’t backed up yet.':`It’s been ${d} days since your last backup.`} Your work lives in this browser, so keep a copy somewhere safe.</p><div class="row"><button class="btn sm" data-act="exportData">Download backup</button>${fileSync.supported?`<button class="btn sm" data-act="linkFile">Back up automatically</button>`:''}</div></div>`);
+  }
+  return a.length?`<div class="alerts">${a.join('')}</div>`:'';
+}
+function renderAlerts(){const el=$('#alerts');if(el)el.innerHTML=alertsHTML()}
+
 /* ================= render / routing ================= */
-const VIEWS={home:[viewHome,'Home',I.home],library:[viewLibrary,'Blocks',I.library],builder:[viewBuilder,'Builder',I.builder],jobs:[viewJobs,'Applications',I.jobs],offers:[viewOffers,'Offers',I.offers],interview:[viewInterview,'Interview prep',I.interview],settings:[viewSettings,'Settings',I.settings]};
+const VIEWS={home:[viewHome,'Home',I.home],library:[viewLibrary,'Blocks',I.library],builder:[viewBuilder,'Builder',I.builder],jobs:[viewJobs,'Applications',I.jobs],interview:[viewInterview,'Interview prep',I.interview],settings:[viewSettings,'Settings',I.settings]};
 let cur='home';
 function render(){
   const v=$('#view');
   v.classList.toggle('wide',cur==='builder'||cur==='jobs');
-  v.innerHTML=VIEWS[cur][0]();
+  v.innerHTML=`<div id="alerts">${alertsHTML()}</div>`+VIEWS[cur][0]();
   $('#nav').innerHTML=Object.entries(VIEWS).map(([k,[,l,ic]])=>`<a href="#${k}" class="${k===cur?'on':''}" ${k===cur?'aria-current="page"':''}>${ic}<span>${l}</span></a>`).join('');
   $$('textarea.auto',v).forEach(autosize);
   if(cur==='builder'){renderMatch();renderPaper();if(document.fonts)document.fonts.ready.then(scalePaper)}
   if(cur==='interview'&&ui.ivTab==='practice')drawTimer();
 }
 function route(){
-  const h=location.hash.slice(1)||'home';
+  let h=location.hash.slice(1)||'home';
+  if(h==='offers'){ui.jobTab='offers';h='jobs'}
   const next=VIEWS[h]?h:'home';
   if(next!==cur){stopTimer();window.scrollTo(0,0)}
   cur=next;render();
@@ -1362,6 +1593,7 @@ async function copy(text){
     let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();return ok}
 }
 function freshQs(){const keep=S;const qs=sampleState().questions.map(q=>({...q,id:uid(),storyId:'',log:[]}));S=keep;return qs}
+function insertPick(r,e,bid){const p=r.picks[e.id]=r.picks[e.id]||[];if(p.includes(bid))return;const order=e.bullets.map(b=>b.id);const at=order.indexOf(bid);let i=p.findIndex(x=>order.indexOf(x)>at);if(i<0)i=p.length;p.splice(i,0,bid)}
 const ACT={
   cycleTheme(){const order=['auto','light','dark'];const curT=localStorage.getItem(TKEY)||'auto';const n=order[(order.indexOf(curT)+1)%3];try{localStorage.setItem(TKEY,n)}catch(e){}applyTheme()},
   closeModal(){closeModal()},
@@ -1372,17 +1604,16 @@ const ACT={
     const type=$('#newExpType')?.value||(ui.libFilter!=='all'?ui.libFilter:'work');
     const e={id:uid(),type,role:'',org:'',location:'',start:'',end:'',current:false,bullets:[{id:uid(),text:'',tags:[]}]};
     S.experiences.unshift(e);if(ui.libFilter!=='all'&&ui.libFilter!==type)ui.libFilter=type;
-    ui.libTab='experience';save();render();focusAfter(`[data-exp="${e.id}"] input.role`);
+    ui.libTab='experience';ui.libQuery='';ui.fresh=e.id;save();render();ui.fresh=null;focusAfter(`[data-exp="${e.id}"] input.role`);
   },
   toggleExp(el){const id=el.dataset.id;ui.collapsed.has(id)?ui.collapsed.delete(id):ui.collapsed.add(id);render()},
   dupExp(el){const e=expById(el.dataset.id);const c=JSON.parse(JSON.stringify(e));c.id=uid();c.bullets.forEach(b=>b.id=uid());c.role=(c.role||'')+' (copy)';S.experiences.splice(S.experiences.indexOf(e)+1,0,c);save();render();toast('Experience duplicated')},
-  delExp(el){const e=expById(el.dataset.id);confirmBox(`Delete “${esc(e.role||'this experience')}” and its ${plural(e.bullets.length,'block')}? It will be removed from every resume that uses it.`,()=>{S.experiences=S.experiences.filter(x=>x!==e);S.resumes.forEach(r=>delete r.picks[e.id]);S.stories.forEach(s=>{if(s.expId===e.id)s.expId=''});save();render();toast('Experience deleted')})},
+  delExp(el){const e=expById(el.dataset.id);confirmBox(`Delete “${esc(e.role||'this experience')}” and its ${plural(e.bullets.length,'block')}? It will be removed from every resume that uses it.`,()=>{S.experiences=S.experiences.filter(x=>x!==e);S.resumes.forEach(r=>unplaceEntry(r,e.id));S.stories.forEach(s=>{if(s.expId===e.id)s.expId=''});save();render();toast('Experience deleted')})},
   addBullet(el){const e=expById(el.dataset.id);const b={id:uid(),text:'',tags:[]};e.bullets.push(b);save();render();focusAfter(`textarea[data-bid="${b.id}"]`)},
   untag(el){const[,b]=findB(el.dataset.eid,el.dataset.bid);b.tags=b.tags.filter(t=>t!==el.dataset.id);save();render()},
   moveBullet(el){const[e,b]=findB(el.dataset.eid,el.dataset.bid);const i=e.bullets.indexOf(b),j=i+ +el.dataset.d;if(j<0||j>=e.bullets.length)return;[e.bullets[i],e.bullets[j]]=[e.bullets[j],e.bullets[i]];save();render()},
   delBullet(el){const[e,b]=findB(el.dataset.eid,el.dataset.bid);const go2=()=>{e.bullets=e.bullets.filter(x=>x!==b);S.resumes.forEach(r=>{if(r.picks[e.id])r.picks[e.id]=r.picks[e.id].filter(x=>x!==b.id)});save();render()};b.text.trim()?confirmBox('Delete this bullet block? It will be removed from every resume that uses it.',go2):go2()},
   jumpBullet(el){const b=allBullets().find(x=>x.b.id===el.dataset.id);if(!b)return;ui.libTab='experience';ui.libFilter='all';ui.collapsed.delete(b.e.id);go('library');focusAfter(`textarea[data-bid="${b.b.id}"]`)},
-  skillLevel(el){skillById(el.dataset.id).level=+el.dataset.v;save();render()},
   addSkill(){const cat=S.skills[S.skills.length-1]?.cat||'Skills';const s={id:uid(),name:'',cat,level:3};S.skills.push(s);save();render();focusAfter(`[data-in="skill"][data-id="${s.id}"][data-k="name"]`)},
   delSkill(el){const id=el.dataset.id;const go2=()=>{S.skills=S.skills.filter(s=>s.id!==id);allBullets().forEach(({b})=>b.tags=b.tags.filter(t=>t!==id));S.resumes.forEach(r=>r.skillIds=r.skillIds.filter(x=>x!==id));save();render()};allBullets().some(x=>x.b.tags.includes(id))?confirmBox('Delete this skill? Its tags will be removed from your bullet blocks.',go2):go2()},
   addSummary(){const s={id:uid(),label:'New summary',text:''};S.summaries.push(s);save();render();focusAfter(`textarea[data-id="${s.id}"]`)},
@@ -1402,16 +1633,12 @@ const ACT={
     const r=curResume();$('#print-root').innerHTML=`<div class="paper">${resumeHTML(r)}</div>`;
     const old=document.title;document.title=`${S.profile.name||'Resume'} - ${r.name}`;
     const done=()=>{document.title=old;window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
-    setTimeout(()=>window.print(),60);
+    const go=()=>setTimeout(()=>window.print(),80);document.fonts&&document.fonts.ready?document.fonts.ready.then(go):go();
   },
   hlSkill(el){ui.hlSkill=ui.hlSkill===el.dataset.id?null:el.dataset.id;render()},
-  addTagged(){const r=curResume();let n=0;allBullets().forEach(({e,b})=>{if(b.tags.includes(ui.hlSkill)){r.picks[e.id]=r.picks[e.id]||[];if(!r.picks[e.id].includes(b.id)){r.picks[e.id].push(b.id);n++}const sec=r.sections.find(s=>s.key===TYPES[e.type].sec);if(sec)sec.on=true}});save();render();toast(n?`Added ${plural(n,'block')}`:'Those blocks are already on the page')},
   pickSkill(el){const r=curResume(),id=el.dataset.id;r.skillIds.includes(id)?r.skillIds=r.skillIds.filter(x=>x!==id):r.skillIds.push(id);save();render()},
-  secMove(el){const r=curResume(),i=r.sections.findIndex(s=>s.key===el.dataset.k),j=i+ +el.dataset.d;if(j<0||j>=r.sections.length)return;[r.sections[i],r.sections[j]]=[r.sections[j],r.sections[i]];save();render()},
   setR(el){curResume()[el.dataset.k]=el.dataset.v;save();render()},
-  addSugg(el){const r=curResume();const e=expById(el.dataset.eid);r.picks[e.id]=r.picks[e.id]||[];r.picks[e.id].push(el.dataset.bid);const sec=r.sections.find(s=>s.key===TYPES[e.type].sec);if(sec)sec.on=true;save();render();toast('Block added to this version')},
   /* jobs */
-  newJob(el){const j={id:uid(),company:'',role:'',location:'',url:'',salary:'',status:el.dataset.k||'saved',applied:el.dataset.k==='applied'?today():'',followUp:'',interview:'',resumeId:'',contact:'',jd:'',notes:'',ask:'',created:today()};S.jobs.push(j);save();if(cur!=='jobs'){location.hash='#jobs'}setTimeout(()=>openJob(j.id),cur==='jobs'?0:30)},
   openJob(el){openJob(el.dataset.id)},
   followIn(el){const j=S.jobs.find(x=>x.id===el.dataset.id);j.followUp=addDays(today(),+el.dataset.v);save();const inp=$(`[data-in="job"][data-k="followUp"]`);if(inp)inp.value=j.followUp;toast(`Follow-up set for ${fmtDay(j.followUp)}`)},
   tailor(el){
@@ -1420,17 +1647,7 @@ const ACT={
     if(j.resumeId)ui.rid=j.resumeId;const r=curResume();r.jd=j.jd;j.resumeId=r.id;save();
     modalClose=null;closeModal();go('builder');toast(`Matching “${r.name}” against ${j.company}`);
   },
-  toOffer(el){
-    const j=S.jobs.find(x=>x.id===el.dataset.id);
-    if(!S.offers.some(o=>o.company===j.company)){const m=(j.salary||'').match(/[\d,.]+\s*k?/i);let base=0;if(m){base=num(m[0]);if(/k/i.test(m[0])||base<1000)base*=1000}
-      S.offers.push({id:uid(),company:j.company,role:j.role,base,bonus:0,signing:0,equity:0,pto:'',commute:'',flex:3,growth:3,culture:3,benefits:3,deadline:'',notes:''})}
-    save();modalClose=null;closeModal();go('offers');
-  },
   delJob(el){const id=el.dataset.id;confirmBox('Delete this application?',()=>{S.jobs=S.jobs.filter(j=>j.id!==id);save();render()})},
-  /* offers */
-  addOffer(){S.offers.push({id:uid(),company:'',role:'',base:0,bonus:0,signing:0,equity:0,pto:'',commute:'',flex:3,growth:3,culture:3,benefits:3,deadline:'',notes:''});save();render();focusAfter('.cmp thead th:last-child input.company')},
-  delOffer(el){confirmBox('Remove this offer from the comparison?',()=>{S.offers=S.offers.filter(o=>o.id!==el.dataset.id);save();render()},'Remove')},
-  rateOffer(el){S.offers.find(o=>o.id===el.dataset.id)[el.dataset.k]=+el.dataset.v;save();render()},
   /* interview */
   ivTab(el){ui.ivTab=el.dataset.k;stopTimer();render()},
   reveal(){ui.reveal=!ui.reveal;render()},
@@ -1453,6 +1670,81 @@ const ACT={
   delQ(el){S.questions=S.questions.filter(q=>q.id!==el.dataset.id);save();render()},
   addStory(){const s={id:uid(),title:'',expId:'',s:'',t:'',a:'',r:''};S.stories.unshift(s);save();render();focusAfter(`[data-in="story"][data-id="${s.id}"][data-k="title"]`)},
   delStory(el){confirmBox('Delete this story? Questions linked to it will be unlinked.',()=>{S.stories=S.stories.filter(s=>s.id!==el.dataset.id);S.questions.forEach(q=>{if(q.storyId===el.dataset.id)q.storyId=''});save();render()})},
+  /* --- builder: sections & entries --- */
+  addTagged(){const r=curResume();let n=0;allBullets().forEach(({e,b})=>{if(!b.tags.includes(ui.hlSkill)||!b.text.trim())return;if(!r.picks[e.id]){placeEntry(r,e.id,homeSectionFor(r,e).id);r.picks[e.id]=[]}if(!r.picks[e.id].includes(b.id)){insertPick(r,e,b.id);n++}});save();render();toast(n?`Added ${plural(n,'block')}`:'Those blocks are already on the page')},
+  secMove(el){const r=curResume(),i=r.sections.findIndex(s=>s.id===el.dataset.sec),j=i+ +el.dataset.d;if(j<0||j>=r.sections.length)return;[r.sections[i],r.sections[j]]=[r.sections[j],r.sections[i]];save();render()},
+  addSugg(el){const r=curResume();const e=expById(el.dataset.eid);if(!r.picks[e.id]){placeEntry(r,e.id,homeSectionFor(r,e).id);r.picks[e.id]=[]}insertPick(r,e,el.dataset.bid);save();render();toast('Block added to this version')},
+  addSection(){
+    const sug=['Relevant experience','Additional experience','Leadership','Research','Activities','Awards & honors'];
+    openModal(`<div class="modal-head"><h2 style="flex:1">Add a section</h2><button class="icon-btn" data-act="closeModal" aria-label="Close">${I.x}</button></div>
+    <div class="stack"><label class="field"><span>Section title</span><input id="nsTitle" placeholder="Relevant experience"></label>
+    <div class="chips">${sug.map(t=>`<button class="chip-btn" data-act="nsPick" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+    <p class="small muted" style="margin:0">After it's added, drag entries into it from any other section.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="saveSection">Add section</button></div></div>`,null,true);
+  },
+  nsPick(el){$('#nsTitle').value=el.dataset.v;$('#nsTitle').focus()},
+  saveSection(){const t=$('#nsTitle').value.trim()||'New section';const r=curResume();const sec={id:uid(),kind:'entries',title:t,on:true,items:[]};const firstEntries=r.sections.findIndex(s=>s.kind==='entries');r.sections.splice(firstEntries<0?r.sections.length:firstEntries,0,sec);save();closeModal();render();toast(`Added “${t}”`);setTimeout(()=>$(`[data-secid="${sec.id}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),50)},
+  delSection(el){const r=curResume(),sec=secById(r,el.dataset.sec);const go2=()=>{sec.items.forEach(id=>delete r.picks[id]);r.sections=r.sections.filter(s=>s!==sec);save();render()};sec.items.length?confirmBox(`Remove the “${esc(sec.title)}” section? Its ${plural(sec.items.length,'entry','entries')} will move to “Not on this resume.” Nothing is deleted from your library.`,go2,'Remove section'):go2()},
+  secSortDate(el){const r=curResume(),sec=secById(r,el.dataset.sec);sec.items.sort((a,b)=>sortExp(expById(a),expById(b)));save();render()},
+  entryMove(el){const r=curResume(),sec=secById(r,el.dataset.sec),i=sec.items.indexOf(el.dataset.id),j=i+ +el.dataset.d;if(j<0||j>=sec.items.length)return;[sec.items[i],sec.items[j]]=[sec.items[j],sec.items[i]];save();render()},
+  removeEntry(el){unplaceEntry(curResume(),el.dataset.id);save();render()},
+  preset(el){curResume().st={...PRESETS[el.dataset.v]};save();render()},
+  async wordDoc(){const r=curResume();download(`${(S.profile.name||'Resume').replace(/[^\w\- ]+/g,'')} - ${r.name.replace(/[^\w\- ]+/g,'')}.doc`,resumeWordHTML(r),'application/msword');toast('Word file downloaded')},
+  /* --- library --- */
+  sortLib(){S.experiences.sort(sortExp);save();render();toast('Sorted newest first')},
+  expMove(el){const a=S.experiences,i=a.findIndex(e=>e.id===el.dataset.id),j=i+ +el.dataset.d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();render();focusAfter(`[data-act="expMove"][data-id="${el.dataset.id}"][data-d="${el.dataset.d}"]`)},
+  bulkSkills(){
+    const cats=[...new Set(S.skills.map(s=>s.cat).filter(Boolean))];
+    openModal(`<div class="modal-head"><h2 style="flex:1">Paste a list of skills</h2><button class="icon-btn" data-act="closeModal" aria-label="Close">${I.x}</button></div>
+    <div class="stack"><label class="field"><span>Skills</span><textarea id="bkText" rows="8" placeholder="Excel, SQL, Tableau&#10;Project management&#10;Languages: Spanish, French"></textarea></label>
+    <p class="small muted" style="margin:0">Separate skills with commas or new lines. Start a line with a category and a colon to file those skills under it. Skills you already have are skipped.</p>
+    <label class="field"><span>Category for skills without one</span><input id="bkCat" list="bkcats" value="${esc(cats[0]||'Skills')}"><datalist id="bkcats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" data-act="saveBulkSkills">Add skills</button></div></div>`,null,true);
+  },
+  saveBulkSkills(){
+    const def=$('#bkCat').value.trim()||'Skills';let n=0;
+    const have=new Set(S.skills.map(s=>s.name.trim().toLowerCase()));
+    $('#bkText').value.split(/\n/).forEach(line=>{
+      let cat=def,body=line;const m=line.match(/^\s*([^:,]{2,40}):\s*(.+)$/);if(m){cat=m[1].trim();body=m[2]}
+      body.split(/[,;|•·\t]+/).map(x=>x.replace(/^[\s\-*–]+|\s+$/g,'')).filter(Boolean).forEach(name=>{if(have.has(name.toLowerCase()))return;have.add(name.toLowerCase());S.skills.push({id:uid(),name,cat});n++});
+    });
+    save();closeModal();render();toast(n?`Added ${plural(n,'skill')}`:'No new skills found');
+  },
+  /* --- jobs & offers --- */
+  newJob(el){const j=Object.assign(jobDefaults(),{status:el.dataset.k||'saved'});if(j.status==='applied')j.applied=today();if(j.status==='offer')j.compare=true;S.jobs.push(j);save();if(cur!=='jobs'){location.hash='#jobs'}setTimeout(()=>openJob(j.id),cur==='jobs'?0:30)},
+  toOffer(el){const j=S.jobs.find(x=>x.id===el.dataset.id);if(!j.compare){j.compare=true;if(!j.offer.base&&j.salary){const m=j.salary.match(/[\d,.]+\s*k?/i);if(m){let v=num(m[0]);if(/k/i.test(m[0])||v<1000)v*=1000;j.offer.base=v}}}ui.jobTab='offers';save();modalClose=null;closeModal();go('jobs')},
+  jobTab(el){ui.jobTab=el.dataset.k;render()},
+  uncompare(el){S.jobs.find(j=>j.id===el.dataset.id).compare=false;save();render()},
+  payType(el){S.jobs.find(j=>j.id===el.dataset.id).offer.payType=el.dataset.v;save();render()},
+  rateOffer(el){S.jobs.find(j=>j.id===el.dataset.id).offer[el.dataset.k]=+el.dataset.v;save();render()},
+  ics(el){
+    const j=S.jobs.find(x=>x.id===el.dataset.id),k=el.dataset.k,d=j[k];if(!d)return;
+    const day=d.replace(/-/g,''),end=addDays(d,1).replace(/-/g,'');
+    const title=k==='interview'?`Interview: ${j.company}, ${j.role}`:`Follow up with ${j.company}`;
+    const escI=s=>String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+    const desc=[j.role&&`Role: ${j.role}`,j.contact&&`Contact: ${j.contact}`,j.url&&`Posting: ${j.url}`,k==='interview'&&j.ask&&`Questions to ask:\n${j.ask}`].filter(Boolean).join('\n');
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Stackwork//EN','BEGIN:VEVENT',`UID:${j.id}-${k}@stackwork`,`DTSTAMP:${today().replace(/-/g,'')}T000000Z`,`DTSTART;VALUE=DATE:${day}`,`DTEND;VALUE=DATE:${end}`,`SUMMARY:${escI(title)}`,`DESCRIPTION:${escI(desc)}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    download(`${k}-${(j.company||'job').replace(/[^\w]+/g,'-')}.ics`,ics,'text/calendar');toast('Calendar file downloaded. Open it to add the event.');
+  },
+  draft(el){
+    const j=S.jobs.find(x=>x.id===el.dataset.id),k=el.dataset.k,P=S.profile;
+    const first=(j.contact||'').split(/[ ,]/)[0]||'there';const me=P.name||'[Your name]';const role=j.role||'the role';const co=j.company||'your company';
+    const T={
+      followup:{s:`Following up on my application for ${role}`,b:`Hi ${first},\n\nI applied for the ${role} position at ${co}${j.applied?` on ${fmtDay(j.applied)}`:''} and wanted to follow up. I'm still very interested in the role, especially [one specific thing about the team or work].\n\nMy experience [your most relevant accomplishment, with a number] lines up well with what you're looking for, and I'd welcome the chance to talk about it.\n\nThank you for your time.\n\nBest,\n${me}\n${[P.phone,P.email].filter(Boolean).join(' | ')}`},
+      thanks:{s:`Thank you, ${role} interview`,b:`Hi ${first},\n\nThank you for taking the time to talk with me${j.interview?` on ${fmtDay(j.interview)}`:''} about the ${role} role. I enjoyed learning about [something specific they shared].\n\nOur conversation made me even more excited about the position. [One sentence connecting a challenge they mentioned to something you've done.]\n\nPlease let me know if I can share anything else. I look forward to hearing about next steps.\n\nBest,\n${me}`},
+      negotiate:{s:`${role} offer`,b:`Hi ${first},\n\nThank you so much for the offer for the ${role} position. I'm excited about the chance to join ${co}.\n\nBefore I give a final answer, I'd like to talk about the compensation. Based on [market data, the scope of the role, or a competing offer], I was hoping for a base of [$ amount]. Is there flexibility there?\n\nI'm enthusiastic about the role and hope we can find something that works for both of us.\n\nBest,\n${me}`},
+    }[k];
+    openModal(`<div class="modal-head"><h2 style="flex:1">Email draft</h2><button class="icon-btn" data-act="closeModal" aria-label="Close">${I.x}</button></div>
+    <div class="stack"><label class="field"><span>Subject</span><input id="drSub" value="${esc(T.s)}"></label><label class="field"><span>Message</span><textarea id="drBody" rows="14">${esc(T.b)}</textarea></label>
+    <p class="small muted" style="margin:0">Replace the parts in [brackets] before sending.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-act="openJob" data-id="${j.id}">Back</button><button class="btn primary" data-act="copyDraft">${I.copy}Copy message</button></div></div>`,null,true);
+  },
+  async copyDraft(){const ok=await copy(`Subject: ${$('#drSub').value}\n\n${$('#drBody').value}`);toast(ok?'Copied. Paste it into your email.':'Copy failed. Select the text manually.')},
+  /* --- data safety --- */
+  linkFile(){fileSync.link()},
+  reconnectFile(){fileSync.reconnect()},
+  unlinkFile(){fileSync.unlink();toast('Automatic file backup stopped')},
+  restoreHist(){const t=+$('#histSel').value;const h=getHistory().find(x=>x.t===t);if(!h)return;confirmBox('Replace what is here now with this earlier version? Your current version is kept in the list, so you can switch back.',()=>{snapshot(true);S=migrate(JSON.parse(h.d));ui.rid=null;save();render();toast('Earlier version restored')},'Restore')},
   /* data */
   goTo(el){if(el.dataset.k){if(el.dataset.v==='library')ui.libTab=el.dataset.k}if(el.dataset.v==='jobs'&&!S.jobs.length){ACT.newJob({dataset:{}});return}go(el.dataset.v)},
   welcomeBlank(){const n=$('#wName').value.trim();const keep=S.settings;S=migrate(emptyState());S.settings=keep;const qs=freshQs();S.profile.name=n;S.meta={sample:false,welcomed:true};S.questions=qs;ui.rid=null;save();modalClose=null;closeModal();go('home');toast(n?`Welcome, ${n.split(' ')[0]}`:'Welcome')},
@@ -1460,7 +1752,7 @@ const ACT={
   clearSample(){confirmBox('Clear the sample experience, resumes, applications, offers and stories? Your name and settings stay.',()=>{const n=S.profile.name==='Jordan Ellis'?'':S.profile.name,keep=S.settings;const qs=freshQs();S=migrate(emptyState());S.settings=keep;S.profile.name=n;S.questions=qs;ui.rid=null;save();render();toast('Sample content cleared')},'Clear sample')},
   setDef(el){S.settings[el.dataset.k]=el.dataset.v;save();render()},
   applyDefAll(){S.resumes.forEach(r=>{r.font=S.settings.resumeFont;r.template=S.settings.resumeTemplate;r.accent=S.settings.resumeAccent});save();toast(`Updated ${plural(S.resumes.length,'version')}`)},
-  exportData(){download(`stackwork-backup-${today()}.json`,JSON.stringify(S,null,2),'application/json');toast('Backup downloaded')},
+  exportData(){S.meta.lastBackup=today();save();renderAlerts();download(`stackwork-backup-${today()}.json`,JSON.stringify(S,null,2),'application/json');toast('Backup downloaded')},
   wipe(){confirmBox('This clears every block, resume, application, offer and story saved in this browser. Download a backup first if you might want it back.',()=>{const n=S.profile.name,keep=S.settings;S=migrate(emptyState());S.settings=keep;S.profile.name=n;ui.rid=null;save();render();toast('Everything cleared')},'Clear everything')},
   loadSample(){confirmBox('Replace what is here with the sample data?',()=>{const n=S.profile.name;S=migrate(sampleState());S.meta={sample:true,welcomed:true};if(n&&n!=='Jordan Ellis')S.profile.name=n;ui.rid=null;save();render();toast('Sample data loaded')},'Replace')},
 };
@@ -1476,10 +1768,12 @@ const IN={
   resume(el){const r=curResume();r[el.dataset.k]=el.value;
     if(el.dataset.k==='name'){const o=$('[data-ch="resumeSel"] option:checked');if(o)o.textContent=el.value||'Untitled'}
     if(el.dataset.k==='jd'){clearTimeout(IN._t);IN._t=setTimeout(()=>{updateMatchOnly();renderPaper()},250)}},
-  secTitle(el){curResume().titles[el.dataset.k]=el.value;renderPaper()},
+  secTitle(el){secById(curResume(),el.dataset.sec).title=el.value;renderPaper()},
+  rst(el){const r=curResume();r.st[el.dataset.k]=+el.value;const b=$(`[data-rst="${el.dataset.k}"]`);if(b)b.textContent=RST_FMT[el.dataset.k](+el.value);$$('[data-act="preset"]').forEach(x=>x.classList.toggle('on',presetOf(r.st)===x.dataset.v));renderPaper()},
+  libQuery(el){ui.libQuery=el.value;const pos=el.selectionStart;render();const n=$('[data-in="libQuery"]');n.focus();n.setSelectionRange(pos,pos);return 'nosave'},
   jobQuery(el){ui.jobQuery=el.value;const pos=el.selectionStart;render();const n=$('[data-in="jobQuery"]');n.focus();n.setSelectionRange(pos,pos);return 'nosave'},
   job(el){S.jobs.find(j=>j.id===el.dataset.id)[el.dataset.k]=el.value},
-  offer(el){const o=S.offers.find(x=>x.id===el.dataset.id);const k=el.dataset.k;o[k]=['company','role','notes','deadline'].includes(k)?el.value:num(el.value);updateOfferScores()},
+  offer(el){const j=S.jobs.find(x=>x.id===el.dataset.id);const k=el.dataset.k;j.offer[k]=['notes','deadline'].includes(k)?el.value:num(el.value);updateOfferScores()},
   weight(el){S.weights[el.dataset.k]=+el.value;const b=$(`[data-w="${el.dataset.k}"]`);if(b)b.textContent=el.value;updateOfferScores()},
   story(el){S.stories.find(s=>s.id===el.dataset.id)[el.dataset.k]=el.value;if(el.tagName==='TEXTAREA')autosize(el)},
   question(el){S.questions.find(q=>q.id===el.dataset.id)[el.dataset.k]=el.value;if(el.tagName==='TEXTAREA')autosize(el)},
@@ -1490,13 +1784,15 @@ const CH={
   tagAdd(el){if(!el.value)return;const[,b]=findB(el.dataset.eid,el.dataset.bid);b.tags.push(el.value);save();render()},
   resumeSel(el){ui.rid=el.value;render()},
   pickSummary(el){curResume().summaryId=el.value||null;save();render()},
-  pickExp(el){const r=curResume(),e=expById(el.dataset.id);if(el.checked)r.picks[e.id]=e.bullets.filter(b=>b.text.trim()).map(b=>b.id);else delete r.picks[e.id];save();render()},
-  pickBullet(el){const r=curResume();const p=r.picks[el.dataset.eid]=r.picks[el.dataset.eid]||[];if(el.checked){if(!p.includes(el.dataset.bid))p.push(el.dataset.bid)}else r.picks[el.dataset.eid]=p.filter(x=>x!==el.dataset.bid);save();render()},
+  pickBullet(el){const r=curResume(),e=expById(el.dataset.eid);if(el.checked)insertPick(r,e,el.dataset.bid);else r.picks[e.id]=(r.picks[e.id]||[]).filter(x=>x!==el.dataset.bid);save();render()},
+  addEntry(el){if(!el.value)return;const r=curResume();placeEntry(r,el.value,el.dataset.sec);save();render()},
+  moveEntry(el){if(!el.value)return;const r=curResume();placeEntry(r,el.dataset.id,el.value);save();render();toast(`Moved to “${secById(r,el.value).title}”`)},
+  addCompare(el){if(!el.value)return;S.jobs.find(j=>j.id===el.value).compare=true;save();render()},
   pickCert(el){const r=curResume();const id=el.dataset.id;r.certIds=el.checked?[...r.certIds,id]:r.certIds.filter(x=>x!==id);save();render()},
-  secOn(el){curResume().sections.find(s=>s.key===el.dataset.k).on=el.checked;save();render()},
+  secOn(el){secById(curResume(),el.dataset.sec).on=el.checked;save();render()},
   showMarks(el){ui.showMarks=el.checked;renderPaper()},
   loadJD(el){const j=S.jobs.find(x=>x.id===el.value);if(!j)return;const r=curResume();r.jd=j.jd;save();renderMatch();renderPaper();toast(`Loaded ${j.company}`)},
-  jobStatus(el){const j=S.jobs.find(x=>x.id===el.dataset.id);j.status=el.value;if(el.value==='applied'&&!j.applied){j.applied=today();const a=$('[data-in="job"][data-k="applied"]');if(a)a.value=j.applied}save()},
+  jobStatus(el){const j=S.jobs.find(x=>x.id===el.dataset.id);j.status=el.value;if(el.value==='offer')j.compare=true;if(el.value==='applied'&&!j.applied){j.applied=today();const a=$('[data-in="job"][data-k="applied"]');if(a)a.value=j.applied}save()},
   jobResume(el){S.jobs.find(x=>x.id===el.dataset.id).resumeId=el.value;save()},
   pcat(el){ui.pcat=el.value;ui.pq=null;ui.pq=pickQuestion();ui.reveal=false;render()},
   qStory(el){S.questions.find(q=>q.id===el.dataset.id).storyId=el.value;save()},
@@ -1535,7 +1831,7 @@ document.addEventListener('dragover',e=>{
   if(dragTile){const t=e.target.closest('.tile');if(t&&t!==dragTile&&t.dataset.eid===dragTile.dataset.eid){e.preventDefault();$$('.drop-before').forEach(x=>x.classList.remove('drop-before'));const r=t.getBoundingClientRect();const after=e.clientY>r.top+r.height/2;const target=after?t.nextElementSibling:t;if(target)target.classList.add('drop-before');t.parentNode._after=after?t:null;t.parentNode._before=after?null:t}}
 });
 document.addEventListener('drop',e=>{
-  if(dragJob){const col=e.target.closest('.col');if(col){e.preventDefault();const j=S.jobs.find(x=>x.id===dragJob);j.status=col.dataset.stage;if(j.status==='applied'&&!j.applied)j.applied=today();save();toast(`Moved to ${STAGES.find(s=>s.k===j.status).l}`)}}
+  if(dragJob){const col=e.target.closest('.col');if(col){e.preventDefault();const j=S.jobs.find(x=>x.id===dragJob);j.status=col.dataset.stage;if(j.status==='applied'&&!j.applied)j.applied=today();if(j.status==='offer')j.compare=true;save();toast(`Moved to ${STAGES.find(s=>s.k===j.status).l}`)}}
   if(dragTile){const list=dragTile.parentNode;e.preventDefault();
     if(list._before)list.insertBefore(dragTile,list._before);else if(list._after)list._after.after(dragTile);
     const e2=expById(dragTile.dataset.eid);const order=$$('.tile',list).map(t=>t.dataset.bid);e2.bullets.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));save()}
@@ -1544,6 +1840,67 @@ document.addEventListener('dragend',()=>{
   if(dragJob){dragJob=null;render()}
   if(dragTile){dragTile=null;render()}
 });
+
+/* drag: builder sections, entries and bullets */
+let dragB=null;
+const clearMarks=()=>{$$('.b-blocks .drop-before').forEach(x=>x.classList.remove('drop-before'));$$('.b-blocks .over').forEach(x=>x.classList.remove('over'))};
+document.addEventListener('dragstart',e=>{
+  const t=e.target.closest?.('[data-drag-entry],[data-drag-sec],[data-drag-bullet]');if(!t)return;
+  let card;
+  if(t.dataset.dragEntry){dragB={kind:'entry',id:t.dataset.dragEntry};card=t.closest('.bentry')}
+  else if(t.dataset.dragSec){dragB={kind:'sec',id:t.dataset.dragSec};card=t.closest('.bsec')}
+  else{dragB={kind:'bullet',id:t.dataset.dragBullet,eid:t.dataset.eid};card=t.closest('.pick-b')}
+  card.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragB.id);try{e.dataTransfer.setDragImage(card,16,16)}catch(_){}
+});
+document.addEventListener('dragover',e=>{
+  if(!dragB)return;
+  const r=curResume();if(!r)return;
+  if(dragB.kind==='entry'){
+    const body=e.target.closest('[data-drop-sec]');if(!body||!body.dataset.dropSec)return;
+    e.preventDefault();clearMarks();
+    const sid=body.dataset.dropSec,ent=e.target.closest(`.bentry[data-sec="${sid}"]`);
+    let before=null;
+    if(ent){const rc=ent.getBoundingClientRect();const after=e.clientY>rc.top+rc.height/2;
+      if(after){let n=ent.nextElementSibling;while(n&&!n.matches('.bentry'))n=n.nextElementSibling;before=n?n.dataset.entry:null}else before=ent.dataset.entry}
+    if(before===dragB.id)before=null;
+    dragB.target={sec:sid,before};
+    if(before)$(`.bentry[data-sec="${sid}"][data-entry="${before}"]`)?.classList.add('drop-before');else body.classList.add('over');
+  }else if(dragB.kind==='sec'){
+    const bs=e.target.closest('.bsec');if(!bs)return;
+    e.preventDefault();clearMarks();
+    const rc=bs.getBoundingClientRect();const after=e.clientY>rc.top+rc.height/2;
+    let before=bs.dataset.secid;if(after){let n=bs.nextElementSibling;while(n&&!n.matches('.bsec'))n=n.nextElementSibling;before=n&&n.matches('.bsec')?n.dataset.secid:null}
+    if(before===dragB.id)return;
+    dragB.target={before};
+    if(before)$(`.bsec[data-secid="${before}"]`)?.classList.add('drop-before');
+  }else{
+    const row=e.target.closest('.pick-b');if(!row||row.dataset.eid!==dragB.eid||!row.querySelector('[data-drag-bullet]'))return;
+    e.preventDefault();clearMarks();
+    const rc=row.getBoundingClientRect();const after=e.clientY>rc.top+rc.height/2;
+    let before=row.dataset.pb;if(after){const n=row.nextElementSibling;before=n&&n.querySelector('[data-drag-bullet]')?n.dataset.pb:null}
+    if(before===dragB.id)return;
+    dragB.target={before};if(before)$(`.pick-b[data-eid="${dragB.eid}"][data-pb="${before}"]`)?.classList.add('drop-before');
+  }
+});
+document.addEventListener('drop',e=>{
+  if(!dragB||!dragB.target)return;e.preventDefault();
+  const r=curResume(),T=dragB.target;
+  if(dragB.kind==='entry'){
+    r.sections.forEach(s=>{if(s.kind==='entries')s.items=s.items.filter(x=>x!==dragB.id)});
+    const sec=secById(r,T.sec);const idx=T.before?sec.items.indexOf(T.before):sec.items.length;
+    placeEntry(r,dragB.id,T.sec,idx<0?sec.items.length:idx);
+  }else if(dragB.kind==='sec'){
+    const moving=secById(r,dragB.id);r.sections=r.sections.filter(s=>s!==moving);
+    const idx=T.before?r.sections.findIndex(s=>s.id===T.before):r.sections.length;r.sections.splice(idx<0?r.sections.length:idx,0,moving);
+  }else{
+    let p=(r.picks[dragB.eid]||[]).filter(x=>x!==dragB.id);const idx=T.before?p.indexOf(T.before):p.length;p.splice(idx<0?p.length:idx,0,dragB.id);r.picks[dragB.eid]=p;
+  }
+  dragB.done=true;save();
+});
+document.addEventListener('dragend',()=>{if(dragB){dragB=null;render()}});
+
+/* other tabs: pick up changes saved there so this tab never overwrites them */
+window.addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{S=migrate(JSON.parse(e.newValue));render();toast('Updated with changes from another tab')}catch(_){}});
 
 /* theme */
 function applyTheme(){
@@ -1555,6 +1912,8 @@ function applyTheme(){
 
 /* init */
 load();applyTheme();
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(p=>p||navigator.storage.persist()).then(p=>{ui.persisted=!!p;if(cur==='settings')render()}).catch(()=>{})}
+fileSync.init();
 window.addEventListener('hashchange',route);
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(cur==='builder')scalePaper()},80)});
 route();

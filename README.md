@@ -3,10 +3,9 @@
 A personal career toolkit that runs entirely in your browser:
 
 - **Block library**: write each experience and bullet once, tag bullets with skills, and get feedback on weak bullets.
-- **Resume builder**: switch blocks on and off to make a tailored version for each kind of role. Includes an Ivy League–style layout, five typefaces, and Save as PDF.
+- **Resume builder**: make your own sections (like "Relevant experience" and "Additional experience"), drag entries between them, reorder sections and bullets, and fine-tune text size, line spacing and margins. Includes an Ivy League–style layout, six typefaces, Save as PDF, and a Word file download.
 - **Tailor to a job**: paste a job description to see which keywords your resume covers and which blocks in your library would fill the gaps.
-- **Applications board**: track every job from Saved to Offer, with follow-up reminders.
-- **Offer comparison**: weigh pay, time off, flexibility, growth and more.
+- **Applications**: track every job from Saved to Offer, with follow-up reminders, calendar files and email drafts. Jobs at the Offer stage flow straight into **Compare offers**, which handles salaried and hourly pay.
 - **Interview prep**: STAR story bank, question bank and a timed practice mode.
 
 There is no server, database or login. Your data is saved in your browser's local storage on the device you use.
@@ -56,13 +55,18 @@ In the Builder, click **Save as PDF**. In the print dialog:
 - Set **Margins** to **None** or **Default**. The resume has its own margins built in.
 - Turn on **Background graphics** if you use the Sidebar layout.
 
-Chrome and Edge give the most accurate results.
+Chrome and Edge give the most accurate results. The resume typefaces were chosen because they embed cleanly in PDFs, so files stay small (typically under 100 KB) and their text stays selectable, which applicant tracking systems need. If an employer asks for Word, use **Word file** in the Builder. It opens in Microsoft Word and Google Docs.
 
 ## Your data: read this once
-- Data is saved **per browser, per device**. Your laptop's Chrome and your phone's Safari each keep their own copy, and they don't sync.
-- Use **Settings → Download backup** regularly, especially before clearing browser data.
-- To move to another device, download a backup there and use **Settings → Restore**.
-- Clearing your browser's site data, or using private or incognito windows, erases what's saved.
+Stackwork saves every change in your browser as you type. Browser storage is reliable day to day, but it is **not** a guarantee: it disappears if you clear your browsing data, and Safari deletes it for sites you haven't opened in 7 days (unless you add the site to your Home Screen or Dock). Data is also per browser, per device, so your laptop and phone each keep their own copy.
+
+Stackwork gives you three layers of protection. Open **Settings → Keep your data safe** to see their status.
+
+1. **Automatic file backup (best).** In Chrome or Edge on a computer, click **Choose a file** and save `stackwork-data.json` into a folder that syncs to iCloud Drive, OneDrive, Dropbox or Google Drive. Every change is then written to that file, which your cloud service keeps safe. After restarting the browser, click **Reconnect** once when asked.
+2. **Download backup.** Works in every browser. The home screen reminds you if it has been a week. Keep the files somewhere synced.
+3. **Earlier versions.** A copy is kept every 10 minutes while you work, up to 15, so you can undo a big mistake from **Settings**.
+
+To move to another device, or recover after browser data is cleared, open **Settings → Restore** and choose your latest backup or your `stackwork-data.json` file.
 
 ## Add it to your phone's home screen
 Open your site's address on your phone:
