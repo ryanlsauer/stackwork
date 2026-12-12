@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='19' width='22' height='8' rx='2' fill='%233346D3'/><rect x='8' y='11' width='18' height='7' rx='2' fill='%23F2B33D'/><rect x='4' y='4' width='14' height='6' rx='2' fill='%23171B2E'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#EDEFF4; --surface:#FFFFFF; --surface-2:#F6F7FA; --sunk:#E4E7EE;
@@ -23,10 +23,10 @@
   --cobalt:#3346D3; --cobalt-ink:#FFFFFF; --cobalt-soft:#E3E6FB;
   --marigold:#F2B33D; --marigold-soft:#FCEFD2; --marigold-ink:#6B4A06;
   --ok:#1F7F5A; --ok-soft:#DDF1E8; --danger:#C2413A; --danger-soft:#F9E1DF;
-  --t-work:#3346D3; --t-internship:#0E8585; --t-volunteer:#C94F78; --t-education:#7B4FD1; --t-project:#B87A0B;
+  --t-work:#3346D3; --t-internship:#0E8585; --t-volunteer:#C94F78; --t-education:#7B4FD1; --t-project:#B87A0B; --t-research:#1F6F8B; --t-teaching:#2F7D3B; --t-leadership:#A2452E; --t-award:#B8860B; --t-grant:#5B6B1E; --t-publication:#4B3F8F; --t-presentation:#8A3E7C;
   --shadow:0 1px 2px rgba(23,27,46,.06),0 6px 20px rgba(23,27,46,.06);
-  --display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
-  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:Spectral,Georgia,"Times New Roman",serif;
+  --body:Spectral,Georgia,"Times New Roman",serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -36,7 +36,7 @@
     --cobalt:#8492FF; --cobalt-ink:#0F1330; --cobalt-soft:#262C55;
     --marigold:#F5BF55; --marigold-soft:#3A3020; --marigold-ink:#F8D894;
     --ok:#5CC99A; --ok-soft:#163328; --danger:#F07D75; --danger-soft:#3A1E1D;
-    --t-work:#8492FF; --t-internship:#3CC2C2; --t-volunteer:#EE7FA4; --t-education:#AE8BFA; --t-project:#E2A93B;
+    --t-work:#8492FF; --t-internship:#3CC2C2; --t-volunteer:#EE7FA4; --t-education:#AE8BFA; --t-project:#E2A93B; --t-research:#5CB8D6; --t-teaching:#6CC57A; --t-leadership:#F08E73; --t-award:#E8C25A; --t-grant:#B5C65E; --t-publication:#A99BF0; --t-presentation:#E38ACF;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
     color-scheme:dark;
   }
@@ -47,13 +47,13 @@
   --cobalt:#8492FF; --cobalt-ink:#0F1330; --cobalt-soft:#262C55;
   --marigold:#F5BF55; --marigold-soft:#3A3020; --marigold-ink:#F8D894;
   --ok:#5CC99A; --ok-soft:#163328; --danger:#F07D75; --danger-soft:#3A1E1D;
-  --t-work:#8492FF; --t-internship:#3CC2C2; --t-volunteer:#EE7FA4; --t-education:#AE8BFA; --t-project:#E2A93B;
+  --t-work:#8492FF; --t-internship:#3CC2C2; --t-volunteer:#EE7FA4; --t-education:#AE8BFA; --t-project:#E2A93B; --t-research:#5CB8D6; --t-teaching:#6CC57A; --t-leadership:#F08E73; --t-award:#E8C25A; --t-grant:#B5C65E; --t-publication:#A99BF0; --t-presentation:#E38ACF;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);font-feature-settings:"lnum";-webkit-font-smoothing:antialiased}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--cobalt)}
@@ -64,7 +64,7 @@ a{color:var(--cobalt)}
 .app{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px;padding:22px 14px 18px;border-right:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px;text-decoration:none;color:var(--ink)}
-.brand b{font:800 21px/1 var(--display);letter-spacing:-.02em}
+.brand b{font:700 22px/1 var(--display);letter-spacing:-.01em}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:9px;color:var(--ink-2);text-decoration:none;font-weight:500}
 .nav a:hover{background:var(--surface);color:var(--ink)}
@@ -78,7 +78,7 @@ main{min-width:0;padding:34px 40px 96px}
 .view{max-width:1360px;margin:0 auto}
 .view.wide{max-width:1720px}
 .view-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
-h1{font:800 clamp(30px,3.4vw,44px)/1.04 var(--display);letter-spacing:-.03em;margin:0}
+h1{font:700 clamp(30px,3.4vw,46px)/1.06 var(--display);letter-spacing:-.015em;margin:0}
 h2{font:700 20px/1.2 var(--display);letter-spacing:-.01em;margin:0}
 h3{font:700 15px/1.3 var(--body);margin:0}
 .lede{color:var(--ink-2);margin:10px 0 0;max-width:62ch}
@@ -334,7 +334,7 @@ mark.kw{background:#FFE7A3;color:inherit;border-radius:2px;padding:0 1px}
 .rs .sum{margin-top:.2em}
 
 /* ---------- jobs ---------- */
-.board{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:14px;overflow-x:auto;padding-bottom:10px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;padding-bottom:10px}
 .col{background:var(--sunk);border-radius:14px;padding:10px;min-height:360px;display:flex;flex-direction:column;gap:8px;transition:background .15s}
 .col.over{background:var(--cobalt-soft)}
 .col-head{display:flex;align-items:center;gap:8px;padding:4px 6px 6px;font-weight:700}
@@ -354,11 +354,12 @@ mark.kw{background:#FFE7A3;color:inherit;border-radius:2px;padding:0 1px}
 .weights{display:flex;flex-direction:column;gap:12px}
 .wrow{display:grid;grid-template-columns:90px 1fr 22px;align-items:center;gap:8px;font-size:13.5px}
 .wrow b{text-align:right;font-variant-numeric:tabular-nums}
-.cmp-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-table.cmp{border-collapse:collapse;width:100%;min-width:560px}
+.cmp-wrap{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+table.cmp{border-collapse:collapse;width:100%;table-layout:fixed}
 .cmp th,.cmp td{padding:9px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:middle;font-size:14px}
 .cmp thead th{border-top:0;vertical-align:top;padding-top:16px}
-.cmp th[scope=row]{color:var(--ink-2);font-weight:500;width:190px;white-space:nowrap}
+.cmp th[scope=row]{color:var(--ink-2);font-weight:500;width:150px}
+.cmp td:first-child{width:150px}
 .cmp td input,.cmp td textarea{background:transparent;border-color:transparent;padding:5px 7px}
 .cmp td input:hover,.cmp td textarea:hover{border-color:var(--line)}
 .cmp td input:focus,.cmp td textarea:focus{background:var(--surface-2)}
@@ -455,14 +456,38 @@ details.fine[open] summary{margin-bottom:6px}
 .hourly input{font-size:14px;color:var(--ink);font-weight:400}
 .annual{font-size:12.5px;color:var(--ink-2);margin-top:4px}
 .tmpl-out{white-space:pre-wrap;font-size:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:200px}
+
+.cite-in{font-size:15px}
+.fmt-hint{font-size:12.5px;color:var(--ink-3)}
+.rs .cite{margin:0 0 calc(.45em*var(--gap));padding-left:1.6em;text-indent:-1.6em}
+.rs .e-deg{font-style:normal}
+.rs .e-deg i,.rs i{font-style:italic}
+.ocards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ocard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ocard .orow{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ocard .orow>span{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.pay-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.pay-row .field{flex:1;min-width:120px}
+.acct{display:flex;align-items:center;gap:8px;padding:0 6px;font-size:13px;color:var(--ink-2)}
+.acct i{width:7px;height:7px;border-radius:50%;background:var(--ink-3);flex:none}
+.acct.ok i{background:var(--ok)}.acct.busy i{background:var(--marigold)}.acct.bad i{background:var(--danger)}
+.auth-tabs{margin-bottom:14px}
+.doc-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.doc-pick button{border:1.5px solid var(--line);background:var(--surface-2);border-radius:12px;padding:14px;text-align:left;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.doc-pick button:hover{border-color:var(--cobalt)}
+.doc-pick b{font:700 18px var(--display)}
+.doc-pick small{color:var(--ink-3);font-size:13px}
 #print-root{display:none}
 @media print{
-  @page{size:letter;margin:0}
   html,body{background:#fff!important}
   :root{padding:0}
   .app,.modal-root,.toast{display:none!important}
   #print-root{display:block!important}
   #print-root .paper{position:static;transform:none!important;box-shadow:none;width:8.5in;min-height:11in}
+  #print-root.paged .paper{width:auto;min-height:0}
+  #print-root.paged .rs{padding:0!important}
+  .rs h2{break-after:avoid}
+  .rs .e,.rs .cite{break-inside:avoid}
   .rs{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
@@ -502,6 +527,8 @@ details.fine[open] summary{margin-bottom:6px}
 </style>
 </head>
 <body>
+<script>window.__cfgErr="";window.addEventListener("error",function(e){if(/config\.js/.test(e.filename||""))window.__cfgErr=e.message});</script>
+<script src="config.js"></script>
 <div class="app">
   <aside class="side">
     <a class="brand" href="#home" aria-label="Stackwork home">
@@ -510,6 +537,7 @@ details.fine[open] summary{margin-bottom:6px}
     </a>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot">
+      <div class="acct" id="acct" hidden></div>
       <div class="saved" id="saved"><i></i><span>Saved in this browser</span></div>
       <button class="btn ghost sm" data-act="cycleTheme" id="themeBtn" style="justify-content:flex-start"></button>
     </div>
@@ -570,14 +598,26 @@ const I={
 
 /* ================= constants ================= */
 const TYPES={
-  work:{label:'Work',sec:'experience'},
-  internship:{label:'Internship',sec:'experience'},
-  volunteer:{label:'Volunteer',sec:'volunteer'},
-  education:{label:'Education',sec:'education'},
-  project:{label:'Project',sec:'projects'},
+  work:{label:'Work',sec:'experience',form:'entry'},
+  internship:{label:'Internship',sec:'experience',form:'entry'},
+  education:{label:'Education',sec:'education',form:'entry'},
+  research:{label:'Research',sec:'research',form:'entry'},
+  teaching:{label:'Teaching',sec:'teaching',form:'entry'},
+  leadership:{label:'Leadership',sec:'leadership',form:'entry'},
+  volunteer:{label:'Volunteer',sec:'volunteer',form:'entry'},
+  project:{label:'Project',sec:'projects',form:'entry'},
+  award:{label:'Award',sec:'awards',form:'line'},
+  grant:{label:'Grant',sec:'grants',form:'line'},
+  publication:{label:'Publication',sec:'publications',form:'cite'},
+  presentation:{label:'Presentation',sec:'presentations',form:'cite'},
 };
-const SEC_TITLES={summary:'Summary',experience:'Experience',education:'Education',volunteer:'Volunteer experience',projects:'Projects',skills:'Skills',certs:'Certifications'};
-const newSections=()=>[['summary','Summary'],['entries','Experience'],['entries','Education'],['entries','Projects'],['entries','Volunteer experience'],['skills','Skills'],['certs','Certifications']].map(([kind,title])=>kind==='entries'?{id:uid(),kind,title,on:true,items:[]}:{id:uid(),kind,title,on:true});
+const SEC_TITLES={summary:'Summary',experience:'Experience',education:'Education',volunteer:'Volunteer experience',projects:'Projects',skills:'Skills',certs:'Certifications',research:'Research experience',teaching:'Teaching experience',leadership:'Leadership',awards:'Awards & honors',grants:'Grants & fellowships',publications:'Publications',presentations:'Presentations'};
+const formOf=e=>TYPES[e.type]?.form||'entry';
+const entryLabel=e=>{const t=formOf(e)==='cite'?String(e.citation||'').replace(/\*+/g,''):e.role;return (t||'Untitled').length>70?(t||'').slice(0,68)+'…':(t||'Untitled')};
+const entrySub=e=>[formOf(e)==='cite'?'':e.org,dateRange(e)].filter(Boolean).join(', ');
+const CV_SECTIONS=[['entries','Education'],['entries','Research experience'],['entries','Publications'],['entries','Presentations'],['entries','Grants & fellowships'],['entries','Awards & honors'],['entries','Teaching experience'],['entries','Leadership'],['skills','Skills']];
+const RESUME_SECTIONS=[['summary','Summary'],['entries','Experience'],['entries','Education'],['entries','Projects'],['entries','Volunteer experience'],['entries','Awards & honors'],['skills','Skills'],['certs','Certifications']];
+const newSections=(doc)=>(doc==='cv'?CV_SECTIONS:RESUME_SECTIONS).map(([kind,title])=>kind==='entries'?{id:uid(),kind,title,on:true,items:[]}:{id:uid(),kind,title,on:true});
 const LEGACY_SECTIONS=()=>['summary','experience','education','volunteer','projects','skills','certs'].map(k=>({key:k,on:k!=='projects'}));
 const STAGES=[
   {k:'saved',l:'Saved',c:'#7F859C'},
@@ -605,15 +645,16 @@ const NOT_VERB=new Set(['i','my','the','a','an','we','our','this','that','it','r
 
 /* ================= state ================= */
 let S;
-const ui={libQuery:'',jobTab:'board',fresh:null,persisted:null,libTab:'experience',libFilter:'all',collapsed:new Set(),rid:null,hlSkill:null,showMarks:true,jobQuery:'',ivTab:'practice',pq:null,pcat:'All',reveal:false,timer:{on:false,t:0,h:null},target:120};
+const ui={narrow:false,cloudMsg:'',libQuery:'',jobTab:'board',fresh:null,persisted:null,libTab:'experience',libFilter:'all',collapsed:new Set(),rid:null,hlSkill:null,showMarks:true,jobQuery:'',ivTab:'practice',pq:null,pcat:'All',reveal:false,timer:{on:false,t:0,h:null},target:120};
 
 function emptyState(){
   return {profile:{name:'',title:'',email:'',phone:'',location:'',links:[]},summaries:[],experiences:[],skills:[],certs:[],resumes:[],jobs:[],offers:[],weights:{pay:5,pto:3,flex:3,commute:2,growth:4,culture:4,benefits:3},stories:[],questions:[],settings:{resumeFont:'spectral',resumeTemplate:'ivy',resumeAccent:'#14171F'},meta:{sample:false,welcomed:true,lastBackup:''}};
 }
+function parsePay(str){const m=String(str||'').replace(/,/g,'').match(/(\d+(?:\.\d+)?)\s*(k)?/i);if(!m)return null;let v=parseFloat(m[1]);const hasK=/\d\s*k\b/i.test(str);const hourly=/hr|hour/i.test(str)||(!hasK&&v<300);if(!hourly&&(hasK||v<1000))v*=1000;return {v,hourly}}
 function offerDefaults(){return {payType:'salary',base:0,hourly:0,hours:40,weeks:52,bonus:0,signing:0,equity:0,pto:'',commute:'',flex:3,growth:3,culture:3,benefits:3,deadline:'',notes:''}}
 function jobDefaults(){return {id:uid(),company:'',role:'',location:'',url:'',salary:'',status:'saved',applied:'',followUp:'',interview:'',resumeId:'',contact:'',jd:'',notes:'',ask:'',created:today(),compare:false,offer:offerDefaults()}}
 function migrateResume(r,s){
-  r.picks=r.picks||{};r.skillIds=r.skillIds||[];r.certIds=r.certIds||[];r.jd=r.jd||'';
+  r.doc=r.doc||'resume';r.picks=r.picks||{};r.skillIds=r.skillIds||[];r.certIds=r.certIds||[];r.jd=r.jd||'';
   if(!FONTS[r.font])r.font=FONT_MAP[r.font]||DEFAULT_FONT;
   if(!r.st)r.st={...PRESETS[{compact:'tight',airy:'roomy'}[r.density]||'regular']};
   delete r.density;
@@ -644,20 +685,21 @@ function migrate(d){
     const {id,company,role,...rest}=o;j.offer=Object.assign(offerDefaults(),rest);j.compare=true;
   });
   s.offers=[];
-  s.jobs.forEach(j=>{j.offer=Object.assign(offerDefaults(),j.offer||{});if(j.compare==null)j.compare=j.status==='offer'});
+  s.jobs.forEach(j=>{j.offer=Object.assign(offerDefaults(),j.offer||{});if(j.compare==null)j.compare=j.status==='offer';if(!j.offer.base&&!j.offer.hourly&&j.salary){const p=parsePay(j.salary);if(p){if(p.hourly){j.offer.payType='hourly';j.offer.hourly=p.v}else j.offer.base=p.v}}});
+  s.experiences.forEach(e=>{if(!TYPES[e.type])e.type='work';e.honors=e.honors||'';e.gpa=e.gpa||'';e.amount=e.amount||'';e.citation=e.citation||''});
   s.resumes.forEach(r=>migrateResume(r,s));
   s.questions.forEach(q=>{q.log=q.log||[]});
   if(!s.resumes.length){const keep=S;S=s;s.resumes.push(newResume('My resume'));S=keep}
   return s;
 }
-function newResume(name){
-  return {id:uid(),name,template:S?.settings?.resumeTemplate||'ivy',accent:S?.settings?.resumeAccent||'#14171F',font:S?.settings?.resumeFont||DEFAULT_FONT,st:{...PRESETS.regular},summaryId:S?.summaries?.[0]?.id||null,sections:newSections(),picks:{},skillIds:[],certIds:[],jd:''};
+function newResume(name,doc){
+  return {id:uid(),name,doc:doc||'resume',template:S?.settings?.resumeTemplate||'ivy',accent:S?.settings?.resumeAccent||'#14171F',font:S?.settings?.resumeFont||DEFAULT_FONT,st:{...PRESETS.regular},summaryId:S?.summaries?.[0]?.id||null,sections:newSections(doc),picks:{},skillIds:[],certIds:[],jd:''};
 }
 let saveTimer;
 let saveOK=true;
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify(S));if(!saveOK){saveOK=true;renderAlerts()}}catch(e){saveOK=false;renderAlerts()}
-  snapshot();fileSync.schedule();
+  snapshot();fileSync.schedule();cloud.schedule();
   const el=$('#saved');el.classList.add('pulse');clearTimeout(saveTimer);saveTimer=setTimeout(()=>el.classList.remove('pulse'),300);
 }
 /* earlier versions: a snapshot at most every 10 minutes of editing, newest 15 kept */
@@ -690,6 +732,171 @@ const fileSync={
   schedule(){if(!this.ok)return;clearTimeout(this.timer);this.timer=setTimeout(()=>this.write(),1200)},
   async write(){if(!this.handle)return;try{const w=await this.handle.createWritable();await w.write(JSON.stringify(S,null,2));await w.close();try{localStorage.setItem(FKEY,today())}catch(e){}}catch(e){this.ok=false;renderAlerts()}},
 };
+/* ================= accounts & cloud sync (Firebase) ================= */
+const FB_VER='10.12.2';
+const FBCFG=window.STACKWORK_FIREBASE||(typeof firebaseConfig!=='undefined'?firebaseConfig:null);
+const cfgMissing=()=>!FBCFG?['apiKey','authDomain','projectId','appId']:['apiKey','authDomain','projectId','appId'].filter(k=>!FBCFG[k]||/^PASTE|^$/.test(String(FBCFG[k])));
+const SKEY='stackwork.sync';
+const CHUNK=300000; // characters per Firestore document, well under the 1 MiB limit
+function loadScript(src){return new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.appendChild(s)})}
+function friendlyError(e){
+  const c=(e&&e.code)||'',m=(e&&e.message)||String(e||'');
+  const host=location.hostname;
+  const map={
+    'auth/unauthorized-domain':`Firebase doesn’t recognize this site yet. In Firebase, open Authentication, then Settings, then Authorized domains, and add ${host}.`,
+    'auth/popup-blocked':'Your browser blocked the Google sign-in window. Allow pop-ups for this site, then try again.',
+    'auth/invalid-credential':'That email and password don’t match.','auth/wrong-password':'That email and password don’t match.','auth/user-not-found':'There’s no account with that email yet. Use Create account.','auth/invalid-login-credentials':'That email and password don’t match.',
+    'auth/email-already-in-use':'There’s already an account with that email. Use Sign in instead, or Continue with Google if you made it that way.',
+    'auth/weak-password':'Use a password with at least 8 characters.','auth/invalid-email':'That email address doesn’t look right.','auth/missing-password':'Type a password.',
+    'auth/operation-not-allowed':'That sign-in method isn’t switched on in Firebase yet. Open Authentication, then Sign-in method, and enable it (step 3 in the setup guide).',
+    'auth/configuration-not-found':'Authentication isn’t set up in Firebase yet. Open Authentication and click Get started (step 3 in the setup guide).',
+    'auth/invalid-api-key':'The apiKey in config.js isn’t right. Copy it again from Firebase (step 6 in the setup guide).','auth/api-key-not-valid.-please-pass-a-valid-api-key.':'The apiKey in config.js isn’t right. Copy it again from Firebase (step 6 in the setup guide).',
+    'auth/network-request-failed':'Couldn’t reach Firebase. Check your internet connection.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.',
+    'permission-denied':'Firebase refused to save. The security rules probably haven’t been published yet (step 5 in the setup guide).',
+    'not-found':'The Firestore database hasn’t been created yet (step 4 in the setup guide).',
+    'failed-precondition':'The Firestore database isn’t ready. Make sure you created it (step 4 in the setup guide).',
+    'unavailable':'Couldn’t reach Firebase. Check your internet connection.',
+  };
+  if(map[c])return map[c];
+  if(/api-key-not-valid|invalid-api-key/i.test(c+m))return map['auth/invalid-api-key'];
+  if(/database .*does not exist|NOT_FOUND/i.test(m))return map['not-found'];
+  return m.replace(/^Firebase:\s*/,'');
+}
+const cloud={
+  enabled:!!FBCFG&&!cfgMissing().length,
+  app:null,auth:null,db:null,user:null,state:'off',err:'',timer:null,pushing:false,applying:false,rev:0,lastSync:0,pending:null,
+  meta(){try{return JSON.parse(localStorage.getItem(SKEY)||'{}')}catch(e){return{}}},
+  setMeta(m){try{localStorage.setItem(SKEY,JSON.stringify(m))}catch(e){}},
+  async init(){
+    if(!this.enabled)return;
+    this.state='loading';renderCloud();
+    for(const m of ['app','auth','firestore']){
+      if(!await loadScript(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-${m}-compat.js`)){this.state='error';this.err='Couldn’t load Firebase. Check your internet connection. Your work is still saved on this device.';renderCloud();return}
+    }
+    try{this.app=firebase.initializeApp(FBCFG);this.auth=firebase.auth();this.db=firebase.firestore()}
+    catch(e){this.state='error';this.err=friendlyError(e);renderCloud();return}
+    this.auth.onAuthStateChanged(u=>{
+      const changed=(u&&u.uid)!==(this.user&&this.user.uid);this.user=u;
+      if(u&&changed)this.onSignedIn();
+      if(!u){this.state='signed-out';renderCloud()}
+    });
+    window.addEventListener('focus',()=>this.pull());
+    window.addEventListener('online',()=>this.pull());
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)this.flush();else this.pull()});
+  },
+  headRef(){return this.db.collection('users').doc(this.user.uid)},
+  chunkRef(i){return this.headRef().collection('chunks').doc('c'+i)},
+  hasLocalWork(){return !S.meta.sample&&(S.experiences.length+S.jobs.length+S.summaries.length+S.stories.length)>0},
+  async fetchHead(){try{const s=await this.headRef().get();return s.exists?s.data():null}catch(e){this.fail(e);return undefined}},
+  async fetchAll(){
+    for(let attempt=0;attempt<3;attempt++){
+      const h=await this.fetchHead();if(h===undefined)return undefined;if(!h)return null;
+      try{
+        const parts=await Promise.all(Array.from({length:h.chunks},(_,i)=>this.chunkRef(i).get()));
+        if(parts.every(p=>p.exists&&p.data().rev===h.rev))return {rev:h.rev,when:h.updatedAt&&h.updatedAt.toDate?h.updatedAt.toDate():null,data:JSON.parse(parts.map(p=>p.data().s).join(''))};
+      }catch(e){this.fail(e);return undefined}
+    }
+    this.fail(new Error('Your data was changing while it loaded. Try Sync now.'));return undefined;
+  },
+  async write(expectRev,force){
+    const json=JSON.stringify(S),parts=[];for(let i=0;i<json.length;i+=CHUNK)parts.push(json.slice(i,i+CHUNK));
+    const rev=uid()+uid(),head=this.headRef();
+    await this.db.runTransaction(async t=>{
+      const h=await t.get(head),cur=h.exists?h.data():null;
+      if(!force&&cur&&cur.rev!==expectRev){const err=new Error('conflict');err.code='stackwork/conflict';throw err}
+      parts.forEach((s,i)=>t.set(this.chunkRef(i),{s,rev,i}));
+      if(cur&&cur.chunks>parts.length)for(let i=parts.length;i<cur.chunks;i++)t.delete(this.chunkRef(i));
+      t.set(head,{rev,chunks:parts.length,bytes:json.length,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+    });
+    return rev;
+  },
+  async onSignedIn(){
+    const m=this.meta(),same=m.uid===this.user.uid;
+    this.err='';this.state='syncing';renderCloud();
+    const row=await this.fetchAll();if(row===undefined)return;
+    if(!row){await this.push(true);if(this.state==='synced')toast('Your data is now saved to your account');return}
+    if(same&&m.syncedRev===row.rev){if(m.dirty)await this.push();else{this.state='synced';this.lastSync=Date.now();renderCloud()}return}
+    if((same&&!m.dirty)||!this.hasLocalWork()){this.apply(row,'Loaded your data from your account');return}
+    this.conflict(row,same?'edit':'signin');
+  },
+  schedule(){
+    if(this.applying)return;this.rev++;
+    if(!this.user)return;
+    const m=this.meta();if(m.uid===this.user.uid&&!m.dirty)this.setMeta({...m,dirty:true});
+    clearTimeout(this.timer);this.timer=setTimeout(()=>this.push(),2000);
+    if(this.state==='synced'){this.state='pending';renderCloud()}
+  },
+  async push(force){
+    if(!this.user||this.state==='conflict')return;
+    if(this.pushing){clearTimeout(this.timer);this.timer=setTimeout(()=>this.push(force),1500);return}
+    this.pushing=true;const startRev=this.rev;
+    try{
+      const m=this.meta();this.state='syncing';renderCloud();
+      const rev=await this.write(m.uid===this.user.uid?(m.syncedRev||null):null,force);
+      const dirty=this.rev!==startRev;
+      this.setMeta({uid:this.user.uid,syncedRev:rev,dirty});
+      this.state=dirty?'pending':'synced';this.lastSync=Date.now();this.err='';renderCloud();
+      if(dirty){clearTimeout(this.timer);this.timer=setTimeout(()=>this.push(),1500)}
+    }catch(e){
+      if(e&&e.code==='stackwork/conflict'){this.pushing=false;const full=await this.fetchAll();if(full)this.conflict(full,'edit');return}
+      this.fail(e);
+    }finally{this.pushing=false}
+  },
+  async pull(){
+    if(!this.user||this.pushing||this.state==='conflict')return;
+    const m=this.meta();const h=await this.fetchHead();if(h===undefined)return;
+    if(!h){this.push(true);return}
+    if(h.rev===m.syncedRev){if(m.dirty)this.push();else if(this.state!=='synced'){this.state='synced';this.err='';renderCloud()}return}
+    const full=await this.fetchAll();if(!full)return;
+    if(!m.dirty)this.apply(full,'Updated with changes from your other device');else this.conflict(full,'edit');
+  },
+  flush(){if(this.user&&this.meta().dirty){clearTimeout(this.timer);return this.push()}},
+  apply(row,msg){
+    this.applying=true;
+    try{snapshot(true);S=migrate(row.data);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    this.applying=false;
+    this.setMeta({uid:this.user.uid,syncedRev:row.rev,dirty:false});
+    this.state='synced';this.err='';this.lastSync=Date.now();ui.rid=null;render();if(msg)toast(msg);
+  },
+  conflict(row,why){
+    this.state='conflict';this.pending=row;renderCloud();
+    const d=row.when,when=d?`${MON[d.getMonth()]} ${d.getDate()}, ${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`:'earlier';
+    const count=x=>`${plural((x.experiences||[]).length,'experience')}, ${plural((x.resumes||[]).length,'resume version')}, ${plural((x.jobs||[]).length,'application')}`;
+    openModal(`<h2 style="margin-bottom:8px">Which version should we keep?</h2>
+      <p class="muted" style="margin:0 0 14px">${why==='signin'?'This browser has work that isn’t in your account yet, and your account already has data.':'Your account was changed on another device while this one also had unsynced changes.'} The one you don’t keep is saved under Settings, Earlier versions, on this device.</p>
+      <div class="stack">
+        <button class="btn primary" data-act="cloudUseRemote" style="justify-content:flex-start;text-align:left;white-space:normal"><span><b>Use my account’s version</b><br><small style="font-weight:400">Saved ${when}: ${count(row.data||{})}</small></span></button>
+        <button class="btn" data-act="cloudUseLocal" style="justify-content:flex-start;text-align:left;white-space:normal"><span><b>Use this browser’s version</b><br><small style="font-weight:400">${count(S)}. Replaces what’s in your account.</small></span></button>
+      </div>`,null,true);
+  },
+  fail(e){const msg=friendlyError(e);this.state=(navigator.onLine===false||/connection/i.test(msg))?'offline':'error';this.err=msg;renderCloud()},
+  async signOut(){
+    if(this.meta().dirty){await this.push();if(this.meta().dirty){confirmBox('Your latest changes haven’t reached your account yet (you may be offline). If you sign out now, they’ll be lost from this browser. Sign out anyway?',()=>this.finishSignOut(),'Sign out anyway');return}}
+    this.finishSignOut();
+  },
+  async finishSignOut(){
+    try{await this.auth.signOut()}catch(e){}
+    this.user=null;this.state='signed-out';
+    try{[KEY,HKEY,SKEY,FKEY].forEach(k=>localStorage.removeItem(k))}catch(e){}
+    S=migrate(emptyState());S.meta.welcomed=true;ui.rid=null;render();toast('Signed out. Your data stays in your account.');
+  },
+};
+function cloudLabel(){
+  if(!cloud.enabled)return null;
+  const st=cloud.state;
+  if(st==='loading')return ['busy','Connecting…'];
+  if(st==='signed-out'||st==='off')return ['','Not signed in'];
+  if(st==='syncing'||st==='pending')return ['busy','Syncing…'];
+  if(st==='synced')return ['ok','Synced to your account'];
+  if(st==='offline')return ['busy','Offline, will sync later'];
+  if(st==='conflict')return ['bad','Choose a version to keep'];
+  return ['bad','Sync problem'];
+}
+function renderCloud(){
+  renderCloudBadge();
+  const p=$('#cloudPanel');if(p&&!p.contains(document.activeElement))p.innerHTML=cloudPanelHTML();
+  renderAlerts();
+}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
 
 /* ================= sample data ================= */
@@ -715,13 +922,15 @@ function sampleState(){
     b('Led a team of 12 volunteer tutors supporting adult learners in reading and GED prep','Project','Stakeholder'),
     b('Designed a bilingual onboarding guide that shortened tutor training from 4 sessions to 2','Spanish','Process'),
     b('Matched 40+ learners with tutors based on schedule, goals and language needs','Spanish')]};
-  const e4={id:uid(),type:'education',role:'B.S. Business Administration',org:'Ridgeview University',location:'Columbus, OH',start:'2018-08',end:'2022-05',current:false,bullets:[
+  const e4={id:uid(),type:'education',role:'Bachelor of Science in Business Administration',org:'Ridgeview University',location:'Columbus, OH',start:'2018-08',end:'2022-05',current:false,honors:'cum laude',gpa:'3.6',bullets:[
     b('Concentration in Operations Management; minor in Spanish'),
-    b("Dean's List for 6 semesters; GPA 3.6")]};
+    b("Dean's List for 6 semesters")]};
+  const e6={id:uid(),type:'award',role:'Outstanding Student Employee of the Year',org:'Ridgeview University',location:'',start:'2022-04',end:'',current:false,bullets:[]};
+  const e7={id:uid(),type:'presentation',role:'',org:'',location:'',start:'2023-04',end:'',current:false,citation:'**Ellis, J.** (2023, April). *Cutting enrollment time in community health programs* [Poster presentation]. Ohio Public Health Association Annual Conference, Columbus, OH.',bullets:[]};
   const e5={id:uid(),type:'project',role:'Inventory forecasting model',org:'Eastside Community Food Bank',location:'',start:'2022-10',end:'2022-12',current:false,bullets:[
     b('Built an Excel forecasting model for a local food bank that reduced produce spoilage by 22% over one quarter','Excel','Process'),
     b("Presented findings to the food bank's board and trained 3 staff members to maintain the model",'Stakeholder')]};
-  s.experiences=[e1,e2,e3,e4,e5];
+  s.experiences=[e1,e2,e3,e4,e5,e6,e7];
   s.summaries=[
     {id:uid(),label:'Operations',text:'Operations-minded program coordinator with 3+ years of experience running multi-site programs, rebuilding processes and turning messy data into decisions. Comfortable in Salesforce, Excel and SQL.'},
     {id:uid(),label:'Nonprofit programs',text:'Program coordinator who has spent six years in community-facing work, from tutoring adult learners to running wellness programs for 2,300+ residents. Grant writer, team trainer and Spanish speaker.'}];
@@ -780,6 +989,7 @@ const expById=id=>S.experiences.find(e=>e.id===id);
 const skillById=id=>S.skills.find(s=>s.id===id);
 const curResume=()=>{let r=S.resumes.find(x=>x.id===ui.rid);if(!r){r=S.resumes[0];ui.rid=r?.id}return r};
 function dateRange(e){
+  if(formOf(e)!=='entry')return fmtMonth(e.start);
   const a=fmtMonth(e.start), b=e.current?'Present':fmtMonth(e.end);
   if(a&&b) return a===b?a:`${a} – ${b}`;
   return a||b||'';
@@ -831,18 +1041,42 @@ function resumeData(r){
   const contact=[P.email,P.phone,P.location,...(P.links||[]).map(l=>l.url||l.label)].filter(Boolean);
   return {P,contact};
 }
+/* inline formatting: *italic*, **bold**, and Latin honors italicized automatically */
+const LATIN=/\b((?:summa|magna)\s+cum\s+laude|cum\s+laude|with\s+(?:high(?:est)?\s+)?honou?rs|with\s+distinction)\b/gi;
+function fmt(t){
+  let h=esc(t||'');
+  h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g,'$1<i>$2</i>');
+  return h.split(/(<i>.*?<\/i>)/).map(part=>part.startsWith('<i>')?part:part.replace(LATIN,'<i>$1</i>')).join('');
+}
+const plain=t=>String(t||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1');
+function degreeLine(e){return [fmt(e.role)+(e.honors?`, <i>${esc(e.honors)}</i>`:''),e.gpa?`GPA ${esc(e.gpa)}`:''].filter(Boolean).join(', ')}
 function entryHTML(e,r){
+  const form=formOf(e);
   const bl=orderedBullets(r,e);
-  const ul=bl.length?`<ul>${bl.map(b=>`<li>${esc(b.text)}</li>`).join('')}</ul>`:'';
-  if(r.template==='ivy'){
-    const top=e.org||e.role, sub=e.org?e.role:'';
-    return `<div class="e"><div class="e-line"><span class="e-org">${esc(top)}</span><span class="e-loc">${esc(e.location)}</span></div>${sub||dateRange(e)?`<div class="e-line"><span class="e-role">${esc(sub)}</span><span class="e-date">${esc(dateRange(e))}</span></div>`:''}${ul}</div>`;
+  const ul=bl.length?`<ul>${bl.map(b=>`<li>${fmt(b.text)}</li>`).join('')}</ul>`:'';
+  if(form==='cite')return `<p class="cite">${fmt(e.citation||e.role)}</p>`;
+  if(form==='line'){
+    const left=`<span class="e-org">${fmt(e.role)}</span>${e.org?`, ${fmt(e.org)}`:''}${e.amount?`, ${esc(e.amount)}`:''}`;
+    return `<div class="e" style="margin-bottom:calc(.3em*var(--gap))"><div class="e-line e-top"><span>${left}</span><span class="e-date">${esc(dateRange(e))}</span></div>${ul}</div>`;
   }
-  return `<div class="e"><div class="e-top"><div><span class="e-role">${esc(e.role)}</span>${e.org?`<span class="e-org">, ${esc(e.org)}</span>`:''}</div><div class="e-date">${esc(dateRange(e))}</div></div>${e.location?`<div class="e-loc">${esc(e.location)}</div>`:''}${ul}</div>`;
+  const edu=e.type==='education';
+  if(r.template==='ivy'){
+    const top=e.org||e.role, sub=e.org?(edu?`<span class="e-deg">${degreeLine(e)}</span>`:`<span class="e-role">${fmt(e.role)}</span>`):'';
+    return `<div class="e"><div class="e-line"><span class="e-org">${fmt(top)}</span><span class="e-loc">${esc(e.location)}</span></div>${sub||dateRange(e)?`<div class="e-line">${sub||'<span></span>'}<span class="e-date">${esc(dateRange(e))}</span></div>`:''}${ul}</div>`;
+  }
+  const roleHTML=edu?degreeLine(e):fmt(e.role);
+  return `<div class="e"><div class="e-top"><div><span class="e-role">${roleHTML}</span>${e.org?`<span class="e-org">, ${fmt(e.org)}</span>`:''}</div><div class="e-date">${esc(dateRange(e))}</div></div>${e.location?`<div class="e-loc">${esc(e.location)}</div>`:''}${ul}</div>`;
+}
+function entryText(e,r){
+  const form=formOf(e);
+  if(form==='cite')return [plain(e.citation||e.role)];
+  if(form==='line')return [[plain(e.role),e.org,e.amount,dateRange(e)].filter(Boolean).join(' | '),...orderedBullets(r,e).map(b=>'- '+plain(b.text))];
+  const deg=e.type==='education'?[plain(e.role),e.honors,e.gpa&&('GPA '+e.gpa)].filter(Boolean).join(', '):plain(e.role);
+  return [[e.org,deg,e.location,dateRange(e)].filter(Boolean).join(' | '),...orderedBullets(r,e).map(b=>'- '+plain(b.text))];
 }
 function secHTML(sec,r,inAside){
   const title=esc(sec.title);
-  if(sec.kind==='summary'){const s=S.summaries.find(x=>x.id===r.summaryId);return s&&s.text.trim()?`<section><h2>${title}</h2><p class="sum">${esc(s.text)}</p></section>`:''}
+  if(sec.kind==='summary'){const s=S.summaries.find(x=>x.id===r.summaryId);return s&&s.text.trim()?`<section><h2>${title}</h2><p class="sum">${fmt(s.text)}</p></section>`:''}
   if(sec.kind==='skills'){
     const sk=S.skills.filter(s=>r.skillIds.includes(s.id));if(!sk.length)return'';
     const groups={};sk.forEach(s=>{(groups[s.cat||'Skills']=groups[s.cat||'Skills']||[]).push(s.name)});
@@ -878,19 +1112,19 @@ function resumeText(r){
   const L=[P.name||'',P.title||'',contact.join(' | '),''];
   r.sections.filter(s=>s.on).forEach(sec=>{
     const title=sec.title.toUpperCase();
-    if(sec.kind==='summary'){const s=S.summaries.find(x=>x.id===r.summaryId);if(s?.text.trim())L.push(title,s.text,'');return}
+    if(sec.kind==='summary'){const s=S.summaries.find(x=>x.id===r.summaryId);if(s?.text.trim())L.push(title,plain(s.text),'');return}
     if(sec.kind==='skills'){const sk=S.skills.filter(s=>r.skillIds.includes(s.id));if(sk.length)L.push(title,sk.map(s=>s.name).join(', '),'');return}
     if(sec.kind==='certs'){const cs=S.certs.filter(c=>r.certIds.includes(c.id));if(cs.length){L.push(title);cs.forEach(c=>L.push(`${c.name}${c.issuer?', '+c.issuer:''}${c.date?' ('+fmtMonth(c.date)+')':''}`));L.push('')}return}
     const ex=sec.items.map(expById).filter(Boolean);if(!ex.length)return;
     L.push(title);
-    ex.forEach(e=>{L.push([e.org,e.role,e.location,dateRange(e)].filter(Boolean).join(' | '));orderedBullets(r,e).forEach(b=>L.push('- '+b.text));L.push('')});
+    ex.forEach(e=>{entryText(e,r).forEach(x=>L.push(x));if(formOf(e)==='entry')L.push('')});if(ex.length&&formOf(ex[ex.length-1])!=='entry')L.push('');
   });
   return L.join('\n').replace(/\n{3,}/g,'\n\n').trim();
 }
 function resumeWordHTML(r){
   // Word opens HTML saved with a .doc extension; keep styles inline and simple so it stays ATS-readable.
   const F=FONTS[r.font]||FONTS[DEFAULT_FONT];
-  const css=`body{font-family:${F.f};font-size:${(r.st.fs*F.s*0.75).toFixed(1)}pt;line-height:${r.st.lh};color:#111}h1{font-size:20pt;text-align:center;margin:0}p.c{text-align:center;margin:2pt 0 8pt}h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:1pt;border-bottom:1px solid #111;margin:10pt 0 4pt;color:${r.accent}}p{margin:0}ul{margin:2pt 0 6pt}li{margin:0}table{width:100%;border-collapse:collapse}td{padding:0}td.r{text-align:right}`;
+  const css=`b{font-weight:bold}body{font-family:${F.f};font-size:${(r.st.fs*F.s*0.75).toFixed(1)}pt;line-height:${r.st.lh};color:#111}h1{font-size:20pt;text-align:center;margin:0}p.c{text-align:center;margin:2pt 0 8pt}h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:1pt;border-bottom:1px solid #111;margin:10pt 0 4pt;color:${r.accent}}p{margin:0}ul{margin:2pt 0 6pt}li{margin:0}table{width:100%;border-collapse:collapse}td{padding:0}td.r{text-align:right}`;
   const {P,contact}=resumeData(r);
   let h=`<h1>${esc(P.name)}</h1>${P.title?`<p class="c"><i>${esc(P.title)}</i></p>`:''}<p class="c">${contact.map(esc).join(' | ')}</p>`;
   r.sections.filter(s=>s.on).forEach(sec=>{
@@ -898,7 +1132,7 @@ function resumeWordHTML(r){
     if(sec.kind==='skills'){const sk=S.skills.filter(s=>r.skillIds.includes(s.id));if(!sk.length)return;const g={};sk.forEach(s=>(g[s.cat||'Skills']=g[s.cat||'Skills']||[]).push(s.name));h+=`<h2>${esc(sec.title)}</h2>`+Object.entries(g).map(([c,l])=>`<p><b>${esc(c)}:</b> ${l.map(esc).join(', ')}</p>`).join('');return}
     if(sec.kind==='certs'){const cs=S.certs.filter(c=>r.certIds.includes(c.id));if(!cs.length)return;h+=`<h2>${esc(sec.title)}</h2><table>${cs.map(c=>`<tr><td><b>${esc(c.name)}</b>${c.issuer?', <i>'+esc(c.issuer)+'</i>':''}</td><td class="r">${esc(fmtMonth(c.date))}</td></tr>`).join('')}</table>`;return}
     const ex=sec.items.map(expById).filter(Boolean);if(!ex.length)return;
-    h+=`<h2>${esc(sec.title)}</h2>`+ex.map(e=>`<table><tr><td><b>${esc(e.org||e.role)}</b></td><td class="r">${esc(e.location)}</td></tr><tr><td><i>${esc(e.org?e.role:'')}</i></td><td class="r">${esc(dateRange(e))}</td></tr></table>${orderedBullets(r,e).length?`<ul>${orderedBullets(r,e).map(b=>`<li>${esc(b.text)}</li>`).join('')}</ul>`:''}`).join('');
+    h+=`<h2>${esc(sec.title)}</h2>`+ex.map(e=>{const f=formOf(e),bl=orderedBullets(r,e),ul=bl.length?`<ul>${bl.map(b=>`<li>${fmt(b.text)}</li>`).join('')}</ul>`:'';if(f==='cite')return `<p style="margin:0 0 4pt;padding-left:0.25in;text-indent:-0.25in">${fmt(e.citation||e.role)}</p>`;if(f==='line')return `<table><tr><td><b>${fmt(e.role)}</b>${e.org?', '+fmt(e.org):''}${e.amount?', '+esc(e.amount):''}</td><td class="r">${esc(dateRange(e))}</td></tr></table>${ul}`;const edu=e.type==='education';return `<table><tr><td><b>${fmt(e.org||e.role)}</b></td><td class="r">${esc(e.location)}</td></tr><tr><td>${e.org?(edu?degreeLine(e):'<i>'+fmt(e.role)+'</i>'):''}</td><td class="r">${esc(dateRange(e))}</td></tr></table>${ul}`}).join('');
   });
   return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(P.name)}</title><style>@page{size:8.5in 11in;margin:0.6in}${css}</style></head><body>${h}</body></html>`;
 }
@@ -1034,6 +1268,7 @@ function welcome(){
   <div class="stack"><label class="field"><span>Your full name</span><input id="wName" autocomplete="name" placeholder="First and last name"></label>
   <button class="btn primary" data-act="welcomeBlank">Start with a blank library</button>
   <button class="btn" data-act="welcomeSample">Look around with sample content first</button>
+  ${cloud.enabled?`<button class="btn ghost" data-act="welcomeSignIn">I already have an account</button>`:''}
   <p class="small muted" style="margin:4px 0 0">Everything you enter stays in this browser. Nothing is uploaded anywhere.</p></div>`,()=>{S.meta.welcomed=true;save();render()},true);
 }
 
@@ -1050,7 +1285,7 @@ function viewLibrary(){
 }
 function libExperience(){
   const f=ui.libFilter,q=ui.libQuery.trim().toLowerCase();
-  const list=S.experiences.filter(e=>(f==='all'||e.type===f)&&(!q||[e.role,e.org,e.location,...e.bullets.map(b=>b.text)].join(' ').toLowerCase().includes(q)));
+  const list=S.experiences.filter(e=>(f==='all'||e.type===f)&&(!q||[e.role,e.org,e.location,e.citation,e.honors,...e.bullets.map(b=>b.text)].join(' ').toLowerCase().includes(q)));
   const counts=k=>S.experiences.filter(e=>k==='all'||e.type===k).length;
   return `<div class="lib-tools">
     <div class="chips">${[['all','All'],...Object.entries(TYPES).map(([k,v])=>[k,v.label])].map(([k,l])=>`<button class="chip-btn ${f===k?'on':''}" data-act="libFilter" data-k="${k}">${l} <span class="muted">${counts(k)}</span></button>`).join('')}</div>
@@ -1061,40 +1296,42 @@ function libExperience(){
   <div class="lib-tools"><input type="search" data-in="libQuery" value="${esc(ui.libQuery)}" placeholder="Find a role, organization or bullet" aria-label="Search your library" style="max-width:340px"><span class="spacer"></span>${S.experiences.length>1?`<button class="btn sm" data-act="sortLib" title="Newest first. New entries otherwise stay where you put them.">Sort by date</button>`:''}</div>
   ${list.length?list.map(expCard).join(''):q?`<div class="empty"><p>Nothing in your library matches “${esc(ui.libQuery)}”.</p></div>`:`<div class="empty"><p>No ${f==='all'?'experience':TYPES[f].label.toLowerCase()+' entries'} yet. Add one, then break it into bullet blocks you can mix into any resume.</p><button class="btn primary" data-act="addExp">${I.plus}Add experience</button></div>`}`;
 }
+const typeSelect=e=>`<select data-ch="expType" data-id="${e.id}" aria-label="Type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${e.type===k?'selected':''}>${v.label}</option>`).join('')}</select>`;
+function expActions(e,col){return `<div class="exp-actions">
+  ${formOf(e)==='cite'?'':`<button class="icon-btn" data-act="toggleExp" data-id="${e.id}" aria-label="${col?'Expand':'Collapse'}" aria-expanded="${!col}">${col?I.chev:I.chevUp}</button>`}
+  <button class="icon-btn" data-act="expMove" data-id="${e.id}" data-d="-1" aria-label="Move up" title="Move up">${I.up}</button>
+  <button class="icon-btn" data-act="expMove" data-id="${e.id}" data-d="1" aria-label="Move down" title="Move down">${I.down}</button>
+  <button class="icon-btn" data-act="dupExp" data-id="${e.id}" aria-label="Duplicate" title="Duplicate">${I.copy}</button>
+  <button class="icon-btn danger" data-act="delExp" data-id="${e.id}" aria-label="Delete" title="Delete">${I.trash}</button></div>`}
+const usedIn=e=>`<span class="muted">used in ${plural(S.resumes.filter(r=>r.picks[e.id]).length,'version')}</span>`;
 function expCard(e){
-  const col=ui.collapsed.has(e.id);
-  const edu=e.type==='education';
+  const col=ui.collapsed.has(e.id),form=formOf(e),edu=e.type==='education';
+  const inp=(k,ph,cls='',extra='')=>`<input class="q ${cls}" data-in="exp" data-id="${e.id}" data-k="${k}" value="${esc(e[k])}" placeholder="${ph}" aria-label="${ph}" ${extra}>`;
+  const date1=(lbl)=>`<input type="month" data-in="exp" data-id="${e.id}" data-k="start" value="${esc(e.start)}" aria-label="${lbl}">`;
+  let head,body='';
+  if(form==='cite'){
+    head=`<div class="exp-title"><textarea class="auto cite-in" rows="2" data-in="exp" data-id="${e.id}" data-k="citation" placeholder="Full citation, e.g. Carter, R., & Lee, M. (2026). Title of the paper. *Journal Name*, 12(3), 45–67." aria-label="Citation">${esc(e.citation)}</textarea>
+      <div class="exp-meta">${typeSelect(e)}<span>Date</span>${date1('Date')}${usedIn(e)}</div>
+      <p class="fmt-hint" style="margin:6px 0 0">Wrap words in *asterisks* for italics and **double asterisks** for bold, for example to bold your own name.</p></div>`;
+  }else if(form==='line'){
+    head=`<div class="exp-title">${inp('role',e.type==='grant'?'Grant or fellowship name':'Award or honor','role')}
+      <div class="sub">${inp('org',e.type==='grant'?'Funder':'Awarded by')}${e.type==='grant'?inp('amount','Amount, e.g. $5,000'):inp('location','Location (optional)')}</div>
+      <div class="exp-meta">${typeSelect(e)}<span>Date</span>${date1('Date')}${usedIn(e)}</div></div>`;
+    body=col?'':`<div class="bullets" data-list="${e.id}">${e.bullets.map(b=>tileHTML(e,b)).join('')}</div><button class="btn ghost sm add-bullet" data-act="addBullet" data-id="${e.id}">${I.plus}Add a detail line (optional)</button>`;
+  }else{
+    head=`<div class="exp-title">${inp('role',edu?'Degree, e.g. Bachelor of Arts in Economics':'Role or title','role')}
+      <div class="sub">${inp('org',edu?'School':'Organization')}${inp('location','Location')}</div>
+      ${edu?`<div class="sub" style="margin-top:2px">${inp('honors','Latin honors, e.g. magna cum laude','','style="font-style:italic"')}${inp('gpa','GPA (optional)')}</div>`:''}
+      <div class="exp-meta">${typeSelect(e)}
+        <input type="month" data-in="exp" data-id="${e.id}" data-k="start" value="${esc(e.start)}" aria-label="Start date"><span>to</span>
+        ${e.current?`<span class="chip good">Present</span>`:`<input type="month" data-in="exp" data-id="${e.id}" data-k="end" value="${esc(e.end)}" aria-label="End date">`}
+        <label><input type="checkbox" data-ch="expCurrent" data-id="${e.id}" ${e.current?'checked':''}> ${edu?'In progress':'Current'}</label>
+        <span class="muted">${plural(e.bullets.length,'block')},</span>${usedIn(e)}</div></div>`;
+    body=col?'':`<div class="bullets" data-list="${e.id}">${e.bullets.map(b=>tileHTML(e,b)).join('')}</div><button class="btn ghost sm add-bullet" data-act="addBullet" data-id="${e.id}">${I.plus}${edu?'Add coursework, thesis or activities':'Add a bullet block'}</button>`;
+  }
   return `<article class="exp ${ui.fresh===e.id?'fresh':''}" style="--tc:var(--t-${e.type})" data-exp="${e.id}">
     <div class="spine"><span>${TYPES[e.type].label}</span></div>
-    <div class="exp-body">
-      <div class="exp-head">
-        <div class="exp-title">
-          <input class="q role" data-in="exp" data-id="${e.id}" data-k="role" value="${esc(e.role)}" placeholder="${edu?'Degree or program':'Role or title'}" aria-label="${edu?'Degree':'Role'}">
-          <div class="sub">
-            <input class="q" data-in="exp" data-id="${e.id}" data-k="org" value="${esc(e.org)}" placeholder="${edu?'School':'Organization'}" aria-label="Organization">
-            <input class="q" data-in="exp" data-id="${e.id}" data-k="location" value="${esc(e.location)}" placeholder="Location" aria-label="Location">
-          </div>
-          <div class="exp-meta">
-            <select data-ch="expType" data-id="${e.id}" aria-label="Type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${e.type===k?'selected':''}>${v.label}</option>`).join('')}</select>
-            <input type="month" data-in="exp" data-id="${e.id}" data-k="start" value="${esc(e.start)}" aria-label="Start date">
-            <span>to</span>
-            ${e.current?`<span class="chip good">Present</span>`:`<input type="month" data-in="exp" data-id="${e.id}" data-k="end" value="${esc(e.end)}" aria-label="End date">`}
-            <label><input type="checkbox" data-ch="expCurrent" data-id="${e.id}" ${e.current?'checked':''}> Current</label>
-            <span class="muted">${plural(e.bullets.length,'block')}, used in ${plural(S.resumes.filter(r=>r.picks[e.id]).length,'resume')}</span>
-          </div>
-        </div>
-        <div class="exp-actions">
-          <button class="icon-btn" data-act="toggleExp" data-id="${e.id}" aria-label="${col?'Expand':'Collapse'}" aria-expanded="${!col}">${col?I.chev:I.chevUp}</button>
-          <button class="icon-btn" data-act="expMove" data-id="${e.id}" data-d="-1" aria-label="Move up" title="Move up">${I.up}</button>
-          <button class="icon-btn" data-act="expMove" data-id="${e.id}" data-d="1" aria-label="Move down" title="Move down">${I.down}</button>
-          <button class="icon-btn" data-act="dupExp" data-id="${e.id}" aria-label="Duplicate" title="Duplicate">${I.copy}</button>
-          <button class="icon-btn danger" data-act="delExp" data-id="${e.id}" aria-label="Delete" title="Delete">${I.trash}</button>
-        </div>
-      </div>
-      ${col?'':`<div class="bullets" data-list="${e.id}">${e.bullets.map(b=>tileHTML(e,b)).join('')}</div>
-      <button class="btn ghost sm add-bullet" data-act="addBullet" data-id="${e.id}">${I.plus}Add a bullet block</button>`}
-    </div>
-  </article>`;
+    <div class="exp-body"><div class="exp-head">${head}${expActions(e,col)}</div>${body}</div></article>`;
 }
 function coachHTML(text){
   const c=coach(text);
@@ -1106,7 +1343,7 @@ function tileHTML(e,b){
     <div class="grip" draggable="true" title="Drag to reorder" aria-hidden="true"><i></i></div>
     <textarea class="auto" rows="1" data-in="bullet" data-eid="${e.id}" data-bid="${b.id}" placeholder="What you did, and what changed because of it" aria-label="Bullet">${esc(b.text)}</textarea>
     <div class="tile-foot">
-      <span class="coach" style="display:contents">${coachHTML(b.text)}</span>
+      ${formOf(e)==='entry'&&e.type!=='education'?`<span class="coach" style="display:contents">${coachHTML(b.text)}</span>`:'<span style="flex:1"></span>'}
       <span class="chips">${b.tags.map(id=>skillById(id)).filter(Boolean).map(s=>`<span class="chip">${esc(s.name)}<button data-act="untag" data-eid="${e.id}" data-bid="${b.id}" data-id="${s.id}" aria-label="Remove ${esc(s.name)}">×</button></span>`).join('')}</span>
       ${tagOpts.length?`<select class="tag-add" data-ch="tagAdd" data-eid="${e.id}" data-bid="${b.id}" aria-label="Tag a skill"><option value="">+ skill</option>${tagOpts.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select>`:''}
       <button class="icon-btn" data-act="moveBullet" data-eid="${e.id}" data-bid="${b.id}" data-d="-1" aria-label="Move up" style="width:26px;height:26px">${I.up}</button>
@@ -1157,7 +1394,7 @@ function libProfile(){
 function viewBuilder(){
   const r=curResume();
   if(!r)return `<div class="empty"><p>No resume versions yet.</p><button class="btn primary" data-act="newResume">Create one</button></div>`;
-  return `<div class="view-head"><div><h1>Resume builder</h1><p class="lede">Drag entries between sections, make your own sections, and switch bullets on and off. Nothing you remove is lost from your library.</p></div></div>
+  return `<div class="view-head"><div><h1>Resume & CV builder</h1><p class="lede">Drag entries between sections, make your own sections, and switch bullets on and off. Nothing you remove is lost from your library.</p></div></div>
   <div class="b-top">
     <select data-ch="resumeSel" aria-label="Resume version">${S.resumes.map(x=>`<option value="${x.id}" ${x.id===r.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
     <input data-in="resume" data-k="name" value="${esc(r.name)}" aria-label="Version name" style="max-width:220px">
@@ -1182,14 +1419,12 @@ const GRIP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><cir
 const KIND_LABEL={summary:'Summary',skills:'Skills list',certs:'Certifications',entries:''};
 function builderBlocks(r){
   const hl=ui.hlSkill;
-  let h=`<div class="panel hl-box"><span class="small" style="font-weight:600;color:var(--ink-2)">Highlight blocks by skill</span>
-    <div class="chips">${S.skills.map(s=>`<button class="chip-btn ${hl===s.id?'on':''}" data-act="hlSkill" data-id="${s.id}" aria-pressed="${hl===s.id}">${esc(s.name)}</button>`).join('')||'<span class="small muted">Add skills in the library to use this.</span>'}</div>
-    ${hl?`<button class="btn sm" data-act="addTagged" style="margin-top:10px">${I.plus}Add every block tagged ${esc(skillById(hl)?.name)}</button>`:''}</div>`;
+  let h='';
   h+=r.sections.map((sec,i)=>sectionCard(r,sec,i)).join('');
   h+=`<button class="btn" data-act="addSection" style="width:100%;margin:2px 0 12px">${I.plus}Add a section</button>`;
   const unplaced=S.experiences.filter(e=>!r.picks[e.id]);
   if(unplaced.length)h+=`<div class="panel tray"><h3>Not on this resume</h3><p class="small muted" style="margin:2px 0 8px">Drag one into a section above, or pick a section for it.</p>${unplaced.map(e=>`<div class="bentry" style="--tc:var(--t-${e.type})" data-entry="${e.id}" data-sec="">
-      <div class="bentry-head"><span class="drag-handle" draggable="true" data-drag-entry="${e.id}" data-from="" title="Drag into a section" aria-hidden="true">${GRIP}</span><div class="txt"><b>${esc(e.role||'Untitled')}</b><small>${esc(e.org)}${e.org?', ':''}${esc(dateRange(e))}</small></div></div>
+      <div class="bentry-head"><span class="drag-handle" draggable="true" data-drag-entry="${e.id}" data-from="" title="Drag into a section" aria-hidden="true">${GRIP}</span><div class="txt"><b>${esc(entryLabel(e))}</b><small>${esc(entrySub(e))}</small></div></div>
       <div class="bentry-foot"><select data-ch="moveEntry" data-id="${e.id}" aria-label="Add to section"><option value="">Add to…</option>${r.sections.filter(s=>s.kind==='entries').map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select></div></div>`).join('')}</div>`;
   return h;
 }
@@ -1204,7 +1439,7 @@ function sectionCard(r,sec,i){
   }else{
     const others=S.experiences.filter(e=>!sec.items.includes(e.id));
     body=(sec.items.length?sec.items.map(id=>expById(id)).filter(Boolean).map(e=>entryCard(r,sec,e,hl)).join(''):`<div class="drop-zone">Drag entries here</div>`)+
-      `<div class="add-entry">${others.length?`<select data-ch="addEntry" data-sec="${sec.id}" aria-label="Add an entry to ${esc(sec.title)}"><option value="">+ Add an entry…</option>${Object.entries(TYPES).map(([t,v])=>{const xs=others.filter(e=>e.type===t);return xs.length?`<optgroup label="${v.label}">${xs.map(e=>{const from=entrySec(r,e.id);return `<option value="${e.id}">${esc(e.role||'Untitled')}${e.org?', '+esc(e.org):''}${from?` (from ${esc(from.title)})`:''}</option>`}).join('')}</optgroup>`:''}).join('')}</select>`:''}${sec.items.length>1?`<button class="btn ghost sm" data-act="secSortDate" data-sec="${sec.id}" title="Newest first">Sort by date</button>`:''}</div>`;
+      `<div class="add-entry">${others.length?`<select data-ch="addEntry" data-sec="${sec.id}" aria-label="Add an entry to ${esc(sec.title)}"><option value="">+ Add an entry…</option>${Object.entries(TYPES).map(([t,v])=>{const xs=others.filter(e=>e.type===t);return xs.length?`<optgroup label="${v.label}">${xs.map(e=>{const from=entrySec(r,e.id);return `<option value="${e.id}">${esc(entryLabel(e))}${formOf(e)!=='cite'&&e.org?', '+esc(e.org):''}${from?` (from ${esc(from.title)})`:''}</option>`}).join('')}</optgroup>`:''}).join('')}</select>`:''}${sec.items.length>1?`<button class="btn ghost sm" data-act="secSortDate" data-sec="${sec.id}" title="Newest first">Sort by date</button>`:''}</div>`;
   }
   return `<div class="bsec ${sec.on?'':'off'}" data-secid="${sec.id}">
     <div class="bsec-head">
@@ -1225,7 +1460,7 @@ function entryCard(r,sec,e,hl){
   const moveTo=r.sections.filter(s=>s.kind==='entries'&&s.id!==sec.id);
   return `<div class="bentry" style="--tc:var(--t-${e.type})" data-entry="${e.id}" data-sec="${sec.id}">
     <div class="bentry-head"><span class="drag-handle" draggable="true" data-drag-entry="${e.id}" data-from="${sec.id}" title="Drag to move" aria-hidden="true">${GRIP}</span>
-      <div class="txt"><b>${esc(e.role||'Untitled')}</b><small>${esc(e.org)}${e.org?', ':''}${esc(dateRange(e))}, ${on.length}/${e.bullets.length} bullets</small></div>
+      <div class="txt"><b>${esc(entryLabel(e))}</b><small>${esc([entrySub(e),e.bullets.length?`${on.length}/${e.bullets.length} bullets`:''].filter(Boolean).join(', '))}</small></div>
       <button class="icon-btn" data-act="entryMove" data-sec="${sec.id}" data-id="${e.id}" data-d="-1" ${idx===0?'disabled':''} aria-label="Move up">${I.up}</button>
       <button class="icon-btn" data-act="entryMove" data-sec="${sec.id}" data-id="${e.id}" data-d="1" ${idx===sec.items.length-1?'disabled':''} aria-label="Move down">${I.down}</button>
       <button class="icon-btn danger" data-act="removeEntry" data-id="${e.id}" aria-label="Take off this resume">${I.x}</button></div>
@@ -1285,14 +1520,17 @@ function renderPaper(){
 function scalePaper(){
   const wrap=$('#paperWrap'),paper=$('#paper');if(!wrap||!paper)return;
   $$('.pbreak',paper).forEach(x=>x.remove());
-  const s=Math.min(1,wrap.clientWidth/816);
-  paper.style.transform=`scale(${s})`;
-  const h=paper.scrollHeight;
-  const pages=Math.max(1,Math.ceil((h-4)/1056));
-  for(let p=1;p<pages;p++){const d=document.createElement('div');d.className='pbreak';d.style.top=(1056*p)+'px';d.innerHTML=`<span>Page ${p+1}</span>`;paper.appendChild(d)}
-  wrap.style.height=(Math.max(h,1056)*s)+'px';
-  const info=$('#pageInfo');
-  if(info)info.innerHTML=pages===1?`<span class="chip good">Fits on one page</span>`:`<span class="chip warn">Runs to ${pages} pages</span> <span class="muted">Turn off a few blocks or try Tight spacing.</span>`;
+  const r=curResume(),sc=Math.min(1,wrap.clientWidth/816);
+  paper.style.transform=`scale(${sc})`;
+  const h=paper.scrollHeight,rs=$('.rs',paper);
+  const pad=r.template==='split'?0:r.st.pad,usable=1056-2*pad;
+  const content=(rs?rs.scrollHeight:h)-2*pad;
+  const pages=Math.max(1,Math.ceil((content-2)/usable));
+  for(let p=1;p<pages;p++){const d=document.createElement('div');d.className='pbreak';d.style.top=(pad+usable*p)+'px';d.innerHTML=`<span>Page ${p+1}</span>`;paper.appendChild(d)}
+  wrap.style.height=(Math.max(h,1056)*sc)+'px';
+  const info=$('#pageInfo');if(!info)return;
+  if(r.doc==='cv')info.innerHTML=`<span class="chip plain">Academic CV, ${plural(pages,'page')}</span>`;
+  else info.innerHTML=pages===1?`<span class="chip good">Fits on one page</span>`:`<span class="chip warn">Runs to ${pages} pages</span> <span class="muted">Turn off a few blocks or use Tight spacing.</span>`;
 }
 
 /* ================= JOBS ================= */
@@ -1307,7 +1545,7 @@ function viewJobs(){
     if(j.followUp&&j.status!=='closed'){const d=diffDays(t,j.followUp);chips.push(`<span class="chip ${d<0?'bad':d===0?'warn':'plain'}">${d<0?'Follow-up overdue':d===0?'Follow up today':'Follow up '+fmtDay(j.followUp)}</span>`)}
     else if(j.status==='applied'&&j.applied&&diffDays(j.applied,t)>=7)chips.push(`<span class="chip warn">${diffDays(j.applied,t)}d, no reply</span>`);
     if(j.applied&&j.status==='applied'&&diffDays(j.applied,t)<7)chips.push(`<span class="chip plain">Applied ${diffDays(j.applied,t)===0?'today':diffDays(j.applied,t)+'d ago'}</span>`);
-    if(j.salary)chips.push(`<span class="chip plain">${esc(j.salary)}</span>`);
+    if(payLabel(j))chips.push(`<span class="chip plain">${esc(payLabel(j))}</span>`);
     return `<div class="jcard" role="button" tabindex="0" draggable="true" data-job="${j.id}" data-act="openJob" data-id="${j.id}" style="--sc:${st.c}"><b>${esc(j.company||'Untitled')}</b><span class="role">${esc(j.role)}${j.location?`<br><span class="muted">${esc(j.location)}</span>`:''}</span>${chips.length?`<span class="chips">${chips.join('')}</span>`:''}</div>`;
   };
   const nOff=comparing().length;
@@ -1325,7 +1563,13 @@ function openJob(id){
   openModal(`<div class="modal-head"><h2 style="flex:1">${esc(j.company||'New application')}</h2><button class="icon-btn" data-act="closeModal" aria-label="Close">${I.x}</button></div>
   <div class="stack">
     <div class="grid2">${f('company','Company')}${f('role','Role')}</div>
-    <div class="grid2">${f('location','Location')}${f('salary','Pay range','text','$60–70K')}</div>
+    ${f('location','Location')}
+    <div class="field" data-job-modal="${j.id}"><span>Pay</span><div class="pay-row">
+      <div class="paytype" role="group" aria-label="Pay type" style="margin:0 0 6px"><button class="${j.offer.payType!=='hourly'?'on':''}" data-act="payType" data-id="${j.id}" data-v="salary">Salary</button><button class="${j.offer.payType==='hourly'?'on':''}" data-act="payType" data-id="${j.id}" data-v="hourly">Hourly</button></div>
+      ${j.offer.payType==='hourly'?`<label class="field"><span>Per hour</span><div class="money-in"><input inputmode="decimal" data-in="offer" data-id="${j.id}" data-k="hourly" value="${j.offer.hourly||''}" placeholder="0"></div></label><label class="field"><span>Hours / week</span><input inputmode="decimal" data-in="offer" data-id="${j.id}" data-k="hours" value="${esc(j.offer.hours)}"></label>`
+      :`<label class="field"><span>Salary</span><div class="money-in"><input inputmode="numeric" data-in="offer" data-id="${j.id}" data-k="base" value="${fmtMoneyIn(j.offer.base)}" placeholder="0"></div></label>`}
+      ${f('salary','Posted range (optional)','text','$60–70K')}
+    </div><small class="muted" style="font-size:12.5px">This is the same pay used in Compare offers, so you only enter it once.</small></div>
     <label class="field"><span>Stage</span><select data-ch="jobStatus" data-id="${j.id}">${STAGES.map(s=>`<option value="${s.k}" ${j.status===s.k?'selected':''}>${s.l}</option>`).join('')}</select></label>
     <div class="grid3">${f('applied','Applied','date')}${f('followUp','Follow up','date')}${f('interview','Interview','date')}</div>
     <div class="row"><button class="btn sm" data-act="followIn" data-id="${j.id}" data-v="3">Follow up in 3 days</button><button class="btn sm" data-act="followIn" data-id="${j.id}" data-v="7">In a week</button>${j.url?`<a class="btn sm" href="${esc(/^https?:/.test(j.url)?j.url:'https://'+j.url)}" target="_blank" rel="noopener">${I.ext}Open posting</a>`:''}</div>
@@ -1369,6 +1613,7 @@ function offerScores(){
   return out;
 }
 const fmtMoneyIn=v=>v?Number(v).toLocaleString():'';
+const payLabel=j=>{const o=j.offer||{};if(o.payType==='hourly'&&num(o.hourly))return `$${num(o.hourly).toFixed(2).replace(/\.00$/,'')}/hr`;if(num(o.base))return money(o.base);return j.salary||''};
 function annualNote(o){return o.payType==='hourly'?`≈ ${money(annualBase(o))} a year`:(annualBase(o)?`≈ $${perHour(o).toFixed(2)} an hour`:'')}
 function offersPanel(){
   const js=comparing();const sc=offerScores();
@@ -1392,7 +1637,10 @@ function offersPanel(){
       <p class="small muted" style="margin:14px 0 0">0 ignores a factor. 5 makes it count most. Scores compare the offers to each other.</p>
       ${others.length?`<label class="field" style="margin-top:16px"><span>Add an application to compare</span><select data-ch="addCompare"><option value="">Choose…</option>${others.map(j=>`<option value="${j.id}">${esc(j.company)}, ${esc(j.role)}</option>`).join('')}</select></label><p class="small muted" style="margin:6px 0 0">Useful for comparing an expected offer while you're still interviewing.</p>`:''}
     </section>
-    ${js.length?`<div class="cmp-wrap"><table class="cmp">
+    ${js.length&&ui.narrow?`<div class="ocards">${js.map(j=>`<div class="ocard"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1;min-width:0"><button class="q company" data-act="openJob" data-id="${j.id}" style="border:0;background:none;padding:0;cursor:pointer;text-align:left;color:var(--ink)">${esc(j.company||'Untitled')}</button><div class="small muted">${esc(j.role)}</div></div><button class="icon-btn" data-act="uncompare" data-id="${j.id}" aria-label="Remove from comparison">${I.x}</button></div>
+      <div class="oscore"><div class="row"><b data-score="${j.id}">${sc[j.id]}</b><span data-lead="${j.id}">${best===j.id?'<span class="lead-tag">Leading</span>':''}</span></div><div class="meter"><i data-bar="${j.id}" style="width:${sc[j.id]}%"></i></div></div>
+      ${OROWS.map(row=>`<div class="orow"><span>${row.l}</span>${cell(j,row).replace(/^<td>/,'').replace(/<\/td>$/,'')}</div>`).join('')}</div>`).join('')}</div>`
+    :js.length?`<div class="cmp-wrap"><table class="cmp">
       <thead><tr><td></td>${js.map(j=>`<th scope="col"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1;min-width:0"><button class="q company" data-act="openJob" data-id="${j.id}" style="border:0;background:none;padding:0;cursor:pointer;text-align:left;color:var(--ink)">${esc(j.company||'Untitled')}</button><div class="small muted">${esc(j.role)}${j.status!=='offer'?` (${STAGES.find(s=>s.k===j.status).l.toLowerCase()})`:''}</div></div><button class="icon-btn" data-act="uncompare" data-id="${j.id}" aria-label="Remove from comparison" title="Remove from comparison">${I.x}</button></div></th>`).join('')}</tr></thead>
       <tbody>
         <tr><th scope="row">Weighted score</th>${js.map(j=>`<td><div class="oscore"><div class="row"><b data-score="${j.id}">${sc[j.id]}</b><span data-lead="${j.id}">${best===j.id?'<span class="lead-tag">Leading</span>':''}</span></div><div class="meter"><i data-bar="${j.id}" style="width:${sc[j.id]}%"></i></div></div></td>`).join('')}</tr>
@@ -1485,6 +1733,7 @@ function ivStories(){
 /* ================= SETTINGS ================= */
 function viewSettings(){
   return `<div class="view-head"><div><h1>Settings</h1><p class="lede">Your name, how new resumes look, and your data. Everything is saved in this browser on this device, so download a backup now and then.</p></div></div>
+  <section class="panel" id="cloudPanel" style="max-width:900px;margin-bottom:16px">${cloudPanelHTML()}</section>
   ${safetyPanel()}
   <div class="grid2" style="max-width:900px;align-items:start">
     <section class="panel"><h2 style="margin-bottom:8px">You</h2><label class="field"><span>Name shown in greetings and on your resumes</span><input data-in="profile" data-k="name" value="${esc(S.profile.name)}" placeholder="Your full name" autocomplete="name"></label></section>
@@ -1500,6 +1749,30 @@ function viewSettings(){
   </div>`;
 }
 
+function cloudPanelHTML(){
+  if(!cloud.enabled){
+    const miss=cfgMissing();
+    const why=window.__cfgErr?`<p class="small" style="color:var(--danger);margin:10px 0 0"><b>config.js has a typo:</b> ${esc(window.__cfgErr)}. Open config.js on GitHub and compare it with the example in step 6 of the setup guide. A missing quote mark or comma is the usual cause.</p>`
+      :FBCFG&&miss.length<4?`<p class="small" style="color:var(--danger);margin:10px 0 0">config.js is missing: ${miss.join(', ')}. Copy these again from Firebase (step 6 of the setup guide).</p>`:'';
+    return `<div class="panel-head" style="margin:0"><div><h2>Account</h2><p class="small muted" style="margin:4px 0 0">Accounts and cloud sync aren’t switched on for this site yet. If you run the site, follow “Turn on accounts with Firebase” in the README. It’s free and takes about 20 minutes.</p>${why}</div></div>`;
+  }
+  if(cloud.state==='loading')return `<h2>Account</h2><p class="muted" style="margin:6px 0 0">Connecting…</p>`;
+  if(!cloud.user){
+    const up=ui.authTab==='up';
+    return `<div class="panel-head"><div><h2>Sign in</h2><p class="small muted" style="margin:4px 0 0">Your blocks, resumes, applications and prep are saved to your account, so they’re on every device you sign in to and safe if this browser is cleared.</p></div></div>
+      <button class="btn primary" data-act="cloudGoogle" style="padding:11px 18px">Continue with Google</button>
+      <details class="fine" style="margin-top:14px" ${ui.emailOpen?'open':''}><summary>Or use an email and password</summary>
+        <div class="tabs auth-tabs" style="margin-top:8px"><button class="${up?'':'on'}" data-act="authTab" data-k="in">Sign in</button><button class="${up?'on':''}" data-act="authTab" data-k="up">Create account</button></div>
+        <div class="grid2" style="max-width:640px"><label class="field"><span>Email</span><input type="email" id="authEmail" autocomplete="email"></label><label class="field"><span>Password${up?' (8+ characters)':''}</span><input type="password" id="authPw" autocomplete="${up?'new-password':'current-password'}"></label></div>
+        <div class="row" style="margin-top:12px"><button class="btn" data-act="${up?'cloudSignUp':'cloudSignIn'}">${up?'Create account':'Sign in'}</button>${up?'':`<button class="btn ghost sm" data-act="cloudForgot">Forgot password?</button>`}</div>
+      </details>
+      ${ui.cloudMsg?`<p class="small" style="margin:12px 0 0;color:var(--ink-2)">${esc(ui.cloudMsg)}</p>`:''}
+      ${cloud.err?`<p class="small" style="color:var(--danger);margin:12px 0 0">${esc(cloud.err)}</p>`:''}`;
+  }
+  const l=cloudLabel();const ago=cloud.lastSync?Math.round((Date.now()-cloud.lastSync)/60000):null;
+  return `<div class="panel-head"><div><h2>Account</h2><p class="small muted" style="margin:4px 0 0">Signed in as <b>${esc(cloud.user.email||cloud.user.displayName||'you')}</b></p></div><div class="row"><button class="btn sm" data-act="cloudSyncNow">Sync now</button><button class="btn sm" data-act="cloudSignOut">Sign out</button></div></div>
+    <div class="list safety"><div class="list-item"><i class="${l[0]==='ok'?'ok-dot':'no-dot'}"></i><div class="grow"><b>${esc(l[1])}</b><small>${cloud.state==='synced'&&ago!==null?`Last synced ${ago<1?'just now':ago+' min ago'}. `:''}Changes upload a couple of seconds after you stop typing. Changes from your other devices load when you come back to this tab.</small>${cloud.err&&cloud.state!=='synced'?`<small style="display:block;color:var(--danger);margin-top:4px">${esc(cloud.err)}</small>`:''}</div>${cloud.state==='conflict'?`<button class="btn sm primary" data-act="cloudResolve">Choose</button>`:''}</div></div>`;
+}
 function safetyPanel(){
   const lb=lastBackupDate();const days=lb?diffDays(lb,today()):null;
   const hist=getHistory().slice().reverse();
@@ -1521,13 +1794,16 @@ function safetyPanel(){
 function alertsHTML(){
   const a=[];
   if(!saveOK)a.push(`<div class="banner bad"><p><b>Your last change wasn’t saved.</b> This browser is refusing to store data (private browsing or a full disk can cause this). Download a backup now so nothing is lost.</p><button class="btn sm" data-act="exportData">Download backup</button></div>`);
+  if(cloud.state==='conflict')a.push(`<div class="banner bad"><p>Your account and this browser have different versions. Choose which one to keep.</p><button class="btn sm" data-act="cloudResolve">Choose</button></div>`);
+  if(cloud.enabled&&cloud.state==='signed-out'&&cur==='home'&&!S.meta.sample&&S.experiences.length)a.push(`<div class="banner info"><p>Sign in to save your work to your account and use it on any device.</p><a class="btn sm" href="#settings">Sign in</a></div>`);
   if(fileSync.handle&&!fileSync.ok)a.push(`<div class="banner info"><p>Your automatic backup file is paused until you reconnect it.</p><button class="btn sm" data-act="reconnectFile">Reconnect</button></div>`);
-  if(cur==='home'&&!S.meta.sample&&S.experiences.length&&!(fileSync.handle&&fileSync.ok)){
+  if(cur==='home'&&!S.meta.sample&&S.experiences.length&&!(fileSync.handle&&fileSync.ok)&&!(cloud.user&&cloud.state==='synced')){
     const lb=lastBackupDate();const d=lb?diffDays(lb,today()):null;
     if(d===null||d>=7)a.push(`<div class="banner"><p>${d===null?'You haven’t backed up yet.':`It’s been ${d} days since your last backup.`} Your work lives in this browser, so keep a copy somewhere safe.</p><div class="row"><button class="btn sm" data-act="exportData">Download backup</button>${fileSync.supported?`<button class="btn sm" data-act="linkFile">Back up automatically</button>`:''}</div></div>`);
   }
   return a.length?`<div class="alerts">${a.join('')}</div>`:'';
 }
+function renderCloudBadge(){const el=$('#acct');if(!el)return;const l=cloudLabel();el.hidden=!l;if(l){el.className='acct '+l[0];el.innerHTML=`<i></i><a href="#settings" style="color:inherit;text-decoration:none">${esc(l[1])}</a>`}}
 function renderAlerts(){const el=$('#alerts');if(el)el.innerHTML=alertsHTML()}
 
 /* ================= render / routing ================= */
@@ -1535,10 +1811,12 @@ const VIEWS={home:[viewHome,'Home',I.home],library:[viewLibrary,'Blocks',I.libra
 let cur='home';
 function render(){
   const v=$('#view');
+  ui.narrow=window.innerWidth<820;
   v.classList.toggle('wide',cur==='builder'||cur==='jobs');
   v.innerHTML=`<div id="alerts">${alertsHTML()}</div>`+VIEWS[cur][0]();
   $('#nav').innerHTML=Object.entries(VIEWS).map(([k,[,l,ic]])=>`<a href="#${k}" class="${k===cur?'on':''}" ${k===cur?'aria-current="page"':''}>${ic}<span>${l}</span></a>`).join('');
   $$('textarea.auto',v).forEach(autosize);
+  renderCloudBadge();
   if(cur==='builder'){renderMatch();renderPaper();if(document.fonts)document.fonts.ready.then(scalePaper)}
   if(cur==='interview'&&ui.ivTab==='practice')drawTimer();
 }
@@ -1602,9 +1880,9 @@ const ACT={
   libFilter(el){ui.libFilter=el.dataset.k;render()},
   addExp(){
     const type=$('#newExpType')?.value||(ui.libFilter!=='all'?ui.libFilter:'work');
-    const e={id:uid(),type,role:'',org:'',location:'',start:'',end:'',current:false,bullets:[{id:uid(),text:'',tags:[]}]};
+    const e={id:uid(),type,role:'',org:'',location:'',start:'',end:'',current:false,honors:'',gpa:'',amount:'',citation:'',bullets:TYPES[type].form==='entry'?[{id:uid(),text:'',tags:[]}]:[]};
     S.experiences.unshift(e);if(ui.libFilter!=='all'&&ui.libFilter!==type)ui.libFilter=type;
-    ui.libTab='experience';ui.libQuery='';ui.fresh=e.id;save();render();ui.fresh=null;focusAfter(`[data-exp="${e.id}"] input.role`);
+    ui.libTab='experience';ui.libQuery='';ui.fresh=e.id;save();render();ui.fresh=null;focusAfter(`[data-exp="${e.id}"] ${TYPES[type].form==='cite'?'textarea':'input.role'}`);
   },
   toggleExp(el){const id=el.dataset.id;ui.collapsed.has(id)?ui.collapsed.delete(id):ui.collapsed.add(id);render()},
   dupExp(el){const e=expById(el.dataset.id);const c=JSON.parse(JSON.stringify(e));c.id=uid();c.bullets.forEach(b=>b.id=uid());c.role=(c.role||'')+' (copy)';S.experiences.splice(S.experiences.indexOf(e)+1,0,c);save();render();toast('Experience duplicated')},
@@ -1624,13 +1902,21 @@ const ACT={
   delCert(el){S.certs=S.certs.filter(c=>c.id!==el.dataset.id);S.resumes.forEach(r=>r.certIds=r.certIds.filter(x=>x!==el.dataset.id));save();render()},
   /* builder */
   openResume(el){ui.rid=el.dataset.id;go('builder')},
-  newResumeGo(){const r=newResume('Untitled version');S.resumes.push(r);ui.rid=r.id;save();go('builder');toast('New version created')},
-  newResume(){const r=newResume('Untitled version');S.resumes.push(r);ui.rid=r.id;save();render();toast('New version created. Pick its blocks on the left.')},
+  newResumeGo(){go('builder');setTimeout(()=>ACT.newResume(),60)},
+  newResume(){openModal(`<div class="modal-head"><h2 style="flex:1">New version</h2><button class="icon-btn" data-act="closeModal" aria-label="Close">${I.x}</button></div>
+    <div class="doc-pick"><button data-act="createDoc" data-v="resume"><b>Resume</b><small>One or two pages, tailored to a kind of role. Starts empty so you pick what fits.</small></button><button data-act="createDoc" data-v="cv"><b>Academic CV</b><small>Complete record for faculty, research and grad school applications. Starts with everything in your library.</small></button></div>`,null,true)},
+  createDoc(el){
+    const doc=el.dataset.v,r=newResume(doc==='cv'?'Academic CV':'Untitled version',doc);
+    if(doc==='cv'){r.summaryId=null;S.experiences.forEach(e=>placeEntry(r,e.id,homeSectionFor(r,e).id));r.skillIds=S.skills.map(s=>s.id);r.certIds=S.certs.map(c=>c.id)}
+    S.resumes.push(r);ui.rid=r.id;save();closeModal();go('builder');toast(doc==='cv'?'CV created from your whole library':'New version created. Add entries to its sections.');
+  },
   dupResume(){const r=JSON.parse(JSON.stringify(curResume()));r.id=uid();r.name+=' (copy)';S.resumes.push(r);ui.rid=r.id;save();render();toast('Version duplicated')},
   delResume(){const r=curResume();confirmBox(`Delete the “${esc(r.name)}” version? Your blocks stay in the library.`,()=>{S.resumes=S.resumes.filter(x=>x!==r);S.jobs.forEach(j=>{if(j.resumeId===r.id)j.resumeId=''});ui.rid=S.resumes[0]?.id;save();render()})},
   async copyText(){const ok=await copy(resumeText(curResume()));toast(ok?'Plain text copied':'Copy failed. Select the text manually.')},
   print(){
-    const r=curResume();$('#print-root').innerHTML=`<div class="paper">${resumeHTML(r)}</div>`;
+    const r=curResume(),paged=r.template!=='split',m=(r.st.pad/96).toFixed(2);
+    $('#print-root').className=paged?'paged':'';
+    $('#print-root').innerHTML=`<style>@page{size:letter;margin:${paged?m+'in':'0'}}</style><div class="paper">${resumeHTML(r)}</div>`;
     const old=document.title;document.title=`${S.profile.name||'Resume'} - ${r.name}`;
     const done=()=>{document.title=old;window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
     const go=()=>setTimeout(()=>window.print(),80);document.fonts&&document.fonts.ready?document.fonts.ready.then(go):go();
@@ -1712,10 +1998,10 @@ const ACT={
   },
   /* --- jobs & offers --- */
   newJob(el){const j=Object.assign(jobDefaults(),{status:el.dataset.k||'saved'});if(j.status==='applied')j.applied=today();if(j.status==='offer')j.compare=true;S.jobs.push(j);save();if(cur!=='jobs'){location.hash='#jobs'}setTimeout(()=>openJob(j.id),cur==='jobs'?0:30)},
-  toOffer(el){const j=S.jobs.find(x=>x.id===el.dataset.id);if(!j.compare){j.compare=true;if(!j.offer.base&&j.salary){const m=j.salary.match(/[\d,.]+\s*k?/i);if(m){let v=num(m[0]);if(/k/i.test(m[0])||v<1000)v*=1000;j.offer.base=v}}}ui.jobTab='offers';save();modalClose=null;closeModal();go('jobs')},
+  toOffer(el){const j=S.jobs.find(x=>x.id===el.dataset.id);if(!j.compare){j.compare=true;if(!num(j.offer.base)&&!num(j.offer.hourly)&&j.salary){const p=parsePay(j.salary);if(p){if(p.hourly){j.offer.payType='hourly';j.offer.hourly=p.v}else j.offer.base=p.v}}}ui.jobTab='offers';save();modalClose=null;closeModal();go('jobs')},
   jobTab(el){ui.jobTab=el.dataset.k;render()},
   uncompare(el){S.jobs.find(j=>j.id===el.dataset.id).compare=false;save();render()},
-  payType(el){S.jobs.find(j=>j.id===el.dataset.id).offer.payType=el.dataset.v;save();render()},
+  payType(el){const id=el.dataset.id;S.jobs.find(j=>j.id===id).offer.payType=el.dataset.v;save();if($(`#modal [data-job-modal="${id}"]`)){const keep=modalClose;openJob(id)}else render()},
   rateOffer(el){S.jobs.find(j=>j.id===el.dataset.id).offer[el.dataset.k]=+el.dataset.v;save();render()},
   ics(el){
     const j=S.jobs.find(x=>x.id===el.dataset.id),k=el.dataset.k,d=j[k];if(!d)return;
@@ -1745,6 +2031,31 @@ const ACT={
   reconnectFile(){fileSync.reconnect()},
   unlinkFile(){fileSync.unlink();toast('Automatic file backup stopped')},
   restoreHist(){const t=+$('#histSel').value;const h=getHistory().find(x=>x.t===t);if(!h)return;confirmBox('Replace what is here now with this earlier version? Your current version is kept in the list, so you can switch back.',()=>{snapshot(true);S=migrate(JSON.parse(h.d));ui.rid=null;save();render();toast('Earlier version restored')},'Restore')},
+  /* --- account --- */
+  authTab(el){ui.authTab=el.dataset.k;ui.emailOpen=true;ui.cloudMsg='';cloud.err='';$('#cloudPanel').innerHTML=cloudPanelHTML()},
+  welcomeSignIn(){S.meta.welcomed=true;save();modalClose=null;closeModal();go('settings')},
+  async cloudGoogle(){
+    cloud.err='';ui.cloudMsg='';
+    try{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});await cloud.auth.signInWithPopup(p)}
+    catch(e){if(!/popup-closed|cancelled-popup/.test(e&&e.code||'')){cloud.err=friendlyError(e)}}
+    renderCloud();
+  },
+  async cloudSignIn(){const email=$('#authEmail').value.trim(),pw=$('#authPw').value;ui.emailOpen=true;cloud.err='';
+    if(!email||!pw){ui.cloudMsg='Enter your email and password.';$('#cloudPanel').innerHTML=cloudPanelHTML();return}
+    try{await cloud.auth.signInWithEmailAndPassword(email,pw);ui.cloudMsg=''}catch(e){ui.cloudMsg=friendlyError(e)}
+    document.activeElement?.blur();renderCloud()},
+  async cloudSignUp(){const email=$('#authEmail').value.trim(),pw=$('#authPw').value;ui.emailOpen=true;cloud.err='';
+    if(!email||pw.length<8){ui.cloudMsg='Enter your email and a password of at least 8 characters.';$('#cloudPanel').innerHTML=cloudPanelHTML();return}
+    try{await cloud.auth.createUserWithEmailAndPassword(email,pw);ui.cloudMsg=''}catch(e){ui.cloudMsg=friendlyError(e)}
+    document.activeElement?.blur();renderCloud()},
+  async cloudForgot(){const email=$('#authEmail').value.trim();ui.emailOpen=true;if(!email){ui.cloudMsg='Type your email above first.';$('#cloudPanel').innerHTML=cloudPanelHTML();return}
+    try{await cloud.auth.sendPasswordResetEmail(email)}catch(e){}
+    ui.cloudMsg='If that email has an account, a reset link is on its way. Check your spam folder too.';$('#cloudPanel').innerHTML=cloudPanelHTML()},
+  cloudSignOut(){cloud.signOut()},
+  async cloudSyncNow(){await cloud.pull();if(cloud.state!=='conflict'&&cloud.user)await cloud.push();toast(cloud.state==='synced'?'Synced':'Couldn’t sync right now')},
+  cloudResolve(){if(cloud.pending)cloud.conflict(cloud.pending,'edit')},
+  cloudUseRemote(){closeModal();cloud.state='syncing';cloud.apply(cloud.pending,'Using your account’s version')},
+  async cloudUseLocal(){closeModal();cloud.state='syncing';await cloud.push(true);if(cloud.state==='synced')toast('Your account now has this browser’s version')},
   /* data */
   goTo(el){if(el.dataset.k){if(el.dataset.v==='library')ui.libTab=el.dataset.k}if(el.dataset.v==='jobs'&&!S.jobs.length){ACT.newJob({dataset:{}});return}go(el.dataset.v)},
   welcomeBlank(){const n=$('#wName').value.trim();const keep=S.settings;S=migrate(emptyState());S.settings=keep;const qs=freshQs();S.profile.name=n;S.meta={sample:false,welcomed:true};S.questions=qs;ui.rid=null;save();modalClose=null;closeModal();go('home');toast(n?`Welcome, ${n.split(' ')[0]}`:'Welcome')},
@@ -1914,8 +2225,10 @@ function applyTheme(){
 load();applyTheme();
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(p=>p||navigator.storage.persist()).then(p=>{ui.persisted=!!p;if(cur==='settings')render()}).catch(()=>{})}
 fileSync.init();
+cloud.init();
+window.addEventListener('beforeunload',e=>{if(cloud.user&&cloud.meta().dirty){cloud.flush();e.preventDefault();e.returnValue=''}});
 window.addEventListener('hashchange',route);
-let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(cur==='builder')scalePaper()},80)});
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(cur==='builder')scalePaper();if(cur==='jobs'&&ui.jobTab==='offers'&&(window.innerWidth<820)!==ui.narrow)render()},80)});
 route();
 if(!S.meta.welcomed)welcome();
 })();
