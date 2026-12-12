@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='19' width='22' height='8' rx='2' fill='%233346D3'/><rect x='8' y='11' width='18' height='7' rx='2' fill='%23F2B33D'/><rect x='4' y='4' width='14' height='6' rx='2' fill='%23171B2E'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#EDEFF4; --surface:#FFFFFF; --surface-2:#F6F7FA; --sunk:#E4E7EE;
@@ -25,8 +25,8 @@
   --ok:#1F7F5A; --ok-soft:#DDF1E8; --danger:#C2413A; --danger-soft:#F9E1DF;
   --t-work:#3346D3; --t-internship:#0E8585; --t-volunteer:#C94F78; --t-education:#7B4FD1; --t-project:#B87A0B; --t-research:#1F6F8B; --t-teaching:#2F7D3B; --t-leadership:#A2452E; --t-award:#B8860B; --t-grant:#5B6B1E; --t-publication:#4B3F8F; --t-presentation:#8A3E7C;
   --shadow:0 1px 2px rgba(23,27,46,.06),0 6px 20px rgba(23,27,46,.06);
-  --display:Spectral,Georgia,"Times New Roman",serif;
-  --body:Spectral,Georgia,"Times New Roman",serif;
+  --display:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -53,7 +53,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);font-feature-settings:"lnum";-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--cobalt)}
@@ -78,7 +78,7 @@ main{min-width:0;padding:34px 40px 96px}
 .view{max-width:1360px;margin:0 auto}
 .view.wide{max-width:1720px}
 .view-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
-h1{font:700 clamp(30px,3.4vw,46px)/1.06 var(--display);letter-spacing:-.015em;margin:0}
+h1{font:700 clamp(30px,3.4vw,46px)/1.08 var(--display);letter-spacing:-.02em;margin:0}
 h2{font:700 20px/1.2 var(--display);letter-spacing:-.01em;margin:0}
 h3{font:700 15px/1.3 var(--body);margin:0}
 .lede{color:var(--ink-2);margin:10px 0 0;max-width:62ch}
