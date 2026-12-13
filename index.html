@@ -801,6 +801,24 @@ body.share-mode .app{display:none}
 .health.bad{background:var(--danger-soft);color:var(--danger)}
 .health ul{margin:6px 0;padding-left:20px}
 .health details{color:var(--ink-2)}
+
+/* builder sections: header and body each draw their own border, so a stuck header keeps clean rounded corners.
+   ::before is a square backing that hides whatever scrolls behind the corners; ::after draws the tinted, rounded header. */
+.bpanel-body .bsec{border:0;background:transparent;border-radius:0}
+.bpanel-body .bsec-head{--bd:color-mix(in srgb,var(--tc,var(--line)) 28%,var(--line));background:transparent!important;border:1px solid transparent;border-radius:12px 12px 0 0}
+.bpanel-body .bsec-head::before{content:"";position:absolute;inset:-1px;background:var(--surface);z-index:-2}
+.bpanel-body .bsec-head::after{content:"";position:absolute;inset:-1px;z-index:-1;border:1px solid var(--bd);border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--tc,var(--ink-3)) 11%,var(--surface))}
+.bpanel-body .bsec.closed .bsec-head::after{border-radius:12px}
+.bpanel-body .bsec.off .bsec-head::after{background:var(--surface-2)}
+.bpanel-body .bsec-body{border:1px solid color-mix(in srgb,var(--tc,var(--line)) 28%,var(--line));border-top:0;border-radius:0 0 12px 12px;background:var(--surface)}
+.bpanel-body .bsec.off .bsec-body{background:var(--surface-2)}
+/* an open menu sits above every other sticky header */
+.bpanel-body .bsec-head:has(details[open]){z-index:20}
+.bpanel-body .bsec:has(.bsec-body details[open]) .bsec-body{position:relative;z-index:5}
+/* library group headers, same idea */
+.lgroup-head{background:transparent!important}
+.lgroup-head::before{content:"";position:absolute;inset:-6px -8px -4px;background:var(--surface);z-index:-2}
+.lgroup-head::after{content:"";position:absolute;inset:0;border-radius:8px;background:color-mix(in srgb,var(--tc) 10%,var(--surface));z-index:-1}
 #print-root{display:none}
 @media print{
   html,body{background:#fff!important}
