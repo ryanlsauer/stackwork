@@ -150,14 +150,30 @@ Anyone with your site's address can sign in, and each person sees only their own
 | The Firestore database hasn't been created yet | Do step 4. |
 | Your browser blocked the Google sign-in window | Allow pop-ups for your site in the browser's address bar, then click Continue with Google again. |
 
+## Sharing a resume for feedback
+In the builder, click **Share** to get a private link to one version. Anyone with the link can read it and comment on any line, without an account. Their comments show up under **Share** in the builder, where you can jump to each line and mark comments resolved.
+
+Sharing needs accounts (the Firebase section above), plus updated security rules. **If you set up Firebase before sharing existed, update your rules once:**
+1. In Firebase, open **Firestore**, then the **Rules** tab.
+2. Select everything in the editor and delete it.
+3. Open `firestore.rules` from this repository, copy all of it, paste it in, and click **Publish**.
+
+If Stackwork says "Firebase refused" when you share, the rules haven't been updated yet.
+
+## Keyboard shortcuts
+Press **?** anywhere to see them all. The most useful: **Ctrl K** (or **⌘K** on a Mac) searches everything, **/** searches the current page, **N** adds something new on the current page, and **[** collapses the sidebar.
+
+## Health check
+**Settings → Help and health check → Run health check** tests formatting, citations, tax estimates and more. It also runs by itself the first time a new version loads. If something fails, a banner says so. Your data is never touched by it.
+
 ## Saving your resume as a PDF
 In the Builder, click **Save as PDF**. In the print dialog:
 - Set **Destination** to **Save as PDF**.
 - Turn **Headers and footers** off.
-- Set **Margins** to **None** or **Default**. The resume has its own margins built in.
+- Leave **Margins** on **Default**. Stackwork sets the page margins itself.
 - Turn on **Background graphics** if you use the Sidebar layout.
 
-Chrome and Edge give the most accurate results. The resume typefaces were chosen because they embed cleanly in PDFs, so files stay small (typically under 100 KB) and their text stays selectable, which applicant tracking systems need. If an employer asks for Word, use **Word file** in the Builder. It opens in Microsoft Word and Google Docs.
+Chrome and Edge give the most accurate results, and they're the only browsers that print the name and page number on CV pages 2 and up. The resume typefaces were chosen because they embed cleanly in PDFs, so files stay small (typically under 100 KB) and their text stays selectable, which applicant tracking systems need. If an employer asks for Word, use **Word file** in the Builder. It opens in Microsoft Word and Google Docs.
 
 ## Your data: read this once
 If you've turned on accounts, your data is also in your account, and the backups below are an extra safety net. Without accounts, Stackwork saves every change in your browser as you type. Browser storage is reliable day to day, but it is **not** a guarantee: it disappears if you clear your browsing data, and Safari deletes it for sites you haven't opened in 7 days (unless you add the site to your Home Screen or Dock). Data is also per browser, per device, so your laptop and phone each keep their own copy.

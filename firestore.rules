@@ -1,11 +1,45 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
     // Each signed-in person can read and write only their own data.
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
       match /chunks/{chunkId} {
         allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // Feedback links. Anyone with the exact link can open one shared copy,
+    // but nobody can list or browse them. Only the owner can change or delete it.
+    match /shares/{shareId} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.auth != null
+                    && request.resource.data.owner == request.auth.uid
+                    && request.resource.data.html is string
+                    && request.resource.data.html.size() < 900000;
+      allow update, delete: if request.auth != null && resource.data.owner == request.auth.uid;
+
+      // Comments: reviewers can add them while the link accepts comments.
+      // Only the owner can resolve or delete them.
+      match /comments/{commentId} {
+        allow read: if get(/databases/$(database)/documents/shares/$(shareId)).data.open == true
+                    || (request.auth != null && get(/databases/$(database)/documents/shares/$(shareId)).data.owner == request.auth.uid);
+        allow create: if get(/databases/$(database)/documents/shares/$(shareId)).data.open == true
+                      && request.resource.data.keys().hasOnly(['author','body','anchor','quote','created','resolved'])
+                      && request.resource.data.body is string
+                      && request.resource.data.body.size() > 0
+                      && request.resource.data.body.size() <= 2000
+                      && request.resource.data.author is string
+                      && request.resource.data.author.size() <= 80
+                      && request.resource.data.quote is string
+                      && request.resource.data.quote.size() <= 300
+                      && request.resource.data.anchor is string
+                      && request.resource.data.anchor.size() <= 80
+                      && request.resource.data.resolved == false;
+        allow update, delete: if request.auth != null
+                              && get(/databases/$(database)/documents/shares/$(shareId)).data.owner == request.auth.uid;
       }
     }
     // Everything else is locked.
