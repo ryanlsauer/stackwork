@@ -23,7 +23,7 @@
   --cobalt:#3346D3; --cobalt-ink:#FFFFFF; --cobalt-soft:#E3E6FB;
   --marigold:#F2B33D; --marigold-soft:#FCEFD2; --marigold-ink:#6B4A06;
   --ok:#1F7F5A; --ok-soft:#DDF1E8; --danger:#C2413A; --danger-soft:#F9E1DF;
-  --t-work:#3346D3; --t-internship:#0E8585; --t-volunteer:#C94F78; --t-education:#7B4FD1; --t-project:#B87A0B; --t-research:#1F6F8B; --t-teaching:#2F7D3B; --t-leadership:#A2452E; --t-award:#B8860B; --t-grant:#5B6B1E; --t-publication:#4B3F8F; --t-presentation:#8A3E7C;
+  --t-experience:#3346D3; --t-education:#7B4FD1; --t-research:#0E7C86; --t-teaching:#2F7D3B; --t-project:#B26A00; --t-award:#B8860B; --t-grant:#6B7A12; --t-publication:#A1366B; --t-work:#3346D3; --t-internship:#0E8585; --t-volunteer:#C94F78; --t-education:#7B4FD1; --t-project:#B87A0B; --t-research:#1F6F8B; --t-teaching:#2F7D3B; --t-leadership:#A2452E; --t-award:#B8860B; --t-grant:#5B6B1E; --t-publication:#4B3F8F; --t-presentation:#8A3E7C;
   --shadow:0 1px 2px rgba(23,27,46,.06),0 6px 20px rgba(23,27,46,.06);
   --display:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
   --body:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
@@ -36,7 +36,7 @@
     --cobalt:#8492FF; --cobalt-ink:#0F1330; --cobalt-soft:#262C55;
     --marigold:#F5BF55; --marigold-soft:#3A3020; --marigold-ink:#F8D894;
     --ok:#5CC99A; --ok-soft:#163328; --danger:#F07D75; --danger-soft:#3A1E1D;
-    --t-work:#8492FF; --t-internship:#3CC2C2; --t-volunteer:#EE7FA4; --t-education:#AE8BFA; --t-project:#E2A93B; --t-research:#5CB8D6; --t-teaching:#6CC57A; --t-leadership:#F08E73; --t-award:#E8C25A; --t-grant:#B5C65E; --t-publication:#A99BF0; --t-presentation:#E38ACF;
+    --t-experience:#8492FF; --t-education:#B394FF; --t-research:#4FC3CC; --t-teaching:#6CC57A; --t-project:#F0A54A; --t-award:#E8C25A; --t-grant:#B5C65E; --t-publication:#EE7FB0; --t-work:#8492FF; --t-internship:#3CC2C2; --t-volunteer:#EE7FA4; --t-education:#AE8BFA; --t-project:#E2A93B; --t-research:#5CB8D6; --t-teaching:#6CC57A; --t-leadership:#F08E73; --t-award:#E8C25A; --t-grant:#B5C65E; --t-publication:#A99BF0; --t-presentation:#E38ACF;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
     color-scheme:dark;
   }
@@ -47,7 +47,7 @@
   --cobalt:#8492FF; --cobalt-ink:#0F1330; --cobalt-soft:#262C55;
   --marigold:#F5BF55; --marigold-soft:#3A3020; --marigold-ink:#F8D894;
   --ok:#5CC99A; --ok-soft:#163328; --danger:#F07D75; --danger-soft:#3A1E1D;
-  --t-work:#8492FF; --t-internship:#3CC2C2; --t-volunteer:#EE7FA4; --t-education:#AE8BFA; --t-project:#E2A93B; --t-research:#5CB8D6; --t-teaching:#6CC57A; --t-leadership:#F08E73; --t-award:#E8C25A; --t-grant:#B5C65E; --t-publication:#A99BF0; --t-presentation:#E38ACF;
+  --t-experience:#8492FF; --t-education:#B394FF; --t-research:#4FC3CC; --t-teaching:#6CC57A; --t-project:#F0A54A; --t-award:#E8C25A; --t-grant:#B5C65E; --t-publication:#EE7FB0; --t-work:#8492FF; --t-internship:#3CC2C2; --t-volunteer:#EE7FA4; --t-education:#AE8BFA; --t-project:#E2A93B; --t-research:#5CB8D6; --t-teaching:#6CC57A; --t-leadership:#F08E73; --t-award:#E8C25A; --t-grant:#B5C65E; --t-publication:#A99BF0; --t-presentation:#E38ACF;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   color-scheme:dark;
 }
@@ -522,6 +522,114 @@ details.fine[open] summary{margin-bottom:6px}
 .doc-pick button:hover{border-color:var(--cobalt)}
 .doc-pick b{font:700 18px var(--display)}
 .doc-pick small{color:var(--ink-3);font-size:13px}
+
+/* ---------- fill mode: library and builder fit the window, each pane scrolls on its own ---------- */
+@media (min-width:901px){
+  main.fillmode{height:100vh;padding:22px 32px 20px;display:flex;flex-direction:column;overflow:hidden}
+  main.fillmode .view{flex:1;min-height:0;display:flex;flex-direction:column;width:100%}
+  main.fillmode .view-head{margin-bottom:14px}
+  main.fillmode h1{font-size:30px}
+  main.fillmode .view-head .lede{display:none}
+  main.fillmode .tabs{flex:none}
+  main.fillmode .fillbody{flex:1;min-height:0;overflow:auto;padding-bottom:20px}
+  main.fillmode .fillbody.noscroll{overflow:hidden;padding-bottom:0}
+  main.fillmode .lib{height:100%}
+  main.fillmode .lib-list{position:static;height:100%;max-height:none}
+  main.fillmode .lib-edit{height:100%;overflow:auto}
+  main.fillmode .b-top{flex:none}
+  main.fillmode .builder{flex:1;min-height:0}
+  main.fillmode .bpanel{position:static;height:100%;max-height:none}
+  main.fillmode .b-paper{position:static;height:100%;overflow:auto;border-radius:14px}
+  main.fillmode .paper-stage{min-height:100%}
+  main.fillmode #alerts .alerts{margin-bottom:10px}
+}
+/* ---------- type colors (used sparingly: headers and small tags) ---------- */
+.type-tag{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.type-tag.sm{font-size:11px;padding:0 7px;margin-right:6px;vertical-align:1px}
+.lgroup-head{color:var(--tc);background:color-mix(in srgb,var(--tc) 8%,transparent);margin:6px 8px 4px;border-radius:8px;padding:6px 6px 6px 10px;font-size:13px;letter-spacing:.01em}
+.lgroup-head .muted{color:color-mix(in srgb,var(--tc) 70%,var(--ink-3))}
+.lgroup-head .icon-btn{color:var(--tc)}
+.lrow.on{background:color-mix(in srgb,var(--tc) 12%,transparent)}
+.lrow.on .t{color:var(--ink)}
+.ed-top .type-tag{font-size:13.5px;padding:4px 12px}
+.ed-retype{width:auto;font-size:13px;padding:4px 6px;color:var(--ink-2);background:transparent;border-color:transparent}
+.ed-retype:hover{border-color:var(--line)}
+/* dates: optional month plus year */
+.datepick{display:grid;grid-template-columns:1fr 92px;gap:6px}
+.datepick select{padding:8px}
+/* builder content */
+.bsec-head{background:var(--surface-2);border-radius:12px 12px 0 0;border-bottom:1px solid var(--line)}
+.bsec.closed .bsec-head{border-radius:12px;border-bottom:0}
+.bsec-title{font-size:15.5px}
+.bsec-title.static{padding:4px 7px}
+.bsec.off .bsec-head{background:transparent}
+.bsec.off .bsec-count{font-style:italic}
+.bsec-body{padding:10px}
+.head-card .bsec-head{padding-left:8px}
+.head-body{gap:12px}
+.field em{font-style:normal;font-weight:400;color:var(--ink-3);margin-left:4px}
+.crow{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.crow input[type=checkbox]{flex:none}
+.bentry{padding:2px}
+.bentry-head{align-items:center;padding:2px}
+.bentry-toggle{border:0;background:transparent;text-align:left;cursor:pointer;color:var(--ink);padding:5px 4px;border-radius:7px}
+.bentry-toggle:hover:not(:disabled){background:var(--surface-2)}
+.bentry-toggle:disabled{cursor:default}
+.bentry-toggle b{font-weight:600}
+.bentry.open{box-shadow:var(--shadow)}
+.bentry .bbul{border-top:1px solid var(--line);margin-top:4px;padding:6px 4px 2px 6px}
+.bbul-foot{display:flex;gap:4px;padding:2px 0 0 26px}
+.tray .bentry-head .txt{padding:4px}
+/* drag insertion line */
+.drop-line{position:fixed;z-index:80;height:3px;border-radius:3px;background:var(--cobalt);pointer-events:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--cobalt) 20%,transparent)}
+.drop-line::before{content:"";position:absolute;left:-5px;top:-3.5px;width:10px;height:10px;border-radius:50%;background:var(--cobalt)}
+.over{background:var(--cobalt-soft)!important;outline:2px dashed var(--cobalt);outline-offset:-2px}
+.dragging{opacity:.4}
+/* library tabs */
+.tab-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tab-head p{margin:0;max-width:60ch}
+.skgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.skcat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;transition:background .15s}
+.skcat-head{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.skcat-name{font:700 16px var(--display);flex:1}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pill{display:inline-flex;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 10px;cursor:grab}
+.pill:focus-within{border-color:var(--cobalt);background:var(--surface)}
+.pill input{border:0;background:transparent;padding:2px 0;width:auto;font-size:14px;box-shadow:none;min-width:2ch}
+.pill input:focus{box-shadow:none}
+.pill button{border:0;background:transparent;color:var(--ink-3);cursor:pointer;font-size:16px;line-height:1;padding:0 6px}
+.pill button:hover{color:var(--danger)}
+.add-pill{font-size:14px;padding:7px 10px;border-style:dashed;background:transparent}
+.sumlist{display:flex;flex-direction:column;gap:12px;max-width:900px}
+.sumcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.sumcard-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sum-label{font:700 16px var(--display);max-width:360px}
+.certlist{display:flex;flex-direction:column;gap:10px;max-width:980px}
+.certrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) 230px 32px;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+/* job modal */
+.modal{width:min(640px,100%)}
+.jm-head{align-items:flex-start;gap:12px;position:sticky;top:-24px;background:var(--surface);z-index:2;padding:14px 0 12px;margin:-14px 0 6px;border-bottom:1px solid var(--line)}
+.jm-head h2{font-size:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stage-pick{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:0 4px 0 10px;background:var(--surface-2)}
+.stage-pick i{width:9px;height:9px;border-radius:50%;background:var(--sc)}
+.stage-pick select{border:0;background:transparent;padding:6px 4px;font-weight:600;width:auto}
+.jm{display:flex;flex-direction:column}
+.msec{display:flex;flex-direction:column;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.msec h3{font-size:13px;color:var(--ink-2);text-transform:none;letter-spacing:.02em}
+.hint{margin:0;font-size:13px;color:var(--ink-3)}
+.mfoot{display:flex;gap:8px;align-items:center;padding-top:16px;flex-wrap:wrap}
+.row.nowrap{flex-wrap:nowrap}
+.payblock{display:flex;flex-direction:column;gap:8px}
+.payblock .paytype{align-self:flex-start;margin:0}
+.pay-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay-fields:has(.hrs){grid-template-columns:1fr 1fr 110px}
+.cmp .pay-fields,.cmp .pay-fields:has(.hrs){grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.money-in{position:relative}
+.money-in::before{content:"$";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:14px;pointer-events:none}
+.money-in input{padding-left:22px!important}
+.rs .e-note{margin-top:.08em}
+.rs .e-link{color:#4E5260}
+@media (max-width:900px){.certrow{grid-template-columns:1fr}.pay-fields,.pay-fields:has(.hrs){grid-template-columns:1fr 1fr}}
 #print-root{display:none}
 @media print{
   html,body{background:#fff!important}
@@ -645,23 +753,22 @@ const I={
 
 /* ================= constants ================= */
 const TYPES={
-  work:{label:'Work',sec:'experience',form:'entry'},
-  internship:{label:'Internship',sec:'experience',form:'entry'},
-  education:{label:'Education',sec:'education',form:'entry'},
-  research:{label:'Research',sec:'research',form:'entry'},
-  teaching:{label:'Teaching',sec:'teaching',form:'entry'},
-  leadership:{label:'Leadership',sec:'leadership',form:'entry'},
-  volunteer:{label:'Volunteer',sec:'volunteer',form:'entry'},
-  project:{label:'Project',sec:'projects',form:'entry'},
-  award:{label:'Award',sec:'awards',form:'line'},
-  grant:{label:'Grant',sec:'grants',form:'line'},
-  publication:{label:'Publication',sec:'publications',form:'cite'},
-  presentation:{label:'Presentation',sec:'presentations',form:'cite'},
+  experience:{label:'Experience',sec:'experience',form:'entry',hint:'Jobs, internships, volunteer and leadership roles'},
+  education:{label:'Education',sec:'education',form:'entry',hint:'Degrees, with honors, GPA, thesis and coursework'},
+  research:{label:'Research',sec:'research',form:'entry',hint:'Research positions, with lab and advisor'},
+  teaching:{label:'Teaching',sec:'teaching',form:'entry',hint:'Courses you taught or assisted'},
+  project:{label:'Project',sec:'projects',form:'entry',hint:'Things you built or led, with a link'},
+  award:{label:'Award',sec:'awards',form:'line',hint:'Honors, prizes and scholarships'},
+  grant:{label:'Grant',sec:'grants',form:'line',hint:'Grants and fellowships, with amounts'},
+  publication:{label:'Publication',sec:'publications',form:'cite',hint:'Papers, posters and talks as citations'},
 };
+const LEGACY_TYPE={work:'experience',internship:'experience',volunteer:'experience',leadership:'experience',presentation:'publication'};
+const LEGACY_SEC={work:'experience',internship:'experience',volunteer:'volunteer',leadership:'leadership',education:'education',project:'projects',research:'research',teaching:'teaching',award:'awards',grant:'grants',publication:'publications',presentation:'presentations'};
 const SEC_TITLES={summary:'Summary',experience:'Experience',education:'Education',volunteer:'Volunteer experience',projects:'Projects',skills:'Skills',certs:'Certifications',research:'Research experience',teaching:'Teaching experience',leadership:'Leadership',awards:'Awards & honors',grants:'Grants & fellowships',publications:'Publications',presentations:'Presentations'};
+const EXP_FIELDS={honors:'',gpa:'',thesis:'',coursework:'',advisor:'',course:'',link:'',amount:'',citation:'',kind:'publication'};
 const formOf=e=>TYPES[e.type]?.form||'entry';
-const entryLabel=e=>{const t=formOf(e)==='cite'?String(e.citation||'').replace(/\*+/g,''):e.role;return (t||'Untitled').length>70?(t||'').slice(0,68)+'…':(t||'Untitled')};
-const entrySub=e=>[formOf(e)==='cite'?'':e.org,dateRange(e)].filter(Boolean).join(', ');
+const entryLabel=e=>{const t=formOf(e)==='cite'?String(e.citation||'').replace(/\*+/g,''):e.type==='teaching'?(e.course||e.role):e.type==='education'?(e.role||e.org):e.role;return (t||'Untitled').length>70?(t||'').slice(0,68)+'…':(t||'Untitled')};
+const entrySub=e=>[formOf(e)==='cite'?(e.kind==='presentation'?'Presentation':'Publication'):e.type==='teaching'?[e.role,e.org].filter(Boolean).join(', '):e.type==='education'&&!e.role?'':e.org,dateRange(e)].filter(Boolean).join(', ');
 const CV_SECTIONS=[['entries','Education'],['entries','Research experience'],['entries','Publications'],['entries','Presentations'],['entries','Grants & fellowships'],['entries','Awards & honors'],['entries','Teaching experience'],['entries','Leadership'],['skills','Skills']];
 const RESUME_SECTIONS=[['summary','Summary'],['entries','Experience'],['entries','Education'],['entries','Projects'],['entries','Volunteer experience'],['entries','Awards & honors'],['skills','Skills'],['certs','Certifications']];
 const newSections=(doc)=>(doc==='cv'?CV_SECTIONS:RESUME_SECTIONS).map(([kind,title])=>kind==='entries'?{id:uid(),kind,title,on:true,items:[]}:{id:uid(),kind,title,on:true});
@@ -692,16 +799,18 @@ const NOT_VERB=new Set(['i','my','the','a','an','we','our','this','that','it','r
 
 /* ================= state ================= */
 let S;
-const ui={narrow:false,secClosed:new Set(),btab:'content',libSel:null,libShowEditor:false,undo:null,pages:1,cloudMsg:'',libQuery:'',jobTab:'board',fresh:null,persisted:null,libTab:'experience',libFilter:'all',collapsed:new Set(),rid:null,hlSkill:null,showMarks:true,jobQuery:'',ivTab:'practice',pq:null,pcat:'All',reveal:false,timer:{on:false,t:0,h:null},target:120};
+const ui={narrow:false,entryOpen:new Set(),secClosed:new Set(),btab:'content',libSel:null,libShowEditor:false,undo:null,pages:1,cloudMsg:'',libQuery:'',jobTab:'board',fresh:null,persisted:null,libTab:'experience',libFilter:'all',collapsed:new Set(),rid:null,hlSkill:null,showMarks:true,jobQuery:'',ivTab:'practice',pq:null,pcat:'All',reveal:false,timer:{on:false,t:0,h:null},target:120};
 
 function emptyState(){
   return {profile:{name:'',title:'',email:'',phone:'',location:'',links:[]},summaries:[],experiences:[],skills:[],certs:[],resumes:[],jobs:[],offers:[],weights:{pay:5,pto:3,flex:3,commute:2,growth:4,culture:4,benefits:3},stories:[],questions:[],settings:{resumeFont:'spectral',resumeTemplate:'ivy',resumeAccent:'#14171F'},meta:{sample:false,welcomed:true,lastBackup:''}};
 }
+function parsePayRange(str){str=String(str||'').replace(/,/g,'');const hourly=/hr|hour/i.test(str);const k=/\d\s*k\b/i.test(str);const nums=(str.match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>n>0);if(!nums.length)return null;const isHourly=hourly||(!k&&nums[0]<300);const f=v=>!isHourly&&(k||v<1000)?v*1000:v;return {type:isHourly?'hourly':'salary',min:f(nums[0]),max:nums[1]?f(nums[1]):''}}
 function parsePay(str){const m=String(str||'').replace(/,/g,'').match(/(\d+(?:\.\d+)?)\s*(k)?/i);if(!m)return null;let v=parseFloat(m[1]);const hasK=/\d\s*k\b/i.test(str);const hourly=/hr|hour/i.test(str)||(!hasK&&v<300);if(!hourly&&(hasK||v<1000))v*=1000;return {v,hourly}}
-function offerDefaults(){return {payType:'salary',base:0,hourly:0,hours:40,weeks:52,bonus:0,signing:0,equity:0,pto:'',commute:'',flex:3,growth:3,culture:3,benefits:3,deadline:'',notes:''}}
-function jobDefaults(){return {id:uid(),company:'',role:'',location:'',url:'',salary:'',status:'saved',applied:'',followUp:'',interview:'',resumeId:'',contact:'',jd:'',notes:'',ask:'',created:today(),compare:false,offer:offerDefaults()}}
+function payDefaults(){return {type:'salary',min:'',max:'',hours:40,weeks:52}}
+function offerDefaults(){return {bonus:0,signing:0,equity:0,pto:'',commute:'',flex:3,growth:3,culture:3,benefits:3,deadline:'',notes:''}}
+function jobDefaults(){return {id:uid(),company:'',role:'',location:'',url:'',status:'saved',applied:'',followUp:'',interview:'',resumeId:'',contact:'',jd:'',notes:'',ask:'',created:today(),compare:false,pay:payDefaults(),offer:offerDefaults()}}
 function migrateResume(r,s){
-  r.doc=r.doc||'resume';r.picks=r.picks||{};r.skillIds=r.skillIds||[];r.certIds=r.certIds||[];r.jd=r.jd||'';
+  r.doc=r.doc||'resume';r.head=Object.assign({title:'',hide:{}},r.head||{});r.picks=r.picks||{};r.skillIds=r.skillIds||[];r.certIds=r.certIds||[];r.jd=r.jd||'';
   if(!FONTS[r.font])r.font=FONT_MAP[r.font]||DEFAULT_FONT;
   if(!r.st)r.st={...PRESETS[{compact:'tight',airy:'roomy'}[r.density]||'regular']};
   delete r.density;
@@ -710,7 +819,7 @@ function migrateResume(r,s){
     const titles=r.titles||{};
     r.sections=r.sections.map(o=>{const title=titles[o.key]||SEC_TITLES[o.key];
       if(['summary','skills','certs'].includes(o.key))return {id:uid(),kind:o.key,title,on:o.on};
-      return {id:uid(),kind:'entries',title,on:o.on,items:s.experiences.filter(e=>TYPES[e.type]?.sec===o.key&&r.picks[e.id]).sort(sortExp).map(e=>e.id)}});
+      return {id:uid(),kind:'entries',title,on:o.on,items:s.experiences.filter(e=>(LEGACY_SEC[e._legacy||e.type]||TYPES[e.type]?.sec)===o.key&&r.picks[e.id]).sort(sortExp).map(e=>e.id)}});
   }
   delete r.titles;
   r.sections.forEach(x=>{if(!x.id)x.id=uid();if(x.kind==='entries')x.items=(x.items||[]).filter(id=>s.experiences.some(e=>e.id===id))});
@@ -725,16 +834,27 @@ function migrate(d){
   s.settings=Object.assign(emptyState().settings,(d&&d.settings)||{});
   if(!FONTS[s.settings.resumeFont])s.settings.resumeFont=FONT_MAP[s.settings.resumeFont]||DEFAULT_FONT;
   s.meta=Object.assign({sample:s.profile.name==='Jordan Ellis'&&!(d&&d.meta),welcomed:true,lastBackup:''},(d&&d.meta)||{});
-  s.jobs=s.jobs.map(j=>Object.assign(jobDefaults(),j));
+  s.jobs=s.jobs.map(j=>{const had=!!j.pay,x=Object.assign(jobDefaults(),j);if(!had)x.pay=null;return x});
   (s.offers||[]).forEach(o=>{
     let j=s.jobs.find(j=>j.company.trim().toLowerCase()===(o.company||'').trim().toLowerCase());
     if(!j){j=Object.assign(jobDefaults(),{company:o.company||'',role:o.role||'',status:'offer'});s.jobs.push(j)}
     const {id,company,role,...rest}=o;j.offer=Object.assign(offerDefaults(),rest);j.compare=true;
   });
   s.offers=[];
-  s.jobs.forEach(j=>{j.offer=Object.assign(offerDefaults(),j.offer||{});if(j.compare==null)j.compare=j.status==='offer';if(!j.offer.base&&!j.offer.hourly&&j.salary){const p=parsePay(j.salary);if(p){if(p.hourly){j.offer.payType='hourly';j.offer.hourly=p.v}else j.offer.base=p.v}}});
-  s.experiences.forEach(e=>{if(!TYPES[e.type])e.type='work';e.honors=e.honors||'';e.gpa=e.gpa||'';e.amount=e.amount||'';e.citation=e.citation||''});
+  s.jobs.forEach(j=>{
+    const o=j.offer||{};
+    if(!j.pay){j.pay=payDefaults();
+      if(o.payType==='hourly'&&+o.hourly){j.pay.type='hourly';j.pay.min=+o.hourly;j.pay.hours=+o.hours||40;j.pay.weeks=+o.weeks||52}
+      else if(+o.base)j.pay.min=+o.base;
+      else if(j.salary){const r=parsePayRange(j.salary);if(r)Object.assign(j.pay,r)}}
+    j.pay=Object.assign(payDefaults(),j.pay);
+    ['payType','base','hourly','hours','weeks'].forEach(k=>delete o[k]);
+    j.offer=Object.assign(offerDefaults(),o);delete j.salary;
+    if(j.compare==null)j.compare=j.status==='offer';
+  });
   s.resumes.forEach(r=>migrateResume(r,s));
+  s.experiences.forEach(e=>{for(const k in EXP_FIELDS)if(e[k]==null)e[k]=EXP_FIELDS[k];if(e.type==='presentation')e.kind='presentation';if(LEGACY_TYPE[e.type])e.type=LEGACY_TYPE[e.type];if(!TYPES[e.type])e.type='experience';delete e._legacy;e.bullets=e.bullets||[]});
+  s.certs.forEach(c=>{c.date=c.date||''});
   s.questions.forEach(q=>{q.log=q.log||[]});
   if(!s.resumes.length){const keep=S;S=s;s.resumes.push(newResume('My resume'));S=keep}
   return s;
@@ -966,26 +1086,26 @@ function sampleState(){
   s.skills=[sk('Project management','Core strengths',5),sk('Process improvement','Core strengths',4),sk('Stakeholder communication','Core strengths',5),sk('Grant writing','Core strengths',3),sk('Excel','Tools',5),sk('SQL','Tools',3),sk('Tableau','Tools',3),sk('Salesforce','Tools',4),sk('Spanish (conversational)','Languages',3)];
   const K=n=>s.skills.find(x=>x.name.startsWith(n)).id;
   const b=(text,...tags)=>({id:uid(),text,tags:tags.map(K)});
-  const e1={id:uid(),type:'work',role:'Program Coordinator',org:'Northfield Community Health',location:'Columbus, OH',start:'2023-03',end:'',current:true,bullets:[
+  const e1={id:uid(),type:'experience',role:'Program Coordinator',org:'Northfield Community Health',location:'Columbus, OH',start:'2023-03',end:'',current:true,bullets:[
     b('Coordinated scheduling and logistics for 14 community wellness programs serving 2,300+ residents a year','Project','Stakeholder'),
     b('Rebuilt the client intake process in Salesforce, cutting average enrollment time from 9 days to 3','Salesforce','Process'),
     b('Responsible for monthly reporting to program directors','Excel'),
     b('Co-wrote 3 grant applications that secured $185K in new funding for youth programs','Grant'),
     b('Trained and supervised 6 part-time outreach staff and 20 seasonal volunteers','Stakeholder')]};
-  const e2={id:uid(),type:'internship',role:'Operations Intern',org:'Brightline Logistics',location:'Dayton, OH',start:'2022-06',end:'2022-08',current:false,bullets:[
+  const e2={id:uid(),type:'experience',role:'Operations Intern',org:'Brightline Logistics',location:'Dayton, OH',start:'2022-06',end:'2022-08',current:false,bullets:[
     b('Analyzed 18 months of shipment data in SQL to flag the five routes driving 60% of late deliveries','SQL','Process'),
     b('Built a Tableau dashboard that operations leads now use in every Monday planning meeting','Tableau','Stakeholder'),
     b('Helped with warehouse inventory counts','Process')]};
-  const e3={id:uid(),type:'volunteer',role:'Volunteer Tutor Lead',org:'Valley Literacy Council',location:'Columbus, OH',start:'2020-09',end:'2023-05',current:false,bullets:[
+  const e3={id:uid(),type:'experience',_legacy:'volunteer',role:'Volunteer Tutor Lead',org:'Valley Literacy Council',location:'Columbus, OH',start:'2020-09',end:'2023-05',current:false,bullets:[
     b('Led a team of 12 volunteer tutors supporting adult learners in reading and GED prep','Project','Stakeholder'),
     b('Designed a bilingual onboarding guide that shortened tutor training from 4 sessions to 2','Spanish','Process'),
     b('Matched 40+ learners with tutors based on schedule, goals and language needs','Spanish')]};
-  const e4={id:uid(),type:'education',role:'Bachelor of Science in Business Administration',org:'Ridgeview University',location:'Columbus, OH',start:'2018-08',end:'2022-05',current:false,honors:'cum laude',gpa:'3.6',bullets:[
+  const e4={id:uid(),type:'education',coursework:'Supply Chain Management, Operations Analytics, Managerial Accounting',role:'Bachelor of Science in Business Administration',org:'Ridgeview University',location:'Columbus, OH',start:'2018-08',end:'2022-05',current:false,honors:'cum laude',gpa:'3.6',bullets:[
     b('Concentration in Operations Management; minor in Spanish'),
     b("Dean's List for 6 semesters")]};
   const e6={id:uid(),type:'award',role:'Outstanding Student Employee of the Year',org:'Ridgeview University',location:'',start:'2022-04',end:'',current:false,bullets:[]};
-  const e7={id:uid(),type:'presentation',role:'',org:'',location:'',start:'2023-04',end:'',current:false,citation:'**Ellis, J.** (2023, April). *Cutting enrollment time in community health programs* [Poster presentation]. Ohio Public Health Association Annual Conference, Columbus, OH.',bullets:[]};
-  const e5={id:uid(),type:'project',role:'Inventory forecasting model',org:'Eastside Community Food Bank',location:'',start:'2022-10',end:'2022-12',current:false,bullets:[
+  const e7={id:uid(),type:'publication',kind:'presentation',role:'',org:'',location:'',start:'2023-04',end:'',current:false,citation:'**Ellis, J.** (2023, April). *Cutting enrollment time in community health programs* [Poster presentation]. Ohio Public Health Association Annual Conference, Columbus, OH.',bullets:[]};
+  const e5={id:uid(),type:'project',role:'Inventory forecasting model',org:'Pro bono project for Eastside Community Food Bank',link:'github.com/jordanellis/foodbank-forecast',location:'',start:'2022-10',end:'2022-12',current:false,bullets:[
     b('Built an Excel forecasting model for a local food bank that reduced produce spoilage by 22% over one quarter','Excel','Process'),
     b("Presented findings to the food bank's board and trained 3 staff members to maintain the model",'Stakeholder')]};
   s.experiences=[e1,e2,e3,e4,e5,e6,e7];
@@ -1047,7 +1167,7 @@ const expById=id=>S.experiences.find(e=>e.id===id);
 const skillById=id=>S.skills.find(s=>s.id===id);
 const curResume=()=>{let r=S.resumes.find(x=>x.id===ui.rid);if(!r){r=S.resumes[0];ui.rid=r?.id}return r};
 function dateRange(e){
-  if(formOf(e)!=='entry')return fmtMonth(e.start);
+  if(e.type==='award'||formOf(e)==='cite')return fmtMonth(e.start);
   const a=fmtMonth(e.start), b=e.current?'Present':fmtMonth(e.end);
   if(a&&b) return a===b?a:`${a} – ${b}`;
   return a||b||'';
@@ -1095,9 +1215,9 @@ function orderedBullets(r,e){const ids=r.picks[e.id]||[];return ids.map(id=>e.bu
 
 /* ================= resume rendering ================= */
 function resumeData(r){
-  const P=S.profile;
-  const contact=[P.email,P.phone,P.location,...(P.links||[]).map(l=>l.url||l.label)].filter(Boolean);
-  return {P,contact};
+  const P=S.profile,h=r.head||{},hide=h.hide||{};
+  const contact=[!hide.email&&P.email,!hide.phone&&P.phone,!hide.location&&P.location,...(P.links||[]).filter(l=>!hide['l_'+l.id]).map(l=>l.url||l.label)].filter(Boolean);
+  return {P,contact,title:hide.title?'':(h.title||P.title||'')};
 }
 /* inline formatting: *italic*, **bold**, and Latin honors italicized automatically */
 const LATIN=/\b((?:summa|magna)\s+cum\s+laude|cum\s+laude|with\s+(?:high(?:est)?\s+)?honou?rs|with\s+distinction)\b/gi;
@@ -1107,30 +1227,48 @@ function fmt(t){
   return h.split(/(<i>.*?<\/i>)/).map(part=>part.startsWith('<i>')?part:part.replace(LATIN,'<i>$1</i>')).join('');
 }
 const plain=t=>String(t||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1');
-function degreeLine(e){return [fmt(e.role)+(e.honors?`, <i>${esc(e.honors)}</i>`:''),e.gpa?`GPA ${esc(e.gpa)}`:''].filter(Boolean).join(', ')}
+const strip=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+/* each entry type has its own fields and layout */
+function eparts(e){
+  const p={top:'',sub:'',subItalic:true,place:esc(e.location),dates:dateRange(e),notes:[]};
+  if(e.type==='education'){
+    p.top=fmt(e.org);p.sub=[[fmt(e.role),e.honors?`<i>${esc(e.honors)}</i>`:''].filter(Boolean).join(', '),e.gpa?`GPA ${esc(e.gpa)}`:''].filter(Boolean).join('; ');p.subItalic=false;
+    if(e.thesis)p.notes.push(`Thesis: <i>${fmt(e.thesis)}</i>${e.advisor?`. Advisor: ${esc(e.advisor)}`:''}`);
+    if(e.coursework)p.notes.push(`Relevant coursework: ${fmt(e.coursework)}`);
+  }else if(e.type==='research'){
+    p.top=fmt(e.org);p.sub=fmt(e.role);if(e.advisor)p.notes.push(`Advisor: ${esc(e.advisor)}`);
+  }else if(e.type==='teaching'){
+    p.top=fmt(e.course);p.sub=[fmt(e.role),fmt(e.org)].filter(Boolean).join(', ');
+  }else if(e.type==='project'){
+    p.top=fmt(e.role);p.sub=fmt(e.org);if(e.link)p.notes.push(`<span class="e-link">${esc(e.link)}</span>`);
+  }else{p.top=fmt(e.org);p.sub=fmt(e.role)}
+  if(!p.top){p.top=p.sub;p.sub=''}
+  return p;
+}
 function entryHTML(e,r){
   const form=formOf(e);
   const bl=orderedBullets(r,e);
   const ul=bl.length?`<ul>${bl.map(b=>`<li>${fmt(b.text)}</li>`).join('')}</ul>`:'';
   if(form==='cite')return `<p class="cite" data-eid="${e.id}">${fmt(e.citation||e.role)}</p>`;
   if(form==='line'){
-    const left=`<span class="e-org">${fmt(e.role)}</span>${e.org?`, ${fmt(e.org)}`:''}${e.amount?`, ${esc(e.amount)}`:''}`;
+    const left=[`<span class="e-org">${fmt(e.role)}</span>`,fmt(e.org),e.type==='grant'&&e.amount?esc(e.amount):''].filter(x=>x&&x!=='<span class="e-org"></span>').join(', ');
     return `<div class="e" data-eid="${e.id}" style="margin-bottom:calc(.3em*var(--gap))"><div class="e-line e-top"><span>${left}</span><span class="e-date">${esc(dateRange(e))}</span></div>${ul}</div>`;
   }
-  const edu=e.type==='education';
+  const p=eparts(e),notes=p.notes.map(n=>`<div class="e-note">${n}</div>`).join('');
   if(r.template==='ivy'){
-    const top=e.org||e.role, sub=e.org?(edu?`<span class="e-deg">${degreeLine(e)}</span>`:`<span class="e-role">${fmt(e.role)}</span>`):'';
-    return `<div class="e" data-eid="${e.id}"><div class="e-line"><span class="e-org">${fmt(top)}</span><span class="e-loc">${esc(e.location)}</span></div>${sub||dateRange(e)?`<div class="e-line">${sub||'<span></span>'}<span class="e-date">${esc(dateRange(e))}</span></div>`:''}${ul}</div>`;
+    const subCls=p.subItalic?'e-role':'e-deg';
+    return `<div class="e" data-eid="${e.id}"><div class="e-line"><span class="e-org">${p.top}</span><span class="e-loc">${p.place}</span></div>${p.sub||p.dates?`<div class="e-line"><span class="${subCls}">${p.sub}</span><span class="e-date">${esc(p.dates)}</span></div>`:''}${notes}${ul}</div>`;
   }
-  const roleHTML=edu?degreeLine(e):fmt(e.role);
-  return `<div class="e" data-eid="${e.id}"><div class="e-top"><div><span class="e-role">${roleHTML}</span>${e.org?`<span class="e-org">, ${fmt(e.org)}</span>`:''}</div><div class="e-date">${esc(dateRange(e))}</div></div>${e.location?`<div class="e-loc">${esc(e.location)}</div>`:''}${ul}</div>`;
+  const head=[p.sub?`<span class="e-role">${p.sub}</span>`:'',p.top?`<span class="e-org">${p.top}</span>`:''].filter(Boolean);
+  if(!p.sub&&p.top)head[0]=`<span class="e-role">${p.top}</span>`;
+  return `<div class="e" data-eid="${e.id}"><div class="e-top"><div>${head.join(', ')}</div><div class="e-date">${esc(p.dates)}</div></div>${p.place?`<div class="e-loc">${p.place}</div>`:''}${notes}${ul}</div>`;
 }
 function entryText(e,r){
-  const form=formOf(e);
+  const form=formOf(e),bl=orderedBullets(r,e).map(b=>'- '+plain(b.text));
   if(form==='cite')return [plain(e.citation||e.role)];
-  if(form==='line')return [[plain(e.role),e.org,e.amount,dateRange(e)].filter(Boolean).join(' | '),...orderedBullets(r,e).map(b=>'- '+plain(b.text))];
-  const deg=e.type==='education'?[plain(e.role),e.honors,e.gpa&&('GPA '+e.gpa)].filter(Boolean).join(', '):plain(e.role);
-  return [[e.org,deg,e.location,dateRange(e)].filter(Boolean).join(' | '),...orderedBullets(r,e).map(b=>'- '+plain(b.text))];
+  if(form==='line')return [[plain(e.role),e.org,e.type==='grant'?e.amount:'',dateRange(e)].filter(Boolean).join(' | '),...bl];
+  const p=eparts(e);
+  return [[strip(p.top),strip(p.sub),strip(p.place),p.dates].filter(Boolean).join(' | '),...p.notes.map(strip),...bl];
 }
 function secHTML(sec,r,inAside){
   const title=esc(sec.title);
@@ -1153,12 +1291,12 @@ function secHTML(sec,r,inAside){
 }
 const inAsideSec=sec=>sec.kind==='skills'||sec.kind==='certs'||(sec.kind==='entries'&&sec.items.length>0&&sec.items.every(id=>expById(id)?.type==='education'));
 function resumeHTML(r){
-  const {P,contact}=resumeData(r);
+  const {P,contact,title}=resumeData(r);
   const F=FONTS[r.font]||FONTS[DEFAULT_FONT];const st=r.st;
   const cls=`rs tpl-${r.template}`;
   const style=`--acc:${r.accent};--rf:${F.f};--fs:${(st.fs*F.s).toFixed(2)}px;--lh:${st.lh};--gap:${st.gap};--pad:${st.pad}px`;
   const on=r.sections.filter(s=>s.on);
-  const name=`<h1 class="rname">${esc(P.name||'Your name')}</h1>${P.title?`<p class="rhead-line">${esc(P.title)}</p>`:''}`;
+  const name=`<h1 class="rname">${esc(P.name||'Your name')}</h1>${title?`<p class="rhead-line">${esc(title)}</p>`:''}`;
   const contactHTML=`<div class="contact">${contact.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`;
   if(r.template==='split'){
     return `<div class="${cls}" style="${esc(style)}"><header class="rhead">${name}</header><aside><section><h2>Contact</h2>${contactHTML}</section>${on.filter(inAsideSec).map(s=>secHTML(s,r,true)).join('')}</aside><div class="main">${on.filter(s=>!inAsideSec(s)).map(s=>secHTML(s,r)).join('').replace(/^<section([^>]*)><h2>/,'<section$1><h2 style="margin-top:0">')}</div></div>`;
@@ -1166,8 +1304,8 @@ function resumeHTML(r){
   return `<div class="${cls}" style="${esc(style)}"><header class="rhead">${name}${contactHTML}</header>${on.map(s=>secHTML(s,r)).join('')}</div>`;
 }
 function resumeText(r){
-  const {P,contact}=resumeData(r);
-  const L=[P.name||'',P.title||'',contact.join(' | '),''];
+  const {P,contact,title}=resumeData(r);
+  const L=[P.name||'',title,contact.join(' | '),''].filter((x,i)=>x||i===3);
   r.sections.filter(s=>s.on).forEach(sec=>{
     const title=sec.title.toUpperCase();
     if(sec.kind==='summary'){const s=S.summaries.find(x=>x.id===r.summaryId);if(s?.text.trim())L.push(title,plain(s.text),'');return}
@@ -1183,14 +1321,14 @@ function resumeWordHTML(r){
   // Word opens HTML saved with a .doc extension; keep styles inline and simple so it stays ATS-readable.
   const F=FONTS[r.font]||FONTS[DEFAULT_FONT];
   const css=`b{font-weight:bold}body{font-family:${F.f};font-size:${(r.st.fs*F.s*0.75).toFixed(1)}pt;line-height:${r.st.lh};color:#111}h1{font-size:20pt;text-align:center;margin:0}p.c{text-align:center;margin:2pt 0 8pt}h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:1pt;border-bottom:1px solid #111;margin:10pt 0 4pt;color:${r.accent}}p{margin:0}ul{margin:2pt 0 6pt}li{margin:0}table{width:100%;border-collapse:collapse}td{padding:0}td.r{text-align:right}`;
-  const {P,contact}=resumeData(r);
-  let h=`<h1>${esc(P.name)}</h1>${P.title?`<p class="c"><i>${esc(P.title)}</i></p>`:''}<p class="c">${contact.map(esc).join(' | ')}</p>`;
+  const {P,contact,title}=resumeData(r);
+  let h=`<h1>${esc(P.name)}</h1>${title?`<p class="c"><i>${esc(title)}</i></p>`:''}<p class="c">${contact.map(esc).join(' | ')}</p>`;
   r.sections.filter(s=>s.on).forEach(sec=>{
     if(sec.kind==='summary'){const s=S.summaries.find(x=>x.id===r.summaryId);if(s?.text.trim())h+=`<h2>${esc(sec.title)}</h2><p>${esc(s.text)}</p>`;return}
     if(sec.kind==='skills'){const sk=S.skills.filter(s=>r.skillIds.includes(s.id));if(!sk.length)return;const g={};sk.forEach(s=>(g[s.cat||'Skills']=g[s.cat||'Skills']||[]).push(s.name));h+=`<h2>${esc(sec.title)}</h2>`+Object.entries(g).map(([c,l])=>`<p><b>${esc(c)}:</b> ${l.map(esc).join(', ')}</p>`).join('');return}
     if(sec.kind==='certs'){const cs=S.certs.filter(c=>r.certIds.includes(c.id));if(!cs.length)return;h+=`<h2>${esc(sec.title)}</h2><table>${cs.map(c=>`<tr><td><b>${esc(c.name)}</b>${c.issuer?', <i>'+esc(c.issuer)+'</i>':''}</td><td class="r">${esc(fmtMonth(c.date))}</td></tr>`).join('')}</table>`;return}
     const ex=sec.items.map(expById).filter(Boolean);if(!ex.length)return;
-    h+=`<h2>${esc(sec.title)}</h2>`+ex.map(e=>{const f=formOf(e),bl=orderedBullets(r,e),ul=bl.length?`<ul>${bl.map(b=>`<li>${fmt(b.text)}</li>`).join('')}</ul>`:'';if(f==='cite')return `<p style="margin:0 0 4pt;padding-left:0.25in;text-indent:-0.25in">${fmt(e.citation||e.role)}</p>`;if(f==='line')return `<table><tr><td><b>${fmt(e.role)}</b>${e.org?', '+fmt(e.org):''}${e.amount?', '+esc(e.amount):''}</td><td class="r">${esc(dateRange(e))}</td></tr></table>${ul}`;const edu=e.type==='education';return `<table><tr><td><b>${fmt(e.org||e.role)}</b></td><td class="r">${esc(e.location)}</td></tr><tr><td>${e.org?(edu?degreeLine(e):'<i>'+fmt(e.role)+'</i>'):''}</td><td class="r">${esc(dateRange(e))}</td></tr></table>${ul}`}).join('');
+    h+=`<h2>${esc(sec.title)}</h2>`+ex.map(e=>{const f=formOf(e),bl=orderedBullets(r,e),ul=bl.length?`<ul>${bl.map(b=>`<li>${fmt(b.text)}</li>`).join('')}</ul>`:'';if(f==='cite')return `<p style="margin:0 0 4pt;padding-left:0.25in;text-indent:-0.25in">${fmt(e.citation||e.role)}</p>`;if(f==='line')return `<table><tr><td><b>${fmt(e.role)}</b>${e.org?', '+fmt(e.org):''}${e.type==='grant'&&e.amount?', '+esc(e.amount):''}</td><td class="r">${esc(dateRange(e))}</td></tr></table>${ul}`;const p=eparts(e);return `<table><tr><td><b>${p.top}</b></td><td class="r">${p.place}</td></tr>${p.sub||p.dates?`<tr><td>${p.subItalic?'<i>'+p.sub+'</i>':p.sub}</td><td class="r">${esc(p.dates)}</td></tr>`:''}</table>${p.notes.map(n=>`<p>${n}</p>`).join('')}${ul}`}).join('');
   });
   return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(P.name)}</title><style>@page{size:8.5in 11in;margin:0.6in}${css}</style></head><body>${h}</body></html>`;
 }
@@ -1311,8 +1449,8 @@ function viewHome(){
 function gettingStarted(){
   const P=S.profile;
   const steps=[
-    [!!(P.email||P.phone),'Add your contact details','Name, email, phone and links appear at the top of every resume.','library','profile','Add details'],
-    [S.experiences.length>0,'Add your experience','One card per job, internship, volunteer role, degree or project. Break each into bullet blocks.','library','experience','Add experience'],
+    [!!(P.email||P.phone),'Add your contact details','Name, email, phone and links appear at the top of every resume. Edit them in the builder.','builder','header','Add details'],
+    [S.experiences.length>0,'Add your experience','One entry per job, degree, project, award or publication. Break each into bullets.','library','experience','Add experience'],
     [S.experiences.length>0&&S.resumes.some(r=>Object.keys(r.picks).length),'Build a resume','Switch blocks on and off, pick a layout, and save it as a PDF.','builder','','Open builder'],
     [S.jobs.length>0,'Track an application','Save a posting, paste its description, and tailor a resume to it.','jobs','','Add application'],
   ];
@@ -1330,24 +1468,25 @@ function welcome(){
 
 /* ================= LIBRARY ================= */
 function viewLibrary(){
-  const tabs=[['experience','Entries'],['skills','Skills'],['summaries','Summaries'],['profile','Profile & certifications']];
+  const tabs=[['experience','Entries'],['skills','Skills'],['summaries','Summaries'],['certs','Certifications']];
+  if(!tabs.some(t=>t[0]===ui.libTab))ui.libTab='experience';
   let body='';
   if(ui.libTab==='experience')body=libExperience();
   if(ui.libTab==='skills')body=libSkills();
   if(ui.libTab==='summaries')body=libSummaries();
-  if(ui.libTab==='profile')body=libProfile();
+  if(ui.libTab==='certs')body=libCerts();
   return `<div class="view-head"><div><h1>Block library</h1><p class="lede">Write each entry and bullet once. Every resume and CV pulls from here, so an edit shows up everywhere it’s used.</p></div></div>
-  <div class="tabs" role="tablist" style="margin-bottom:20px">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${ui.libTab===k}" class="${ui.libTab===k?'on':''}" data-act="libTab" data-k="${k}">${l}${k==='experience'?` <span class="muted">${S.experiences.length}</span>`:k==='skills'?` <span class="muted">${S.skills.length}</span>`:''}</button>`).join('')}</div>${body}`;
+  <div class="tabs" role="tablist" style="margin-bottom:16px;align-self:flex-start">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${ui.libTab===k}" class="${ui.libTab===k?'on':''}" data-act="libTab" data-k="${k}">${l}${k==='experience'?` <span class="muted">${S.experiences.length}</span>`:k==='skills'?` <span class="muted">${S.skills.length}</span>`:k==='summaries'?` <span class="muted">${S.summaries.length}</span>`:k==='certs'?` <span class="muted">${S.certs.length}</span>`:''}</button>`).join('')}</div><div class="fillbody ${ui.libTab==='experience'?'noscroll':''}">${body}</div>`;
 }
 /* entries: list on the left, editor on the right */
 const typeOrder=Object.keys(TYPES);
-const GROUP_LABEL={work:'Work',internship:'Internships',education:'Education',research:'Research',teaching:'Teaching',leadership:'Leadership',volunteer:'Volunteer',project:'Projects',award:'Awards & honors',grant:'Grants & fellowships',publication:'Publications',presentation:'Presentations'};
+const GROUP_LABEL={experience:'Experience',education:'Education',research:'Research',teaching:'Teaching',project:'Projects',award:'Awards & honors',grant:'Grants & fellowships',publication:'Publications & talks'};
 function libGroups(q){
   q=(q||'').trim().toLowerCase();
-  const match=e=>!q||[e.role,e.org,e.location,e.citation,e.honors,...e.bullets.map(b=>b.text)].join(' ').toLowerCase().includes(q);
+  const match=e=>!q||[e.role,e.org,e.location,e.citation,e.honors,e.course,e.thesis,e.coursework,e.advisor,...e.bullets.map(b=>b.text)].join(' ').toLowerCase().includes(q);
   return typeOrder.map(t=>({t,items:S.experiences.filter(e=>e.type===t&&match(e))})).filter(g=>g.items.length);
 }
-function rowSub(e){return [formOf(e)==='cite'?'':e.org,dateRange(e)].filter(Boolean).join(', ')}
+function rowSub(e){return entrySub(e)}
 function libExperience(){
   const groups=libGroups(ui.libQuery);
   if(!S.experiences.find(e=>e.id===ui.libSel))ui.libSel=S.experiences[0]?.id||null;
@@ -1356,7 +1495,7 @@ function libExperience(){
   const list=`<aside class="lib-list" ${ui.narrow&&ui.libShowEditor?'hidden':''}>
     <div class="lib-list-top"><input type="search" data-in="libQuery" value="${esc(ui.libQuery)}" placeholder="Search entries and bullets" aria-label="Search your library">
       <div class="new-entry"><select id="newExpType" aria-label="Type of entry">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('')}</select><button class="btn primary sm" data-act="addExp">${I.plus}New</button></div></div>
-    <div class="lib-groups">${groups.map(g=>`<div class="lgroup"><div class="lgroup-head"><span>${esc(GROUP_LABEL[g.t]||TYPES[g.t].label)}</span><span class="muted">${g.items.length}</span><button class="icon-btn" data-act="addExp" data-k="${g.t}" aria-label="Add ${TYPES[g.t].label.toLowerCase()} entry" title="Add ${TYPES[g.t].label.toLowerCase()} entry">${I.plus}</button></div>
+    <div class="lib-groups">${groups.map(g=>`<div class="lgroup" style="--tc:var(--t-${g.t})"><div class="lgroup-head"><span>${esc(GROUP_LABEL[g.t]||TYPES[g.t].label)}</span><span class="muted">${g.items.length}</span><button class="icon-btn" data-act="addExp" data-k="${g.t}" aria-label="Add ${TYPES[g.t].label.toLowerCase()} entry" title="Add ${TYPES[g.t].label.toLowerCase()} entry">${I.plus}</button></div>
       ${g.items.map(e=>`<button class="lrow ${e.id===ui.libSel?'on':''} ${ui.fresh===e.id?'fresh':''}" data-act="libSel" data-id="${e.id}" data-row="${e.id}" ${e.id===ui.libSel?'aria-current="true"':''}><span class="t">${esc(entryLabel(e))}</span><span class="s">${esc(rowSub(e))||'&nbsp;'}</span>${e.bullets.length?`<span class="n" title="${plural(e.bullets.length,'bullet')}">${e.bullets.length}</span>`:''}</button>`).join('')}</div>`).join('')
       ||(ui.libQuery?`<p class="muted small" style="padding:12px">Nothing matches “${esc(ui.libQuery)}”.</p>`:`<div class="empty" style="margin:8px"><p>Your library is empty. Pick a type above and click New to add your first entry.</p></div>`)}</div>
     ${S.experiences.length>1?`<div class="lib-list-foot"><button class="btn ghost sm" data-act="sortLib">Sort each group by date</button></div>`:''}
@@ -1365,31 +1504,48 @@ function libExperience(){
     :showEditor?`<section class="lib-edit panel"><div class="empty"><p>Select an entry on the left to edit it.</p></div></section>`:'';
   return `<div class="lib">${list}${editor}</div>`;
 }
-const typeSelect=e=>`<select data-ch="expType" data-id="${e.id}" aria-label="Type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${e.type===k?'selected':''}>${v.label}</option>`).join('')}</select>`;
+function dateInput(scope,id,key,val,label){
+  const [y,m]=String(val||'').split('-');
+  return `<div class="field"><span>${label}</span><div class="datepick" data-scope="${scope}" data-id="${id}" data-k="${key}"><select data-in="date" aria-label="${label}, month (optional)"><option value="">Month</option>${MON.map((n,i)=>`<option value="${pad(i+1)}" ${m===pad(i+1)?'selected':''}>${n}</option>`).join('')}</select><input data-in="date" inputmode="numeric" maxlength="4" placeholder="Year" value="${esc(y||'')}" aria-label="${label}, year"></div></div>`;
+}
 function entryEditor(e){
-  const form=formOf(e),edu=e.type==='education';
+  const form=formOf(e),t=e.type;
   const fld=(k,l,ph='',extra='',cls='')=>`<label class="field ${cls}"><span>${l}</span><input data-in="exp" data-id="${e.id}" data-k="${k}" value="${esc(e[k])}" placeholder="${ph}" ${extra}></label>`;
-  const month=(k,l)=>`<label class="field"><span>${l}</span><input type="month" data-in="exp" data-id="${e.id}" data-k="${k}" value="${esc(e[k])}"></label>`;
-  const used=S.resumes.filter(r=>r.picks[e.id]);
-  const notIn=S.resumes.filter(r=>!r.picks[e.id]);
-  let fields='';
-  if(form==='cite'){
-    fields=`<label class="field"><span>Citation</span><textarea class="auto cite-in" rows="3" data-in="exp" data-id="${e.id}" data-k="citation" placeholder="Carter, R., &amp; Lee, M. (2026). Title of the paper. *Journal Name*, 12(3), 45–67.">${esc(e.citation)}</textarea></label>
-      <p class="fmt-hint">Use *asterisks* for italics and **double asterisks** for bold, for example to bold your own name.</p>
-      <div class="ed-grid">${month('start','Date')}</div>`;
-  }else if(form==='line'){
-    fields=`${fld('role',e.type==='grant'?'Grant or fellowship':'Award or honor','','','big')}
-      <div class="ed-grid">${fld('org',e.type==='grant'?'Funder':'Awarded by')}${e.type==='grant'?fld('amount','Amount','$5,000'):fld('location','Location (optional)')}${month('start','Date')}</div>`;
+  const area=(k,l,ph,rows=2)=>`<label class="field"><span>${l}</span><textarea class="auto" rows="${rows}" data-in="exp" data-id="${e.id}" data-k="${k}" placeholder="${ph}">${esc(e[k])}</textarea></label>`;
+  const D=(k,l)=>dateInput('exp',e.id,k,e[k],l);
+  const range=(cur,startL='Start',endL='End')=>`<div class="ed-grid dates">${D('start',startL)}${e.current?`<div class="field"><span>${endL}</span><div class="present">Present</div></div>`:D('end',endL)}${cur?`<label class="check"><input type="checkbox" data-ch="expCurrent" data-id="${e.id}" ${e.current?'checked':''}> ${cur}</label>`:''}</div>`;
+  let fields='',bulletsTitle='Bullets',bulletsHint='Drag to reorder. Each bullet can be switched on or off per resume.',addLabel='Add a bullet';
+  if(t==='experience'){
+    fields=`${fld('role','Role or title','Operations Analyst','','big')}<div class="ed-grid">${fld('org','Organization','Company, nonprofit or school')}${fld('location','Location','City, State')}</div>${range('I currently do this')}`;
+  }else if(t==='education'){
+    fields=`${fld('org','School','Yale University','','big')}<div class="ed-grid">${fld('role','Degree','Bachelor of Arts in Economics')}${fld('location','Location','New Haven, CT')}</div>
+      <div class="ed-grid">${fld('honors','Latin honors (shown in italics)','magna cum laude','style="font-style:italic"')}${fld('gpa','GPA (optional)','3.8')}</div>
+      ${range('In progress','Start','Graduation')}
+      <div class="ed-grid">${fld('thesis','Thesis title (optional)','')}${fld('advisor','Thesis advisor (optional)','Prof. Jane Smith')}</div>
+      ${area('coursework','Relevant coursework (optional)','Econometrics, Game Theory, Labor Economics')}`;
+    bulletsTitle='Other details';bulletsHint='Minors, study abroad, activities';addLabel='Add a detail';
+  }else if(t==='research'){
+    fields=`${fld('role','Position','Research Assistant','','big')}<div class="ed-grid">${fld('org','Lab, group or institution','Labor Economics Lab, Yale University')}${fld('advisor','Advisor or PI (optional)','Prof. Jane Smith')}</div><div class="ed-grid">${fld('location','Location','')}</div>${range('Ongoing')}`;
+  }else if(t==='teaching'){
+    fields=`${fld('course','Course','ECON 115: Introductory Microeconomics','','big')}<div class="ed-grid">${fld('role','Your role','Teaching Assistant')}${fld('org','Institution','Yale University')}</div><div class="ed-grid">${fld('location','Location','')}</div>${range('Teaching now','First term','Last term')}`;
+  }else if(t==='project'){
+    fields=`${fld('role','Project name','Inventory forecasting model','','big')}<div class="ed-grid">${fld('org','Context or tools (optional)','Built with Python and Tableau')}${fld('link','Link (optional)','github.com/you/project')}</div>${range('Ongoing')}`;
+  }else if(t==='award'){
+    fields=`${fld('role','Award or honor','Phi Beta Kappa','','big')}<div class="ed-grid">${fld('org','Awarded by','Yale University')}${D('start','Date')}</div>`;
+    bulletsTitle='Details (optional)';bulletsHint='One line about what it recognized';addLabel='Add a detail line';
+  }else if(t==='grant'){
+    fields=`${fld('role','Grant or fellowship','Graduate Research Fellowship','','big')}<div class="ed-grid">${fld('org','Funder','National Science Foundation')}${fld('amount','Amount (optional)','$5,000')}</div>${range('')}`;
+    bulletsTitle='Details (optional)';bulletsHint='What it funded';addLabel='Add a detail line';
   }else{
-    fields=`${fld('role',edu?'Degree':'Role or title',edu?'Bachelor of Arts in Economics':'','','big')}
-      <div class="ed-grid">${fld('org',edu?'School':'Organization')}${fld('location','Location')}</div>
-      ${edu?`<div class="ed-grid">${fld('honors','Latin honors (shown in italics)','magna cum laude','style="font-style:italic"')}${fld('gpa','GPA (optional)','3.8')}</div>`:''}
-      <div class="ed-grid dates">${month('start','Start')}${e.current?`<div class="field"><span>End</span><div class="present">Present</div></div>`:month('end','End')}<label class="check"><input type="checkbox" data-ch="expCurrent" data-id="${e.id}" ${e.current?'checked':''}> ${edu?'In progress':'I currently do this'}</label></div>`;
+    fields=`<div class="ed-grid"><label class="field"><span>Kind</span><select data-in="exp" data-id="${e.id}" data-k="kind"><option value="publication" ${e.kind!=='presentation'?'selected':''}>Publication</option><option value="presentation" ${e.kind==='presentation'?'selected':''}>Presentation or poster</option></select></label>${D('start','Date')}</div>
+      <label class="field"><span>Citation</span><textarea class="auto cite-in" rows="3" data-in="exp" data-id="${e.id}" data-k="citation" placeholder="Carter, R., &amp; Lee, M. (2026). Title of the paper. *Journal Name*, 12(3), 45–67.">${esc(e.citation)}</textarea></label>
+      <p class="fmt-hint">Use *asterisks* for italics and **double asterisks** for bold, for example to bold your own name. Write it in the citation style your field uses.</p>`;
   }
-  const bl=form==='cite'?'':`<div class="ed-sec"><div class="ed-sec-head"><h3>${edu?'Details':form==='line'?'Details (optional)':'Bullets'}</h3><span class="muted small">${edu?'Coursework, thesis, activities':form==='line'?'One line about what it recognized':'Drag to reorder. Each bullet can be switched on or off per resume.'}</span></div>
+  const used=S.resumes.filter(r=>r.picks[e.id]),notIn=S.resumes.filter(r=>!r.picks[e.id]);
+  const bl=form==='cite'?'':`<div class="ed-sec"><div class="ed-sec-head"><h3>${bulletsTitle}</h3><span class="muted small">${bulletsHint}</span></div>
     <div class="bullets" data-list="${e.id}">${e.bullets.map(b=>tileHTML(e,b)).join('')}</div>
-    <button class="btn sm" data-act="addBullet" data-id="${e.id}" style="margin-top:8px">${I.plus}${edu?'Add a detail':form==='line'?'Add a detail line':'Add a bullet'}</button></div>`;
-  return `<div class="ed-top"><div class="ed-type"><span class="muted small">Type</span>${typeSelect(e)}</div><span class="spacer"></span>
+    <button class="btn sm" data-act="addBullet" data-id="${e.id}" style="margin-top:8px">${I.plus}${addLabel}</button></div>`;
+  return `<div class="ed-top" style="--tc:var(--t-${t})"><span class="type-tag">${TYPES[t].label}</span><select class="ed-retype" data-ch="expType" data-id="${e.id}" aria-label="Change type" title="Change type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${t===k?'selected':''}>${k===t?'Change type…':v.label}</option>`).join('')}</select><span class="spacer"></span>
       <button class="icon-btn" data-act="expMove" data-id="${e.id}" data-d="-1" aria-label="Move up in list" title="Move up in list">${I.up}</button>
       <button class="icon-btn" data-act="expMove" data-id="${e.id}" data-d="1" aria-label="Move down in list" title="Move down in list">${I.down}</button>
       <button class="icon-btn" data-act="dupExp" data-id="${e.id}" aria-label="Duplicate" title="Duplicate">${I.copy}</button>
@@ -1421,56 +1577,29 @@ function tileHTML(e,b){
 function libSkills(){
   const cats=[...new Set(S.skills.map(s=>s.cat||'Skills'))];
   const used=id=>allBullets().filter(x=>x.b.tags.includes(id)).length;
-  return `<div class="panel" style="max-width:920px">
-    <div class="panel-head"><div><h2>Skills</h2><p class="small muted" style="margin:4px 0 0">Group skills by category. Tag bullets with them, then highlight or auto-pick blocks by skill in the builder.</p></div><div class="row"><button class="btn" data-act="bulkSkills">Paste a list</button><button class="btn primary" data-act="addSkill">${I.plus}Add skill</button></div></div>
-    <datalist id="skillcats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}<option value="Tools"><option value="Languages"><option value="Core strengths"></datalist>
-    ${cats.map(c=>`<div class="skill-group"><h3 style="margin-bottom:6px">${esc(c)}</h3>${S.skills.filter(s=>(s.cat||'Skills')===c).map(s=>`<div class="skill-row">
-      <input class="q" data-in="skill" data-id="${s.id}" data-k="name" value="${esc(s.name)}" aria-label="Skill name" style="font-weight:600">
-      <input class="q" list="skillcats" data-in="skill" data-id="${s.id}" data-k="cat" value="${esc(s.cat)}" aria-label="Category" data-rerender="1">
-      <span class="small muted uses">${plural(used(s.id),'block')}</span>
-      <button class="icon-btn danger" data-act="delSkill" data-id="${s.id}" aria-label="Delete skill">${I.trash}</button>
-    </div>`).join('')}</div>`).join('')||`<div class="empty"><p>No skills yet.</p></div>`}
-  </div>`;
+  return `<div class="tab-head"><p class="muted">Group skills into categories. Click a skill to rename it, drag it to another category, and tag bullets with skills in your entries.</p><div class="row"><button class="btn" data-act="bulkSkills">Paste a list</button><button class="btn primary" data-act="newSkillCat">${I.plus}New category</button></div></div>
+  ${cats.length?`<div class="skgrid">${cats.map(c=>{const list=S.skills.filter(s=>(s.cat||'Skills')===c);return `<section class="skcat" data-skcat="${esc(c)}">
+    <div class="skcat-head"><input class="q skcat-name" data-ch="renameCat" data-old="${esc(c)}" value="${esc(c)}" aria-label="Category name"><span class="muted small">${list.length}</span><button class="icon-btn danger" data-act="delSkillCat" data-k="${esc(c)}" aria-label="Delete category ${esc(c)}" title="Delete category">${I.trash}</button></div>
+    <div class="pills">${list.map(s=>{const u=used(s.id);return `<span class="pill" draggable="true" data-drag-skill="${s.id}" title="${u?`Tagged on ${plural(u,'bullet')}`:'Not tagged on any bullets yet'}"><input data-in="skill" data-id="${s.id}" data-k="name" value="${esc(s.name)}" size="${Math.max(3,s.name.length)}" aria-label="Skill name"><button data-act="delSkill" data-id="${s.id}" aria-label="Delete ${esc(s.name)}">×</button></span>`}).join('')}</div>
+    <input class="add-pill" data-enter="addSkillTo" data-cat="${esc(c)}" placeholder="Add a skill, then press Enter" aria-label="Add a skill to ${esc(c)}">
+  </section>`}).join('')}</div>`:`<div class="empty"><p>No skills yet. Add a category, or paste a list you already have.</p></div>`}`;
 }
 function libSummaries(){
-  return `<div class="row" style="margin-bottom:16px"><p class="muted" style="margin:0;flex:1;min-width:240px">Keep a few summaries angled at different kinds of roles. Each resume version picks one.</p><button class="btn primary" data-act="addSummary">${I.plus}Add summary</button></div>
-  <div class="card-list">${S.summaries.map(s=>{const w=(s.text.trim().match(/\S+/g)||[]).length;return `<div class="story-card">
-    <div class="row"><input class="q title" data-in="summary" data-id="${s.id}" data-k="label" value="${esc(s.label)}" aria-label="Summary label" style="flex:1"><button class="icon-btn danger" data-act="delSummary" data-id="${s.id}" aria-label="Delete">${I.trash}</button></div>
-    <textarea class="auto" rows="4" data-in="summary" data-id="${s.id}" data-k="text" aria-label="Summary text">${esc(s.text)}</textarea>
+  return `<div class="tab-head"><p class="muted">Keep a few summaries angled at different kinds of roles. Each resume picks one in the builder, or none.</p><button class="btn primary" data-act="addSummary">${I.plus}New summary</button></div>
+  <div class="sumlist">${S.summaries.map(s=>{const w=(plain(s.text).trim().match(/\S+/g)||[]).length;const used=S.resumes.filter(r=>r.summaryId===s.id);return `<section class="sumcard">
+    <div class="sumcard-head"><input class="q sum-label" data-in="summary" data-id="${s.id}" data-k="label" value="${esc(s.label)}" placeholder="Name this summary" aria-label="Summary name"><span class="spacer"></span>${used.map(r=>`<span class="chip plain">${esc(r.name)}</span>`).join('')}<button class="icon-btn danger" data-act="delSummary" data-id="${s.id}" aria-label="Delete summary">${I.trash}</button></div>
+    <textarea class="auto" rows="3" data-in="summary" data-id="${s.id}" data-k="text" placeholder="Two or three sentences about who you are and what you bring" aria-label="Summary text">${esc(s.text)}</textarea>
     <span class="small ${w>70?'':'muted'}" style="${w>70?'color:var(--danger)':''}" data-wc="${s.id}">${w} words${w>70?', aim for under 60':''}</span>
-  </div>`}).join('')||`<div class="empty"><p>No summaries yet.</p></div>`}</div>`;
+  </section>`}).join('')||`<div class="empty"><p>No summaries yet.</p></div>`}</div>`;
 }
-function libProfile(){
-  const P=S.profile;
-  const f=(k,l,ph='')=>`<label class="field"><span>${l}</span><input data-in="profile" data-k="${k}" value="${esc(P[k])}" placeholder="${ph}"></label>`;
-  return `<div class="grid2" style="align-items:start;max-width:1100px">
-  <section class="panel"><div class="panel-head"><h2>Profile</h2></div>
-    <div class="stack" style="display:flex;flex-direction:column;gap:12px">
-      ${f('name','Full name')}${f('title','Headline','e.g. Program & Operations Coordinator')}
-      <div class="grid2">${f('email','Email')}${f('phone','Phone')}</div>${f('location','City, state')}
-      <div class="field"><span>Links</span>${P.links.map(l=>`<div class="row" style="flex-wrap:nowrap"><input data-in="link" data-id="${l.id}" data-k="label" value="${esc(l.label)}" placeholder="Label" style="max-width:130px"><input data-in="link" data-id="${l.id}" data-k="url" value="${esc(l.url)}" placeholder="linkedin.com/in/you"><button class="icon-btn danger" data-act="delLink" data-id="${l.id}" aria-label="Remove link">${I.trash}</button></div>`).join('')}
-      <button class="btn sm" data-act="addLink" style="align-self:flex-start">${I.plus}Add link</button></div>
-    </div>
-  </section>
-  <section class="panel"><div class="panel-head"><h2>Certifications & awards</h2><button class="btn sm" data-act="addCert">${I.plus}Add</button></div>
-    <div class="list">${S.certs.map(c=>`<div class="list-item" style="flex-wrap:wrap"><input class="q" data-in="cert" data-id="${c.id}" data-k="name" value="${esc(c.name)}" placeholder="Name" style="flex:2;min-width:180px;font-weight:600"><input class="q" data-in="cert" data-id="${c.id}" data-k="issuer" value="${esc(c.issuer)}" placeholder="Issuer" style="flex:1;min-width:120px"><input type="month" data-in="cert" data-id="${c.id}" data-k="date" value="${esc(c.date)}" style="width:auto"><button class="icon-btn danger" data-act="delCert" data-id="${c.id}" aria-label="Delete">${I.trash}</button></div>`).join('')||'<p class="muted">None yet.</p>'}</div>
-  </section></div>`;
+function libCerts(){
+  return `<div class="tab-head"><p class="muted">Certifications and licenses. Pick which ones show on each resume in the builder.</p><button class="btn primary" data-act="addCert">${I.plus}New certification</button></div>
+  ${S.certs.length?`<div class="certlist">${S.certs.map(c=>`<div class="certrow"><label class="field"><span>Name</span><input data-in="cert" data-id="${c.id}" data-k="name" value="${esc(c.name)}" placeholder="Google Project Management Certificate"></label><label class="field"><span>Issued by</span><input data-in="cert" data-id="${c.id}" data-k="issuer" value="${esc(c.issuer)}" placeholder="Coursera"></label>${dateInput('cert',c.id,'date',c.date,'Date')}<button class="icon-btn danger" data-act="delCert" data-id="${c.id}" aria-label="Delete certification" style="align-self:end;margin-bottom:6px">${I.trash}</button></div>`).join('')}</div>`:`<div class="empty"><p>No certifications yet.</p></div>`}`;
 }
 
 /* ================= BUILDER ================= */
 const GRIP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
 const KIND_LABEL={summary:'Summary',skills:'Skills',certs:'Certifications',entries:''};
-function builderBlocks(r){
-  const allClosed=r.sections.every(s=>ui.secClosed.has(s.id));
-  let h=`<div class="bb-tools"><span class="small muted">${plural(r.sections.filter(s=>s.on).length,'section')} shown</span><span class="spacer"></span><button class="btn ghost sm" data-act="toggleAllSecs">${allClosed?'Expand all':'Collapse all'}</button></div>`;
-  h+=r.sections.map((sec,i)=>sectionCard(r,sec,i)).join('');
-  h+=`<button class="btn add-sec" data-act="addSection">${I.plus}Add a section</button>`;
-  const unplaced=S.experiences.filter(e=>!r.picks[e.id]);
-  if(unplaced.length)h+=`<div class="tray"><div class="tray-head"><h3>Not on this ${r.doc==='cv'?'CV':'resume'}</h3><span class="muted small">${unplaced.length}</span></div><p class="small muted" style="margin:0 0 8px">Drag into a section, or choose where it goes.</p>${unplaced.map(e=>`<div class="bentry" data-entry="${e.id}" data-sec="">
-      <div class="bentry-head"><span class="drag-handle" draggable="true" data-drag-entry="${e.id}" data-from="" title="Drag into a section" aria-hidden="true">${GRIP}</span><div class="txt"><b>${esc(entryLabel(e))}</b><small>${esc([TYPES[e.type].label,entrySub(e)].filter(Boolean).join(', '))}</small></div>
-      <select class="mini-sel" data-ch="moveEntry" data-id="${e.id}" aria-label="Add to section"><option value="">Add to…</option>${r.sections.filter(s=>s.kind==='entries').map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select></div></div>`).join('')}</div>`;
-  return h;
-}
 function sectionCard(r,sec,i){
   const closed=ui.secClosed.has(sec.id);let body='',count='';
   if(sec.kind==='summary'){
@@ -1481,7 +1610,7 @@ function sectionCard(r,sec,i){
     body=S.skills.length?`<div class="row" style="margin-bottom:6px"><button class="btn ghost sm" data-act="skillsAll" data-v="1">Select all</button><button class="btn ghost sm" data-act="skillsAll" data-v="0">None</button></div><div class="chips">${S.skills.map(s=>`<button class="chip-btn ${r.skillIds.includes(s.id)?'on':''}" data-act="pickSkill" data-id="${s.id}" aria-pressed="${r.skillIds.includes(s.id)}">${esc(s.name)}</button>`).join('')}</div>`:'<p class="small muted">Add skills in Block library, Skills.</p>';
   }else if(sec.kind==='certs'){
     count=`${r.certIds.length} of ${S.certs.length}`;
-    body=S.certs.map(c=>`<label class="pick"><input type="checkbox" data-ch="pickCert" data-id="${c.id}" ${r.certIds.includes(c.id)?'checked':''}><span class="txt">${esc(c.name)}<small>${esc(c.issuer)}</small></span></label>`).join('')||'<p class="small muted">Add certifications in Block library, Profile & certifications.</p>';
+    body=S.certs.map(c=>`<label class="pick"><input type="checkbox" data-ch="pickCert" data-id="${c.id}" ${r.certIds.includes(c.id)?'checked':''}><span class="txt">${esc(c.name)}<small>${esc(c.issuer)}</small></span></label>`).join('')||'<p class="small muted">Add certifications in Block library, Certifications.</p>';
   }else{
     count=plural(sec.items.length,'entry','entries');
     const others=S.experiences.filter(e=>!sec.items.includes(e.id));
@@ -1493,7 +1622,7 @@ function sectionCard(r,sec,i){
       <span class="drag-handle" draggable="true" data-drag-sec="${sec.id}" title="Drag to reorder sections" aria-hidden="true">${GRIP}</span>
       <button class="icon-btn chev" data-act="secToggle" data-sec="${sec.id}" aria-expanded="${!closed}" aria-label="${closed?'Expand':'Collapse'} ${esc(sec.title)}">${closed?I.chevRight:I.chev}</button>
       <input class="q bsec-title" data-in="secTitle" data-sec="${sec.id}" value="${esc(sec.title)}" aria-label="Section title">
-      <span class="bsec-count">${count}</span>
+      <span class="bsec-count">${sec.on?count:'Hidden'}</span>
       <label class="switch" title="${sec.on?'Showing on the page':'Hidden from the page'}"><input type="checkbox" data-ch="secOn" data-sec="${sec.id}" ${sec.on?'checked':''} aria-label="Show ${esc(sec.title)} on the page"><span></span></label>
       <details class="more"><summary class="icon-btn" aria-label="More for ${esc(sec.title)}">${I.dots}</summary><div class="menu">
         <button data-act="secMove" data-sec="${sec.id}" data-d="-1" ${i===0?'disabled':''}>${I.up}Move up</button>
@@ -1502,15 +1631,46 @@ function sectionCard(r,sec,i){
       </div></details>
     </div>${closed?'':`<div class="bsec-body" data-drop-sec="${sec.kind==='entries'?sec.id:''}">${body}</div>`}</div>`;
 }
+function headerCard(r){
+  const P=S.profile,h=r.head||{},hide=h.hide||{},closed=ui.secClosed.has('__head');
+  const crow=(k,ph,val,inAttrs)=>`<div class="crow"><input type="checkbox" data-ch="headShow" data-k="${k}" ${!hide[k]?'checked':''} aria-label="Show on this version"><input ${inAttrs} value="${esc(val)}" placeholder="${ph}"></div>`;
+  return `<div class="bsec head-card ${closed?'closed':''}" data-secid="__head">
+    <div class="bsec-head"><button class="icon-btn chev" data-act="secToggle" data-sec="__head" aria-expanded="${!closed}" aria-label="${closed?'Expand':'Collapse'} header">${closed?I.chevRight:I.chev}</button>
+      <span class="bsec-title static">Header</span><span class="bsec-count">${esc(P.name||'Add your name')}</span></div>
+    ${closed?'':`<div class="bsec-body head-body">
+      <label class="field"><span>Name <em>same on every version</em></span><input data-in="profile" data-k="name" value="${esc(P.name)}" placeholder="Your full name"></label>
+      <div class="field"><span>Headline <em>this version only</em></span>${crow('title',P.title||'e.g. Operations Analyst',h.title||'','data-in="rhead" data-k="title" aria-label="Headline"')}</div>
+      <div class="field"><span>Contact <em>uncheck anything to hide it on this version</em></span>
+        ${crow('email','Email',P.email,'data-in="profile" data-k="email" type="email" aria-label="Email"')}
+        ${crow('phone','Phone',P.phone,'data-in="profile" data-k="phone" aria-label="Phone"')}
+        ${crow('location','City, State',P.location,'data-in="profile" data-k="location" aria-label="Location"')}
+        ${P.links.map(l=>`<div class="crow"><input type="checkbox" data-ch="headShow" data-k="l_${l.id}" ${!hide['l_'+l.id]?'checked':''} aria-label="Show this link"><input data-in="link" data-id="${l.id}" data-k="url" value="${esc(l.url)}" placeholder="linkedin.com/in/you" aria-label="Link"><button class="icon-btn danger" data-act="delLink" data-id="${l.id}" aria-label="Remove link">${I.x}</button></div>`).join('')}
+        <button class="btn ghost sm" data-act="addLink" style="align-self:flex-start">${I.plus}Add a link</button>
+      </div></div>`}</div>`;
+}
+function builderBlocks(r){
+  const ids=['__head',...r.sections.map(s=>s.id)],allClosed=ids.every(id=>ui.secClosed.has(id));
+  let h=`<div class="bb-tools"><span class="small muted">Drag sections and entries to reorder them.</span><span class="spacer"></span><button class="btn ghost sm" data-act="toggleAllSecs">${allClosed?'Expand all':'Collapse all'}</button></div>`;
+  h+=headerCard(r);
+  h+=r.sections.map((sec,i)=>sectionCard(r,sec,i)).join('');
+  h+=`<button class="btn add-sec" data-act="addSection">${I.plus}Add a section</button>`;
+  const unplaced=S.experiences.filter(e=>!r.picks[e.id]);
+  if(unplaced.length)h+=`<div class="tray"><div class="tray-head"><h3>Not on this ${r.doc==='cv'?'CV':'resume'}</h3><span class="muted small">${unplaced.length}</span></div><p class="small muted" style="margin:0 0 8px">Drag into a section, or choose where it goes.</p>${unplaced.map(e=>`<div class="bentry" data-entry="${e.id}" data-sec="">
+      <div class="bentry-head"><span class="drag-handle" draggable="true" data-drag-entry="${e.id}" title="Drag into a section" aria-hidden="true">${GRIP}</span><div class="txt"><span class="type-tag sm" style="--tc:var(--t-${e.type})">${TYPES[e.type].label}</span><b>${esc(entryLabel(e))}</b><small>${esc(entrySub(e))}</small></div>
+      <select class="mini-sel" data-ch="moveEntry" data-id="${e.id}" aria-label="Add to section"><option value="">Add to…</option>${r.sections.filter(s=>s.kind==='entries').map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select></div></div>`).join('')}</div>`;
+  return h;
+}
 function entryCard(r,sec,e){
   const p=r.picks[e.id]||[];
-  const on=p.map(id=>e.bullets.find(b=>b.id===id)).filter(Boolean), off=e.bullets.filter(b=>!p.includes(b.id));
-  const idx=sec.items.indexOf(e.id);
-  const bp=(b,checked)=>{const c=coach(b.text);const showDot=formOf(e)==='entry'&&e.type!=='education';return `<label class="pick pick-b ${checked?'':'unpicked'}" data-pb="${b.id}" data-eid="${e.id}">${checked?`<span class="bh" draggable="true" data-drag-bullet="${b.id}" data-eid="${e.id}" title="Drag to reorder" aria-hidden="true">${GRIP}</span>`:'<span class="bh"></span>'}<input type="checkbox" data-ch="pickBullet" data-eid="${e.id}" data-bid="${b.id}" ${checked?'checked':''}><span class="txt">${esc(plain(b.text)||'Empty bullet')}</span>${showDot?`<i class="sdot s${c.score}" title="${esc(c.tip)}"></i>`:''}</label>`};
+  const on=p.map(id=>e.bullets.find(b=>b.id===id)).filter(Boolean),off=e.bullets.filter(b=>!p.includes(b.id));
+  const idx=sec.items.indexOf(e.id),key=sec.id+':'+e.id,open=ui.entryOpen.has(key);
+  const showDot=formOf(e)==='entry'&&e.type!=='education';
+  const bp=(b,checked)=>{const c=coach(b.text);return `<label class="pick pick-b ${checked?'':'unpicked'}" data-pb="${b.id}" data-eid="${e.id}">${checked?`<span class="bh" draggable="true" data-drag-bullet="${b.id}" data-eid="${e.id}" title="Drag to reorder" aria-hidden="true">${GRIP}</span>`:'<span class="bh"></span>'}<input type="checkbox" data-ch="pickBullet" data-eid="${e.id}" data-bid="${b.id}" ${checked?'checked':''}><span class="txt">${esc(plain(b.text)||'Empty bullet')}</span>${showDot?`<i class="sdot s${c.score}" title="${esc(c.tip)}"></i>`:''}</label>`};
   const moveTo=r.sections.filter(s=>s.kind==='entries'&&s.id!==sec.id);
-  return `<div class="bentry" data-entry="${e.id}" data-sec="${sec.id}">
-    <div class="bentry-head"><span class="drag-handle" draggable="true" data-drag-entry="${e.id}" data-from="${sec.id}" title="Drag to move" aria-hidden="true">${GRIP}</span>
-      <div class="txt"><b>${esc(entryLabel(e))}</b><small>${esc([entrySub(e),e.bullets.length?`${on.length} of ${e.bullets.length} bullets`:''].filter(Boolean).join(', '))}</small></div>
+  return `<div class="bentry ${open?'open':''}" data-entry="${e.id}" data-sec="${sec.id}">
+    <div class="bentry-head"><span class="drag-handle" draggable="true" data-drag-entry="${e.id}" title="Drag to move" aria-hidden="true">${GRIP}</span>
+      <button class="txt bentry-toggle" data-act="entryToggle" data-k="${key}" aria-expanded="${open}" ${e.bullets.length?'':'disabled'}><span class="type-tag sm" style="--tc:var(--t-${e.type})">${TYPES[e.type].label}</span><b>${esc(entryLabel(e))}</b><small>${esc([entrySub(e),e.bullets.length?`${on.length} of ${e.bullets.length} bullets on`:''].filter(Boolean).join(', '))}</small></button>
+      ${e.bullets.length?`<button class="icon-btn" data-act="entryToggle" data-k="${key}" aria-label="${open?'Hide':'Show'} bullets">${open?I.chevUp:I.chev}</button>`:''}
       <details class="more"><summary class="icon-btn" aria-label="More for ${esc(entryLabel(e))}">${I.dots}</summary><div class="menu">
         <button data-act="entryMove" data-sec="${sec.id}" data-id="${e.id}" data-d="-1" ${idx===0?'disabled':''}>${I.up}Move up</button>
         <button data-act="entryMove" data-sec="${sec.id}" data-id="${e.id}" data-d="1" ${idx===sec.items.length-1?'disabled':''}>${I.down}Move down</button>
@@ -1518,7 +1678,7 @@ function entryCard(r,sec,e){
         <button data-act="editEntry" data-id="${e.id}">${I.ext}Edit in library</button>
         <button data-act="removeEntry" data-id="${e.id}" class="danger">${I.x}Take off this ${r.doc==='cv'?'CV':'resume'}</button>
       </div></details></div>
-    ${e.bullets.length?`<div class="bbul">${on.map(b=>bp(b,true)).join('')}${off.map(b=>bp(b,false)).join('')}</div>`:''}
+    ${open&&e.bullets.length?`<div class="bbul">${on.map(b=>bp(b,true)).join('')}${off.map(b=>bp(b,false)).join('')}<div class="bbul-foot"><button class="btn ghost sm" data-act="bulletsAll" data-eid="${e.id}" data-v="1">All on</button><button class="btn ghost sm" data-act="bulletsAll" data-eid="${e.id}" data-v="0">All off</button></div></div>`:''}
   </div>`;
 }
 function builderDesign(r){
@@ -1655,41 +1815,41 @@ function viewJobs(){
 }
 function openJob(id){
   const j=S.jobs.find(x=>x.id===id);if(!j)return;
-  const f=(k,l,type='text',ph='')=>`<label class="field"><span>${l}</span><input type="${type}" data-in="job" data-id="${j.id}" data-k="${k}" value="${esc(j[k])}" placeholder="${ph}"></label>`;
+  const f=(k,l,ph='',type='text')=>`<label class="field"><span>${l}</span><input type="${type}" data-in="job" data-id="${j.id}" data-k="${k}" value="${esc(j[k])}" placeholder="${ph}"></label>`;
   const ta=(k,l,rows,ph)=>`<label class="field"><span>${l}</span><textarea rows="${rows}" data-in="job" data-id="${j.id}" data-k="${k}" placeholder="${ph}">${esc(j[k])}</textarea></label>`;
-  openModal(`<div class="modal-head"><h2 style="flex:1">${esc(j.company||'New application')}</h2><button class="icon-btn" data-act="closeModal" aria-label="Close">${I.x}</button></div>
-  <div class="stack">
-    <div class="grid2">${f('company','Company')}${f('role','Role')}</div>
-    ${f('location','Location')}
-    <div class="field" data-job-modal="${j.id}"><span>Pay</span><div class="pay-row">
-      <div class="paytype" role="group" aria-label="Pay type" style="margin:0 0 6px"><button class="${j.offer.payType!=='hourly'?'on':''}" data-act="payType" data-id="${j.id}" data-v="salary">Salary</button><button class="${j.offer.payType==='hourly'?'on':''}" data-act="payType" data-id="${j.id}" data-v="hourly">Hourly</button></div>
-      ${j.offer.payType==='hourly'?`<label class="field"><span>Per hour</span><div class="money-in"><input inputmode="decimal" data-in="offer" data-id="${j.id}" data-k="hourly" value="${j.offer.hourly||''}" placeholder="0"></div></label><label class="field"><span>Hours / week</span><input inputmode="decimal" data-in="offer" data-id="${j.id}" data-k="hours" value="${esc(j.offer.hours)}"></label>`
-      :`<label class="field"><span>Salary</span><div class="money-in"><input inputmode="numeric" data-in="offer" data-id="${j.id}" data-k="base" value="${fmtMoneyIn(j.offer.base)}" placeholder="0"></div></label>`}
-      ${f('salary','Posted range (optional)','text','$60–70K')}
-    </div><small class="muted" style="font-size:12.5px">This is the same pay used in Compare offers, so you only enter it once.</small></div>
-    <label class="field"><span>Stage</span><select data-ch="jobStatus" data-id="${j.id}">${STAGES.map(s=>`<option value="${s.k}" ${j.status===s.k?'selected':''}>${s.l}</option>`).join('')}</select></label>
-    <div class="grid3">${f('applied','Applied','date')}${f('followUp','Follow up','date')}${f('interview','Interview','date')}</div>
-    <div class="row"><button class="btn sm" data-act="followIn" data-id="${j.id}" data-v="3">Follow up in 3 days</button><button class="btn sm" data-act="followIn" data-id="${j.id}" data-v="7">In a week</button>${j.url?`<a class="btn sm" href="${esc(/^https?:/.test(j.url)?j.url:'https://'+j.url)}" target="_blank" rel="noopener">${I.ext}Open posting</a>`:''}</div>
-    ${j.interview||j.followUp?`<div class="row">${j.interview?`<button class="btn sm" data-act="ics" data-id="${j.id}" data-k="interview">${I.ext}Add interview to calendar</button>`:''}${j.followUp?`<button class="btn sm" data-act="ics" data-id="${j.id}" data-k="followUp">${I.ext}Add follow-up to calendar</button>`:''}</div>`:''}
-    ${f('url','Posting link','url','https://')}
-    <label class="field"><span>Resume version sent</span><select data-ch="jobResume" data-id="${j.id}"><option value="">Not chosen</option>${S.resumes.map(r=>`<option value="${r.id}" ${j.resumeId===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label>
-    ${f('contact','Contact','text','Name, title, email')}
-    ${ta('jd','Job description',5,'Paste it here so you can tailor a resume to it later.')}
-    ${ta('notes','Research & notes',4,'What they do, recent news, why you want it')}
-    ${ta('ask','Questions to ask them',3,'One per line')}
-    <div class="field"><span>Email drafts</span><div class="row"><button class="btn sm" data-act="draft" data-id="${j.id}" data-k="followup">Follow-up after applying</button><button class="btn sm" data-act="draft" data-id="${j.id}" data-k="thanks">Thank-you after an interview</button><button class="btn sm" data-act="draft" data-id="${j.id}" data-k="negotiate">Offer response</button></div></div>
-    <div class="row" style="margin-top:6px">
-      <button class="btn primary" data-act="tailor" data-id="${j.id}">${I.wand}Tailor a resume to this job</button>
-      <button class="btn" data-act="toOffer" data-id="${j.id}">${j.compare?'Open offer comparison':'Compare as an offer'}</button>
-      <span class="spacer"></span>
-      <button class="btn danger" data-act="delJob" data-id="${j.id}">${I.trash}Delete</button>
-    </div>
+  const st=STAGES.find(s=>s.k===j.status)||STAGES[0];
+  const link=j.url?esc(/^https?:/i.test(j.url)?j.url:'https://'+j.url):'';
+  openModal(`<div class="modal-head jm-head"><div style="flex:1;min-width:0"><div class="small muted">Application</div><h2 id="jobTitle">${esc(j.company||'New application')}</h2><div class="small muted" id="jobSub">${esc(j.role||'')}</div></div>
+      <label class="stage-pick" style="--sc:${st.c}"><i></i><select data-ch="jobStatus" data-id="${j.id}" aria-label="Stage">${STAGES.map(s=>`<option value="${s.k}" ${j.status===s.k?'selected':''}>${s.l}</option>`).join('')}</select></label>
+      <button class="icon-btn" data-act="closeModal" aria-label="Close">${I.x}</button></div>
+  <div class="jm">
+    <section class="msec"><h3>The job</h3>
+      <div class="grid2">${f('company','Company','Harbor & Pine')}${f('role','Role','Operations Analyst')}</div>
+      <div class="grid2">${f('location','Location','City, or Remote')}<div class="field"><span>Posting link</span><div class="row nowrap"><input data-in="job" data-id="${j.id}" data-k="url" value="${esc(j.url)}" placeholder="Paste the job posting’s web address">${link?`<a class="icon-btn" href="${link}" target="_blank" rel="noopener" aria-label="Open posting" title="Open posting">${I.ext}</a>`:''}</div></div></div>
+    </section>
+    <section class="msec"><h3>Pay</h3>${payBlockHTML(j)}<p class="hint">One number or a range. The same pay is used in Compare offers, so you only enter it once.</p></section>
+    <section class="msec"><h3>Dates</h3>
+      <div class="grid3">${f('applied','Applied','','date')}${f('followUp','Follow up','','date')}${f('interview','Interview','','date')}</div>
+      <div class="row"><button class="btn ghost sm" data-act="followIn" data-id="${j.id}" data-v="3">Follow up in 3 days</button><button class="btn ghost sm" data-act="followIn" data-id="${j.id}" data-v="7">In a week</button>${j.interview?`<button class="btn ghost sm" data-act="ics" data-id="${j.id}" data-k="interview">${I.ext}Interview to calendar</button>`:''}${j.followUp?`<button class="btn ghost sm" data-act="ics" data-id="${j.id}" data-k="followUp">${I.ext}Follow-up to calendar</button>`:''}</div>
+    </section>
+    <section class="msec"><h3>Your materials</h3>
+      <label class="field"><span>Resume sent</span><select data-ch="jobResume" data-id="${j.id}"><option value="">Not chosen yet</option>${S.resumes.map(r=>`<option value="${r.id}" ${j.resumeId===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label>
+      ${ta('jd','Job description',5,'Paste it here so you can tailor a resume to it.')}
+      <button class="btn primary" data-act="tailor" data-id="${j.id}" style="align-self:flex-start">${I.wand}Tailor a resume to this job</button>
+    </section>
+    <section class="msec"><h3>People & notes</h3>
+      ${f('contact','Contact','Name, title, email')}
+      ${ta('notes','Research & notes',4,'What they do, recent news, why you want it')}
+      ${ta('ask','Questions to ask them',3,'One per line')}
+      <div class="field"><span>Email drafts</span><div class="row"><button class="btn sm" data-act="draft" data-id="${j.id}" data-k="followup">Follow-up</button><button class="btn sm" data-act="draft" data-id="${j.id}" data-k="thanks">Thank-you</button><button class="btn sm" data-act="draft" data-id="${j.id}" data-k="negotiate">Offer response</button></div></div>
+    </section>
+    <div class="mfoot"><button class="btn" data-act="toOffer" data-id="${j.id}">${j.compare?'Open in Compare offers':'Add to Compare offers'}</button><span class="spacer"></span><button class="btn danger" data-act="delJob" data-id="${j.id}">${I.trash}Delete application</button></div>
   </div>`,()=>render());
 }
 
 /* ================= OFFERS (part of Applications) ================= */
 const OROWS=[
-  {k:'_pay',l:'Base pay',t:'pay'},{k:'bonus',l:'Annual bonus',t:'money'},{k:'signing',l:'Signing bonus',t:'money'},{k:'equity',l:'Equity per year',t:'money'},
+  {k:'_pay',l:'Pay',t:'pay'},{k:'bonus',l:'Annual bonus',t:'money'},{k:'signing',l:'Signing bonus',t:'money'},{k:'equity',l:'Equity per year',t:'money'},
   {k:'_total',l:'First-year total',t:'calc'},
   {k:'pto',l:'Paid time off (days)',t:'num'},{k:'commute',l:'Commute (min, one way)',t:'num'},
   {k:'flex',l:'Flexibility',t:'rate'},{k:'growth',l:'Growth',t:'rate'},{k:'culture',l:'Team & culture',t:'rate'},{k:'benefits',l:'Benefits',t:'rate'},
@@ -1697,12 +1857,13 @@ const OROWS=[
 ];
 const WEIGHTS=[['pay','Pay'],['pto','Time off'],['flex','Flexibility'],['commute','Commute'],['growth','Growth'],['culture','Culture'],['benefits','Benefits']];
 const comparing=()=>S.jobs.filter(j=>j.compare);
-const annualBase=o=>o.payType==='hourly'?num(o.hourly)*num(o.hours||40)*num(o.weeks||52):num(o.base);
-const total=o=>annualBase(o)+num(o.bonus)+num(o.signing)+num(o.equity);
-const perHour=o=>{const h=num(o.hours||40)*num(o.weeks||52);return h?annualBase(o)/h:0};
+const payMid=p=>{const a=num(p.min),b=num(p.max);return a&&b?(a+b)/2:(a||b)};
+const annualOf=j=>{const p=j.pay,v=payMid(p);return p.type==='hourly'?v*num(p.hours||40)*num(p.weeks||52):v};
+const total=j=>annualOf(j)+num(j.offer.bonus)+num(j.offer.signing)+num(j.offer.equity);
+const perHourOf=j=>{const p=j.pay,h=num(p.hours||40)*num(p.weeks||52);return p.type==='hourly'?payMid(p):(h?annualOf(j)/h:0)};
 function offerScores(){
   const js=comparing();if(!js.length)return{};
-  const get={pay:j=>total(j.offer),pto:j=>num(j.offer.pto),flex:j=>num(j.offer.flex),commute:j=>-num(j.offer.commute),growth:j=>num(j.offer.growth),culture:j=>num(j.offer.culture),benefits:j=>num(j.offer.benefits)};
+  const get={pay:j=>total(j),pto:j=>num(j.offer.pto),flex:j=>num(j.offer.flex),commute:j=>-num(j.offer.commute),growth:j=>num(j.offer.growth),culture:j=>num(j.offer.culture),benefits:j=>num(j.offer.benefits)};
   const W=S.weights;const wsum=Object.values(W).reduce((a,b)=>a+ +b,0)||1;const out={};
   js.forEach(j=>out[j.id]=0);
   WEIGHTS.forEach(([k])=>{const vals=js.map(get[k]);const mn=Math.min(...vals),mx=Math.max(...vals);js.forEach((j,i)=>{out[j.id]+=(mx===mn?1:(vals[i]-mn)/(mx-mn))*(+W[k])})});
@@ -1710,19 +1871,29 @@ function offerScores(){
   return out;
 }
 const fmtMoneyIn=v=>v?Number(v).toLocaleString():'';
-const payLabel=j=>{const o=j.offer||{};if(o.payType==='hourly'&&num(o.hourly))return `$${num(o.hourly).toFixed(2).replace(/\.00$/,'')}/hr`;if(num(o.base))return money(o.base);return j.salary||''};
-function annualNote(o){return o.payType==='hourly'?`≈ ${money(annualBase(o))} a year`:(annualBase(o)?`≈ $${perHour(o).toFixed(2)} an hour`:'')}
+function fmtPayNum(v,hourly){v=num(v);if(!v)return '';if(hourly)return '$'+v.toFixed(2).replace(/\.00$/,'');return v>=1000&&v%1000===0?'$'+(v/1000)+'K':'$'+Math.round(v).toLocaleString()}
+const payLabel=j=>{const p=j.pay,h=p.type==='hourly',a=fmtPayNum(p.min,h),b=fmtPayNum(p.max,h);if(!a&&!b)return '';const s=a&&b?`${a}–${b}`:(a||b);return h?s+'/hr':s};
+function annualNote(j){const p=j.pay;if(!payMid(p))return '';const mid=num(p.min)&&num(p.max)?' at the middle of the range':'';return p.type==='hourly'?`≈ ${money(annualOf(j))} a year${mid}`:`≈ $${perHourOf(j).toFixed(2)} an hour${mid}`}
+function payBlockHTML(j){
+  const p=j.pay,h=p.type==='hourly',v=k=>num(p[k])?(h?String(num(p[k])):Number(num(p[k])).toLocaleString()):'';
+  return `<div class="payblock" data-payblock="${j.id}">
+    <div class="paytype" role="group" aria-label="Pay type"><button class="${h?'':'on'}" data-act="payType" data-id="${j.id}" data-v="salary" aria-pressed="${!h}">Salary</button><button class="${h?'on':''}" data-act="payType" data-id="${j.id}" data-v="hourly" aria-pressed="${h}">Hourly</button></div>
+    <div class="pay-fields">
+      <label class="field"><span>${h?'Per hour':'Per year'}</span><div class="money-in"><input inputmode="decimal" data-in="pay" data-id="${j.id}" data-k="min" value="${v('min')}" placeholder="${h?'25':'60,000'}"></div></label>
+      <label class="field"><span>Up to <em>(for a range)</em></span><div class="money-in"><input inputmode="decimal" data-in="pay" data-id="${j.id}" data-k="max" value="${v('max')}" placeholder="optional"></div></label>
+      ${h?`<label class="field hrs"><span>Hours / week</span><input inputmode="decimal" data-in="pay" data-id="${j.id}" data-k="hours" value="${esc(p.hours)}"></label>`:''}
+    </div>
+    <div class="annual" data-annual="${j.id}">${annualNote(j)}</div>
+  </div>`;
+}
 function offersPanel(){
   const js=comparing();const sc=offerScores();
   const best=js.length>1?Object.entries(sc).sort((a,b)=>b[1]-a[1])[0]?.[0]:null;
   const others=S.jobs.filter(j=>!j.compare&&j.status!=='closed');
   const cell=(j,row)=>{
     const o=j.offer,id=j.id;
-    if(row.t==='calc')return `<td><span data-total="${id}">${money(total(o))}</span></td>`;
-    if(row.t==='pay')return `<td><div class="paytype" role="group" aria-label="Pay type"><button class="${o.payType!=='hourly'?'on':''}" data-act="payType" data-id="${id}" data-v="salary">Salary</button><button class="${o.payType==='hourly'?'on':''}" data-act="payType" data-id="${id}" data-v="hourly">Hourly</button></div>
-      ${o.payType==='hourly'?`<div class="hourly"><label>Per hour<div class="money-in"><input inputmode="decimal" data-in="offer" data-id="${id}" data-k="hourly" value="${o.hourly||''}" placeholder="0"></div></label><label>Hours / week<input inputmode="decimal" data-in="offer" data-id="${id}" data-k="hours" value="${esc(o.hours)}"></label><label>Paid weeks / yr<input inputmode="decimal" data-in="offer" data-id="${id}" data-k="weeks" value="${esc(o.weeks)}"></label></div>`
-      :`<div class="money-in"><input inputmode="numeric" data-in="offer" data-id="${id}" data-k="base" value="${fmtMoneyIn(o.base)}" placeholder="0" aria-label="Annual salary"></div>`}
-      <div class="annual" data-annual="${id}">${annualNote(o)}</div></td>`;
+    if(row.t==='calc')return `<td><span data-total="${id}">${money(total(j))}</span></td>`;
+    if(row.t==='pay')return `<td>${payBlockHTML(j)}</td>`;
     if(row.t==='money')return `<td><div class="money-in"><input inputmode="numeric" data-in="offer" data-id="${id}" data-k="${row.k}" value="${fmtMoneyIn(o[row.k])}" placeholder="0" aria-label="${row.l}"></div></td>`;
     if(row.t==='num')return `<td><input inputmode="numeric" data-in="offer" data-id="${id}" data-k="${row.k}" value="${esc(o[row.k])}" placeholder="0" aria-label="${row.l}" style="max-width:110px"></td>`;
     if(row.t==='rate')return `<td><span class="dots" role="group" aria-label="${row.l}">${[1,2,3,4,5].map(n=>`<button class="${n<=o[row.k]?'on':''}" data-act="rateOffer" data-id="${id}" data-k="${row.k}" data-v="${n}" aria-label="${n} of 5"></button>`).join('')}</span></td>`;
@@ -1748,7 +1919,7 @@ function offersPanel(){
 }
 function updateOfferScores(){
   const sc=offerScores();const js=comparing();const best=js.length>1?Object.entries(sc).sort((a,b)=>b[1]-a[1])[0]?.[0]:null;
-  js.forEach(j=>{const id=j.id,s=$(`[data-score="${id}"]`);if(s)s.textContent=sc[id];const b=$(`[data-bar="${id}"]`);if(b)b.style.width=sc[id]+'%';const l=$(`[data-lead="${id}"]`);if(l)l.innerHTML=best===id?'<span class="lead-tag">Leading</span>':'';const t=$(`[data-total="${id}"]`);if(t)t.textContent=money(total(j.offer));const a=$(`[data-annual="${id}"]`);if(a)a.textContent=annualNote(j.offer)});
+  js.forEach(j=>{const id=j.id,s=$(`[data-score="${id}"]`);if(s)s.textContent=sc[id];const b=$(`[data-bar="${id}"]`);if(b)b.style.width=sc[id]+'%';const l=$(`[data-lead="${id}"]`);if(l)l.innerHTML=best===id?'<span class="lead-tag">Leading</span>':'';const t=$(`[data-total="${id}"]`);if(t)t.textContent=money(total(j));$$(`[data-annual="${id}"]`).forEach(a=>a.textContent=annualNote(j))});
 }
 
 /* ================= INTERVIEW ================= */
@@ -1909,8 +2080,9 @@ let cur='home';
 function render(){
   const v=$('#view');
   ui.narrow=window.innerWidth<820;
+  $('main').classList.toggle('fillmode',window.innerWidth>900&&(cur==='builder'||cur==='library'));
   v.classList.toggle('wide',cur==='builder'||cur==='jobs');
-  const keep=['.bpanel-body','.lib-groups'].map(sel=>[sel,$(sel)?.scrollTop||0]);
+  const keep=['.bpanel-body','.lib-groups','.lib-edit','.fillbody','.b-paper'].map(sel=>[sel,$(sel)?.scrollTop||0]);
   v.innerHTML=`<div id="alerts">${alertsHTML()}</div>`+VIEWS[cur][0]();
   keep.forEach(([sel,t])=>{const el=$(sel);if(el&&t)el.scrollTop=t});
   $('#nav').innerHTML=Object.entries(VIEWS).map(([k,[,l,ic]])=>`<a href="#${k}" class="${k===cur?'on':''}" ${k===cur?'aria-current="page"':''}>${ic}<span>${l}</span></a>`).join('');
@@ -2000,7 +2172,7 @@ const ACT={
   delSkill(el){const id=el.dataset.id;undoPoint();S.skills=S.skills.filter(s=>s.id!==id);allBullets().forEach(({b})=>b.tags=b.tags.filter(t=>t!==id));S.resumes.forEach(r=>r.skillIds=r.skillIds.filter(x=>x!==id));save();render();toast('Skill deleted',true)},
   addSummary(){const s={id:uid(),label:'New summary',text:''};S.summaries.push(s);save();render();focusAfter(`textarea[data-id="${s.id}"]`)},
   delSummary(el){undoPoint();S.summaries=S.summaries.filter(s=>s.id!==el.dataset.id);S.resumes.forEach(r=>{if(r.summaryId===el.dataset.id)r.summaryId=null});save();render();toast('Summary deleted',true)},
-  addLink(){S.profile.links.push({id:uid(),label:'',url:''});save();render()},
+  addLink(){const l={id:uid(),label:'',url:''};S.profile.links.push(l);save();render();focusAfter(`[data-in="link"][data-id="${l.id}"]`)},
   delLink(el){S.profile.links=S.profile.links.filter(l=>l.id!==el.dataset.id);save();render()},
   addCert(){S.certs.push({id:uid(),name:'',issuer:'',date:''});save();render()},
   delCert(el){undoPoint();S.certs=S.certs.filter(c=>c.id!==el.dataset.id);S.resumes.forEach(r=>r.certIds=r.certIds.filter(x=>x!==el.dataset.id));save();render();toast('Deleted',true)},
@@ -2076,7 +2248,11 @@ const ACT={
   saveSection(){const t=$('#nsTitle').value.trim()||'New section';const r=curResume();const sec={id:uid(),kind:'entries',title:t,on:true,items:[]};const firstEntries=r.sections.findIndex(s=>s.kind==='entries');r.sections.splice(firstEntries<0?r.sections.length:firstEntries,0,sec);save();closeModal();render();toast(`Added “${t}”`);setTimeout(()=>$(`[data-secid="${sec.id}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),50)},
   delSection(el){const r=curResume(),sec=secById(r,el.dataset.sec);undoPoint();sec.items.forEach(id=>delete r.picks[id]);r.sections=r.sections.filter(s=>s!==sec);save();render();toast(`Removed “${sec.title}”`,true)},
   secToggle(el){const id=el.dataset.sec;ui.secClosed.has(id)?ui.secClosed.delete(id):ui.secClosed.add(id);render()},
-  toggleAllSecs(){const r=curResume();const all=r.sections.every(s=>ui.secClosed.has(s.id));r.sections.forEach(s=>all?ui.secClosed.delete(s.id):ui.secClosed.add(s.id));render()},
+  toggleAllSecs(){const r=curResume();const ids=['__head',...r.sections.map(s=>s.id)];const all=ids.every(id=>ui.secClosed.has(id));ids.forEach(id=>all?ui.secClosed.delete(id):ui.secClosed.add(id));if(!all)ui.entryOpen.clear();render()},
+  entryToggle(el){const k=el.dataset.k;ui.entryOpen.has(k)?ui.entryOpen.delete(k):ui.entryOpen.add(k);render()},
+  bulletsAll(el){const r=curResume(),e=expById(el.dataset.eid);r.picks[e.id]=el.dataset.v==='1'?e.bullets.filter(b=>b.text.trim()).map(b=>b.id):[];save();render()},
+  newSkillCat(){const s={id:uid(),name:'',cat:'New category'};let n=2;while(S.skills.some(x=>x.cat===s.cat))s.cat='New category '+n++;S.skills.push(s);save();render();focusAfter(`[data-skcat="${s.cat}"] .skcat-name`)},
+  delSkillCat(el){const c=el.dataset.k;undoPoint();const ids=S.skills.filter(x=>(x.cat||'Skills')===c).map(x=>x.id);S.skills=S.skills.filter(x=>!ids.includes(x.id));allBullets().forEach(({b})=>b.tags=b.tags.filter(t=>!ids.includes(t)));S.resumes.forEach(r=>r.skillIds=r.skillIds.filter(x=>!ids.includes(x)));save();render();toast(`Deleted “${c}” and its ${plural(ids.length,'skill')}`,true)},
   entryTo(el){const r=curResume();placeEntry(r,el.dataset.id,el.dataset.sec);ui.secClosed.delete(el.dataset.sec);save();render();toast(`Moved to “${secById(r,el.dataset.sec).title}”`)},
   editEntry(el){ui.libTab='experience';ui.libQuery='';ui.libSel=el.dataset.id;ui.libShowEditor=true;go('library')},
   skillsAll(el){const r=curResume();r.skillIds=el.dataset.v==='1'?S.skills.map(s=>s.id):[];save();render()},
@@ -2111,10 +2287,10 @@ const ACT={
   },
   /* --- jobs & offers --- */
   newJob(el){const j=Object.assign(jobDefaults(),{status:el.dataset.k||'saved'});if(j.status==='applied')j.applied=today();if(j.status==='offer')j.compare=true;S.jobs.push(j);save();if(cur!=='jobs'){location.hash='#jobs'}setTimeout(()=>openJob(j.id),cur==='jobs'?0:30)},
-  toOffer(el){const j=S.jobs.find(x=>x.id===el.dataset.id);if(!j.compare){j.compare=true;if(!num(j.offer.base)&&!num(j.offer.hourly)&&j.salary){const p=parsePay(j.salary);if(p){if(p.hourly){j.offer.payType='hourly';j.offer.hourly=p.v}else j.offer.base=p.v}}}ui.jobTab='offers';save();modalClose=null;closeModal();go('jobs')},
+  toOffer(el){const j=S.jobs.find(x=>x.id===el.dataset.id);j.compare=true;ui.jobTab='offers';save();modalClose=null;closeModal();go('jobs')},
   jobTab(el){ui.jobTab=el.dataset.k;render()},
   uncompare(el){undoPoint();S.jobs.find(j=>j.id===el.dataset.id).compare=false;save();render();toast('Removed from the comparison',true)},
-  payType(el){const id=el.dataset.id;S.jobs.find(j=>j.id===id).offer.payType=el.dataset.v;save();if($(`#modal [data-job-modal="${id}"]`)){const keep=modalClose;openJob(id)}else render()},
+  payType(el){const j=S.jobs.find(x=>x.id===el.dataset.id);j.pay.type=el.dataset.v;if(el.dataset.v==='hourly'&&num(j.pay.min)>=1000){j.pay.min=+(num(j.pay.min)/2080).toFixed(2);if(num(j.pay.max))j.pay.max=+(num(j.pay.max)/2080).toFixed(2)}else if(el.dataset.v==='salary'&&num(j.pay.min)&&num(j.pay.min)<1000){j.pay.min=Math.round(num(j.pay.min)*2080);if(num(j.pay.max))j.pay.max=Math.round(num(j.pay.max)*2080)}save();$$(`[data-payblock="${j.id}"]`).forEach(b=>b.outerHTML=payBlockHTML(j));updateOfferScores()},
   rateOffer(el){S.jobs.find(j=>j.id===el.dataset.id).offer[el.dataset.k]=+el.dataset.v;save();render()},
   ics(el){
     const j=S.jobs.find(x=>x.id===el.dataset.id),k=el.dataset.k,d=j[k];if(!d)return;
@@ -2170,7 +2346,7 @@ const ACT={
   cloudUseRemote(){closeModal();cloud.state='syncing';cloud.apply(cloud.pending,'Using your account’s version')},
   async cloudUseLocal(){closeModal();cloud.state='syncing';await cloud.push(true);if(cloud.state==='synced')toast('Your account now has this browser’s version')},
   /* data */
-  goTo(el){if(el.dataset.k){if(el.dataset.v==='library')ui.libTab=el.dataset.k}if(el.dataset.v==='jobs'&&!S.jobs.length){ACT.newJob({dataset:{}});return}go(el.dataset.v)},
+  goTo(el){if(el.dataset.k){if(el.dataset.v==='library')ui.libTab=el.dataset.k;if(el.dataset.k==='header'){ui.btab='content';ui.secClosed.delete('__head')}}if(el.dataset.v==='jobs'&&!S.jobs.length){ACT.newJob({dataset:{}});return}go(el.dataset.v)},
   welcomeBlank(){const n=$('#wName').value.trim();const keep=S.settings;S=migrate(emptyState());S.settings=keep;const qs=freshQs();S.profile.name=n;S.meta={sample:false,welcomed:true};S.questions=qs;ui.rid=null;save();modalClose=null;closeModal();go('home');toast(n?`Welcome, ${n.split(' ')[0]}`:'Welcome')},
   welcomeSample(){const n=$('#wName').value.trim();if(n)S.profile.name=n;S.meta.welcomed=true;save();modalClose=null;closeModal();render()},
   clearSample(){confirmBox('Clear the sample experience, resumes, applications, offers and stories? Your name and settings stay.',()=>{const n=S.profile.name==='Jordan Ellis'?'':S.profile.name,keep=S.settings;const qs=freshQs();S=migrate(emptyState());S.settings=keep;S.profile.name=n;S.questions=qs;ui.rid=null;save();render();toast('Sample content cleared')},'Clear sample')},
@@ -2182,8 +2358,12 @@ const ACT={
 };
 
 const IN={
-  profile(el){S.profile[el.dataset.k]=el.value},
-  link(el){S.profile.links.find(l=>l.id===el.dataset.id)[el.dataset.k]=el.value},
+  profile(el){S.profile[el.dataset.k]=el.value;renderPaper()},
+  rhead(el){const r=curResume();r.head=r.head||{hide:{}};r.head[el.dataset.k]=el.value;renderPaper()},
+  date(el){const w=el.closest('.datepick'),m=$('select',w).value,y=$('input',w).value.trim();if(y&&!/^\d{4}$/.test(y))return 'nosave';const v=y?(m?`${y}-${m}`:y):'';const id=w.dataset.id,k=w.dataset.k;
+    if(w.dataset.scope==='cert'){S.certs.find(c=>c.id===id)[k]=v;return}
+    const e=expById(id);e[k]=v;const row=$(`[data-row="${id}"]`);if(row)row.querySelector('.s').textContent=rowSub(e)||'\u00a0'},
+  link(el){S.profile.links.find(l=>l.id===el.dataset.id)[el.dataset.k]=el.value;renderPaper()},
   exp(el){const e=expById(el.dataset.id);e[el.dataset.k]=el.value;if(el.tagName==='TEXTAREA')autosize(el);const row=$(`[data-row="${e.id}"]`);if(row){row.querySelector('.t').textContent=entryLabel(e);row.querySelector('.s').textContent=rowSub(e)||'\u00a0'}},
   bullet(el){const[,b]=findB(el.dataset.eid,el.dataset.bid);b.text=el.value;autosize(el);const c=el.closest('.tile')?.querySelector('.coach');if(c)c.innerHTML=coachHTML(el.value)},
   summary(el){const s=S.summaries.find(x=>x.id===el.dataset.id);s[el.dataset.k]=el.value;if(el.tagName==='TEXTAREA')autosize(el);const wc=$(`[data-wc="${s.id}"]`);if(wc){const w=(s.text.trim().match(/\S+/g)||[]).length;wc.textContent=`${w} words${w>70?', aim for under 60':''}`;wc.style.color=w>70?'var(--danger)':''}},
@@ -2196,7 +2376,8 @@ const IN={
   rst(el){const r=curResume();r.st[el.dataset.k]=+el.value;const b=$(`[data-rst="${el.dataset.k}"]`);if(b)b.textContent=RST_FMT[el.dataset.k](+el.value);$$('[data-act="preset"]').forEach(x=>x.classList.toggle('on',presetOf(r.st)===x.dataset.v));renderPaper()},
   libQuery(el){ui.libQuery=el.value;const pos=el.selectionStart;render();const n=$('[data-in="libQuery"]');n.focus();n.setSelectionRange(pos,pos);return 'nosave'},
   jobQuery(el){ui.jobQuery=el.value;const pos=el.selectionStart;render();const n=$('[data-in="jobQuery"]');n.focus();n.setSelectionRange(pos,pos);return 'nosave'},
-  job(el){S.jobs.find(j=>j.id===el.dataset.id)[el.dataset.k]=el.value},
+  job(el){const j=S.jobs.find(x=>x.id===el.dataset.id);j[el.dataset.k]=el.value;if(el.dataset.k==='company'){const t=$('#jobTitle');if(t)t.textContent=el.value||'New application'}if(el.dataset.k==='role'){const t=$('#jobSub');if(t)t.textContent=el.value}},
+  pay(el){const j=S.jobs.find(x=>x.id===el.dataset.id),k=el.dataset.k;j.pay[k]=el.value.trim()===''?'':num(el.value);$$(`[data-annual="${j.id}"]`).forEach(a=>a.textContent=annualNote(j));updateOfferScores()},
   offer(el){const j=S.jobs.find(x=>x.id===el.dataset.id);const k=el.dataset.k;j.offer[k]=['notes','deadline'].includes(k)?el.value:num(el.value);updateOfferScores()},
   weight(el){S.weights[el.dataset.k]=+el.value;const b=$(`[data-w="${el.dataset.k}"]`);if(b)b.textContent=el.value;updateOfferScores()},
   story(el){S.stories.find(s=>s.id===el.dataset.id)[el.dataset.k]=el.value;if(el.tagName==='TEXTAREA')autosize(el)},
@@ -2212,12 +2393,14 @@ const CH={
   addEntry(el){if(!el.value)return;const r=curResume();placeEntry(r,el.value,el.dataset.sec);save();render()},
   moveEntry(el){if(!el.value)return;const r=curResume();placeEntry(r,el.dataset.id,el.value);ui.secClosed.delete(el.value);save();render();toast(`Moved to “${secById(r,el.value).title}”`)},
   addToResume(el){if(!el.value)return;const r=S.resumes.find(x=>x.id===el.value),e=expById(el.dataset.id);placeEntry(r,e.id,homeSectionFor(r,e).id);save();render();toast(`Added to “${r.name}”`)},
+  headShow(el){const r=curResume();r.head=r.head||{hide:{}};r.head.hide=r.head.hide||{};r.head.hide[el.dataset.k]=!el.checked;save();renderPaper()},
+  renameCat(el){const old=el.dataset.old,n=el.value.trim()||old;S.skills.forEach(x=>{if((x.cat||'Skills')===old)x.cat=n});save();render()},
   addCompare(el){if(!el.value)return;S.jobs.find(j=>j.id===el.value).compare=true;save();render()},
   pickCert(el){const r=curResume();const id=el.dataset.id;r.certIds=el.checked?[...r.certIds,id]:r.certIds.filter(x=>x!==id);save();render()},
   secOn(el){secById(curResume(),el.dataset.sec).on=el.checked;save();render()},
   showMarks(el){ui.showMarks=el.checked;renderPaper()},
   loadJD(el){const j=S.jobs.find(x=>x.id===el.value);if(!j)return;const r=curResume();r.jd=j.jd;save();render();toast(`Loaded ${j.company}`)},
-  jobStatus(el){const j=S.jobs.find(x=>x.id===el.dataset.id);j.status=el.value;if(el.value==='offer')j.compare=true;if(el.value==='applied'&&!j.applied){j.applied=today();const a=$('[data-in="job"][data-k="applied"]');if(a)a.value=j.applied}save()},
+  jobStatus(el){const j=S.jobs.find(x=>x.id===el.dataset.id);j.status=el.value;const sp=el.closest('.stage-pick');if(sp)sp.style.setProperty('--sc',STAGES.find(s=>s.k===el.value).c);if(el.value==='offer')j.compare=true;if(el.value==='applied'&&!j.applied){j.applied=today();const a=$('[data-in="job"][data-k="applied"]');if(a)a.value=j.applied}save()},
   jobResume(el){S.jobs.find(x=>x.id===el.dataset.id).resumeId=el.value;save()},
   pcat(el){ui.pcat=el.value;ui.pq=null;ui.pq=pickQuestion();ui.reveal=false;render()},
   qStory(el){S.questions.find(q=>q.id===el.dataset.id).storyId=el.value;save()},
@@ -2243,88 +2426,72 @@ document.addEventListener('change',e=>{
   if(el.dataset?.ch&&CH[el.dataset.ch]){CH[el.dataset.ch](el);return}
   if(el.dataset?.rerender)render();
 });
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&ui.undo&&!e.target.closest('input,textarea,select,[contenteditable]')){e.preventDefault();ACT.undo();return}if(e.key==='Escape'){const d=$('details.more[open]');if(d){d.open=false;return}closeModal()}if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[role=button][data-act]')){e.preventDefault();e.target.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches?.('[data-enter="addSkillTo"]')){e.preventDefault();const v=e.target.value.trim();if(!v)return;const cat=e.target.dataset.cat;if(S.skills.some(x=>x.name.toLowerCase()===v.toLowerCase())){toast('You already have that skill');return}S.skills.push({id:uid(),name:v,cat});save();render();focusAfter(`[data-enter="addSkillTo"][data-cat="${cat}"]`);return}if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&ui.undo&&!e.target.closest('input,textarea,select,[contenteditable]')){e.preventDefault();ACT.undo();return}if(e.key==='Escape'){const d=$('details.more[open]');if(d){d.open=false;return}closeModal()}if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[role=button][data-act]')){e.preventDefault();e.target.click()}});
 
-/* drag: job cards between columns */
-let dragJob=null,dragTile=null;
+/* ================= drag and drop (one system for everything) ================= */
+let drag=null;
+const dropLine=document.createElement('div');dropLine.className='drop-line';dropLine.hidden=true;document.body.appendChild(dropLine);
+function lineAt(el,where){
+  const rc=el.getBoundingClientRect();
+  dropLine.style.left=rc.left+'px';dropLine.style.width=rc.width+'px';
+  dropLine.style.top=((where==='after'?rc.bottom+3:rc.top-4))+'px';dropLine.hidden=false;
+}
+function clearDropUI(){dropLine.hidden=true;$$('.over').forEach(x=>x.classList.remove('over'))}
+const half=(el,ev)=>{const rc=el.getBoundingClientRect();return ev.clientY>rc.top+rc.height/2};
+const nextOf=(el,sel)=>{let n=el.nextElementSibling;while(n&&!n.matches(sel))n=n.nextElementSibling;return n};
 document.addEventListener('dragstart',e=>{
-  const card=e.target.closest?.('.jcard');
-  if(card){dragJob=card.dataset.job;card.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragJob);return}
-  const grip=e.target.closest?.('.grip');
-  if(grip){dragTile=grip.closest('.tile');dragTile.parentNode._before=dragTile.parentNode._after=null;dragTile.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragTile.dataset.bid);try{e.dataTransfer.setDragImage(dragTile,20,20)}catch(_){}}
+  const t=e.target.closest?.('.grip,[data-drag-entry],[data-drag-sec],[data-drag-bullet],.jcard,[data-drag-skill]');if(!t)return;
+  let el;
+  if(t.matches('.grip')){el=t.closest('.tile');drag={kind:'tile',id:el.dataset.bid,eid:el.dataset.eid}}
+  else if(t.dataset.dragEntry){el=t.closest('.bentry');drag={kind:'entry',id:t.dataset.dragEntry}}
+  else if(t.dataset.dragSec){el=t.closest('.bsec');drag={kind:'sec',id:t.dataset.dragSec}}
+  else if(t.dataset.dragBullet){el=t.closest('.pick-b');drag={kind:'bullet',id:t.dataset.dragBullet,eid:t.dataset.eid}}
+  else if(t.matches('.jcard')){el=t;drag={kind:'job',id:t.dataset.job}}
+  else{el=t;drag={kind:'skill',id:t.dataset.dragSkill}}
+  drag.el=el;el.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',drag.id);
+  try{e.dataTransfer.setDragImage(el,16,16)}catch(_){}
 });
+function pickBefore(cands,y){for(const c of cands){const rc=c.getBoundingClientRect();if(y<rc.top+rc.height/2)return c}return null}
+function showSlot(cands,before,emptyHost){
+  if(before)lineAt(before,'before');else if(cands.length)lineAt(cands[cands.length-1],'after');else if(emptyHost)emptyHost.classList.add('over');
+}
 document.addEventListener('dragover',e=>{
-  if(dragJob){const col=e.target.closest('.col');if(col){e.preventDefault();$$('.col.over').forEach(c=>c!==col&&c.classList.remove('over'));col.classList.add('over')}}
-  if(dragTile){const t=e.target.closest('.tile');if(t&&t!==dragTile&&t.dataset.eid===dragTile.dataset.eid){e.preventDefault();$$('.drop-before').forEach(x=>x.classList.remove('drop-before'));const r=t.getBoundingClientRect();const after=e.clientY>r.top+r.height/2;const target=after?t.nextElementSibling:t;if(target)target.classList.add('drop-before');t.parentNode._after=after?t:null;t.parentNode._before=after?null:t}}
-});
-document.addEventListener('drop',e=>{
-  if(dragJob){const col=e.target.closest('.col');if(col){e.preventDefault();const j=S.jobs.find(x=>x.id===dragJob);j.status=col.dataset.stage;if(j.status==='applied'&&!j.applied)j.applied=today();if(j.status==='offer')j.compare=true;save();toast(`Moved to ${STAGES.find(s=>s.k===j.status).l}`)}}
-  if(dragTile){const list=dragTile.parentNode;e.preventDefault();
-    if(list._before)list.insertBefore(dragTile,list._before);else if(list._after)list._after.after(dragTile);
-    const e2=expById(dragTile.dataset.eid);const order=$$('.tile',list).map(t=>t.dataset.bid);e2.bullets.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));save()}
-});
-document.addEventListener('dragend',()=>{
-  if(dragJob){dragJob=null;render()}
-  if(dragTile){dragTile=null;render()}
-});
-
-/* drag: builder sections, entries and bullets */
-let dragB=null;
-const clearMarks=()=>{$$('.b-blocks .drop-before').forEach(x=>x.classList.remove('drop-before'));$$('.b-blocks .over').forEach(x=>x.classList.remove('over'))};
-document.addEventListener('dragstart',e=>{
-  const t=e.target.closest?.('[data-drag-entry],[data-drag-sec],[data-drag-bullet]');if(!t)return;
-  let card;
-  if(t.dataset.dragEntry){dragB={kind:'entry',id:t.dataset.dragEntry};card=t.closest('.bentry')}
-  else if(t.dataset.dragSec){dragB={kind:'sec',id:t.dataset.dragSec};card=t.closest('.bsec')}
-  else{dragB={kind:'bullet',id:t.dataset.dragBullet,eid:t.dataset.eid};card=t.closest('.pick-b')}
-  card.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragB.id);try{e.dataTransfer.setDragImage(card,16,16)}catch(_){}
-});
-document.addEventListener('dragover',e=>{
-  if(!dragB)return;
-  const r=curResume();if(!r)return;
-  if(dragB.kind==='entry'){
+  if(!drag)return;const k=drag.kind,y=e.clientY;let ok=false;clearDropUI();
+  if(k==='tile'){
+    const list=e.target.closest(`[data-list="${drag.eid}"]`);if(!list)return;
+    const c=$$('.tile',list).filter(x=>x!==drag.el),b=pickBefore(c,y);
+    drag.before=b&&b.dataset.bid;showSlot(c,b);ok=true;
+  }else if(k==='entry'){
     const body=e.target.closest('[data-drop-sec]');if(!body||!body.dataset.dropSec)return;
-    e.preventDefault();clearMarks();
-    const sid=body.dataset.dropSec,ent=e.target.closest(`.bentry[data-sec="${sid}"]`);
-    let before=null;
-    if(ent){const rc=ent.getBoundingClientRect();const after=e.clientY>rc.top+rc.height/2;
-      if(after){let n=ent.nextElementSibling;while(n&&!n.matches('.bentry'))n=n.nextElementSibling;before=n?n.dataset.entry:null}else before=ent.dataset.entry}
-    if(before===dragB.id)before=null;
-    dragB.target={sec:sid,before};
-    if(before)$(`.bentry[data-sec="${sid}"][data-entry="${before}"]`)?.classList.add('drop-before');else body.classList.add('over');
-  }else if(dragB.kind==='sec'){
-    const bs=e.target.closest('.bsec');if(!bs)return;
-    e.preventDefault();clearMarks();
-    const rc=bs.getBoundingClientRect();const after=e.clientY>rc.top+rc.height/2;
-    let before=bs.dataset.secid;if(after){let n=bs.nextElementSibling;while(n&&!n.matches('.bsec'))n=n.nextElementSibling;before=n&&n.matches('.bsec')?n.dataset.secid:null}
-    if(before===dragB.id)return;
-    dragB.target={before};
-    if(before)$(`.bsec[data-secid="${before}"]`)?.classList.add('drop-before');
-  }else{
-    const row=e.target.closest('.pick-b');if(!row||row.dataset.eid!==dragB.eid||!row.querySelector('[data-drag-bullet]'))return;
-    e.preventDefault();clearMarks();
-    const rc=row.getBoundingClientRect();const after=e.clientY>rc.top+rc.height/2;
-    let before=row.dataset.pb;if(after){const n=row.nextElementSibling;before=n&&n.querySelector('[data-drag-bullet]')?n.dataset.pb:null}
-    if(before===dragB.id)return;
-    dragB.target={before};if(before)$(`.pick-b[data-eid="${dragB.eid}"][data-pb="${before}"]`)?.classList.add('drop-before');
+    const sid=body.dataset.dropSec,c=$$(`.bentry[data-sec="${sid}"]`,body).filter(x=>x!==drag.el),b=pickBefore(c,y);
+    drag.target={sec:sid,before:b&&b.dataset.entry};showSlot(c,b,body);ok=true;
+  }else if(k==='sec'){
+    if(!e.target.closest('.bpanel-body'))return;
+    const c=$$('.bpanel-body .bsec[data-secid]:not(.head-card)').filter(x=>x!==drag.el),b=pickBefore(c,y);
+    drag.before=b&&b.dataset.secid;showSlot(c,b);ok=true;
+  }else if(k==='bullet'){
+    const ent=e.target.closest('.bentry');if(!ent||!ent.querySelector(`[data-drag-bullet][data-eid="${drag.eid}"]`))return;
+    const c=$$('.pick-b',ent).filter(x=>x!==drag.el&&x.querySelector('[data-drag-bullet]')),b=pickBefore(c,y);
+    drag.before=b&&b.dataset.pb;showSlot(c,b);ok=true;
+  }else if(k==='job'){
+    const col=e.target.closest('.col');if(!col)return;col.classList.add('over');drag.stage=col.dataset.stage;ok=true;
+  }else if(k==='skill'){
+    const card=e.target.closest('.skcat');if(!card)return;card.classList.add('over');drag.cat=card.dataset.skcat;ok=true;
   }
+  if(ok){e.preventDefault();e.dataTransfer.dropEffect='move'}
 });
 document.addEventListener('drop',e=>{
-  if(!dragB||!dragB.target)return;e.preventDefault();
-  const r=curResume(),T=dragB.target;
-  if(dragB.kind==='entry'){
-    r.sections.forEach(s=>{if(s.kind==='entries')s.items=s.items.filter(x=>x!==dragB.id)});
-    const sec=secById(r,T.sec);const idx=T.before?sec.items.indexOf(T.before):sec.items.length;
-    placeEntry(r,dragB.id,T.sec,idx<0?sec.items.length:idx);
-  }else if(dragB.kind==='sec'){
-    const moving=secById(r,dragB.id);r.sections=r.sections.filter(s=>s!==moving);
-    const idx=T.before?r.sections.findIndex(s=>s.id===T.before):r.sections.length;r.sections.splice(idx<0?r.sections.length:idx,0,moving);
-  }else{
-    let p=(r.picks[dragB.eid]||[]).filter(x=>x!==dragB.id);const idx=T.before?p.indexOf(T.before):p.length;p.splice(idx<0?p.length:idx,0,dragB.id);r.picks[dragB.eid]=p;
-  }
-  dragB.done=true;save();
+  if(!drag)return;e.preventDefault();const k=drag.kind;
+  if(k==='tile'){const ex=expById(drag.eid),b=ex.bullets.find(x=>x.id===drag.id);ex.bullets=ex.bullets.filter(x=>x!==b);const i=drag.before?ex.bullets.findIndex(x=>x.id===drag.before):ex.bullets.length;ex.bullets.splice(i<0?ex.bullets.length:i,0,b)}
+  else if(k==='entry'&&drag.target){const r=curResume(),T=drag.target;r.sections.forEach(s=>{if(s.kind==='entries')s.items=s.items.filter(x=>x!==drag.id)});const sec=secById(r,T.sec);const i=T.before?sec.items.indexOf(T.before):sec.items.length;placeEntry(r,drag.id,T.sec,i<0?sec.items.length:i);ui.secClosed.delete(T.sec)}
+  else if(k==='sec'){const r=curResume(),m=secById(r,drag.id);r.sections=r.sections.filter(s=>s!==m);const i=drag.before?r.sections.findIndex(s=>s.id===drag.before):r.sections.length;r.sections.splice(i<0?r.sections.length:i,0,m)}
+  else if(k==='bullet'){const r=curResume();let p=(r.picks[drag.eid]||[]).filter(x=>x!==drag.id);const i=drag.before?p.indexOf(drag.before):p.length;p.splice(i<0?p.length:i,0,drag.id);r.picks[drag.eid]=p}
+  else if(k==='job'&&drag.stage){const j=S.jobs.find(x=>x.id===drag.id);j.status=drag.stage;if(j.status==='applied'&&!j.applied)j.applied=today();if(j.status==='offer')j.compare=true;toast(`Moved to ${STAGES.find(s=>s.k===j.status).l}`)}
+  else if(k==='skill'&&drag.cat){skillById(drag.id).cat=drag.cat}
+  save();
 });
-document.addEventListener('dragend',()=>{if(dragB){dragB=null;render()}});
+document.addEventListener('dragend',()=>{if(!drag)return;drag=null;clearDropUI();render()});
+window.addEventListener('scroll',()=>{if(drag)dropLine.hidden=true},true);
 
 /* other tabs: pick up changes saved there so this tab never overwrites them */
 window.addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{S=migrate(JSON.parse(e.newValue));render();toast('Updated with changes from another tab')}catch(_){}});
@@ -2344,7 +2511,7 @@ fileSync.init();
 cloud.init();
 window.addEventListener('beforeunload',e=>{if(cloud.user&&cloud.meta().dirty){cloud.flush();e.preventDefault();e.returnValue=''}});
 window.addEventListener('hashchange',route);
-let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(cur==='builder')scalePaper();if(cur==='jobs'&&ui.jobTab==='offers'&&(window.innerWidth<820)!==ui.narrow)render()},80)});
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if((cur==='builder'||cur==='library')&&($('main').classList.contains('fillmode')!==(window.innerWidth>900)||(window.innerWidth<820)!==ui.narrow)){render();return}if(cur==='builder')scalePaper();if(cur==='jobs'&&ui.jobTab==='offers'&&(window.innerWidth<820)!==ui.narrow)render()},80)});
 route();
 if(!S.meta.welcomed)welcome();
 })();
